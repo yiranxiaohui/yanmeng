@@ -1,0 +1,103 @@
+drop table if exists t_user;
+create table t_user (
+    user_id bigint(64) primary key comment '用户ID',
+    username varchar(32) comment '用户名',
+    password varchar(65) comment '密码',
+    salt varchar(32) comment '盐加密',
+    nickname varchar(32) comment '昵称',
+    sex char(2) default '0' comment '性别（0男、1女、2未知）',
+    avatar varchar(128) default '' comment '头像路径',
+    phone varchar(32) comment '电话',
+    email varchar(32) comment '邮箱',
+    status char(1) default '0' comment '账号状态（0正常、1停用）',
+    del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
+    last_login_ip varchar(128) default '' comment '最后登录IP',
+    last_login_time datetime comment '最后登录时间',
+    create_time datetime comment '创建时间',
+    create_by bigint(64) comment '创建者ID',
+    remark varchar(500) default null comment '备注'
+) engine InnoDB default charset = utf8mb4 comment '用户表';
+
+insert into t_user values (1001,'xiaohui','123456', '111', '小辉', '0', '', '19173746882','1798468479@qq.com', 0, 0, '127.0.0.1', now(), now(), 111, '小辉666');
+insert into t_user values (1002,'xiaomei','123456', '111', '小美', '0', '', '19173746882','1798468479@qq.com', 0, 0, '127.0.0.1', now(), now(), 111, '小辉666');
+insert into t_user values (45714692509696,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','小明','0','http://cdn.huinao.top/avatar/45714692509696','18133428421','',0,0,'',now(), now(),  111, '小辉666');
+
+drop table if exists t_role;
+create table t_role (
+    role_id bigint(64) not null primary key comment '角色ID',
+    role_name varchar(32) comment '角色名称',
+    status char(1) default '0' comment '角色状态（0正常、1停用）',
+    del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
+    create_time datetime comment '创建时间',
+    create_by bigint(64) comment '创建者ID',
+    remark varchar(500) default null comment '备注'
+) engine InnoDB default charset = utf8mb4 comment '角色表';
+
+insert into t_role values (1, 'ADMIN', '0', '0', now(), 1001, '小辉创建的');
+insert into t_role values (2, 'USER', '0', '0', now(), 1001, '小辉创建的');
+
+drop table if exists t_perm;
+create table t_perm (
+    perm_id bigint(64) not null primary key comment '权限ID',
+    perm_name varchar(64) comment '权限名称',
+    path varchar(64) comment '路径',
+    level int comment '权限级别',
+    status char(1) default '0' comment '路径状态（0正常、1停用）',
+    del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
+    create_time datetime comment '创建时间',
+    create_by bigint(64) comment '创建者ID',
+    remark varchar(500) default null comment '备注'
+) engine InnoDB default charset = utf8mb4 comment '角色表';
+
+insert into t_perm values (1, 'user:info', '/user/info', 3,'0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (2, 'ping', '/ping', 2,'0', '0', now(), 1001, '小辉创建的');
+
+drop table if exists t_role_perm;
+create table t_role_perm (
+    id int not null auto_increment primary key,
+    role_id bigint(64) comment '角色ID',
+    perm_id bigint(64) comment '权限ID'
+) engine InnoDB default charset = utf8mb4 comment '角色权限表';
+
+insert into t_role_perm values (null, 1, 1);
+insert into t_role_perm values (null, 1, 2);
+
+
+drop table if exists t_user_role;
+create table t_user_role (
+    id int not null auto_increment primary key,
+    user_id bigint(64) comment '用户ID',
+    role_id bigint(64) comment '角色ID'
+) engine InnoDB default charset = utf8mb4 comment '用户角色表';
+
+insert into t_user_role values (null, 1001, 1);
+insert into t_user_role values (null, 1002, 2);
+
+drop table if exists t_reservation_log;
+create table t_reservation_log (
+    re_id int not null auto_increment primary key comment 'ID',
+    seat_id int comment '座位ID',
+    location varchar(255) comment '位置',
+    time datetime comment '预约时间',
+    is_used varchar(1) comment '是否使用(1：使用，0：未使用，-1：已取消)'
+) engine InnoDB default charset = utf8mb4 comment '预约记录表';
+
+insert into  t_reservation_log values (null, 1, '图书馆-五楼501-计算机类图书阅览室', now(), '0');
+insert into  t_reservation_log values (null, 1, '图书馆-五楼503-综合类图书阅览室', now(), '0');
+insert into  t_reservation_log values (null, 1, '图书馆-五楼503-综合类图书阅览室', now(), '0');
+insert into  t_reservation_log values (null, 1, '图书馆-五楼503-综合类图书阅览室', now(), '0');
+
+drop table if exists t_user_reservation;
+create table t_user_reservation (
+    id int not null auto_increment primary key comment 'ID',
+    user_id bigint(64) comment '用户ID',
+    reservation_id int comment '预约记录ID'
+)  engine InnoDB default charset = utf8mb4 comment '用户预约记录表';
+
+insert into  t_user_reservation values (null, 1001, 1);
+insert into  t_user_reservation values (null, 1002, 2);
+insert into  t_user_reservation values (null, 45714692509696, 3);
+insert into  t_user_reservation values (null, 45714692509696, 4);
+
+
+

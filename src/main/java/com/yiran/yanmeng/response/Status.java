@@ -1,0 +1,39 @@
+package com.yiran.yanmeng.response;
+
+import lombok.ToString;
+
+/**
+ * DATETIME: 2023/12/1 20:40
+ * USER: admin
+ **/
+@ToString
+public enum Status {
+    USERINFOSEARCHSUCCESS(200, "用户信息查找成功"),
+    LOGINSUCCESS(200, "登录成功！"),
+    REGISTERSUCCESS(200, "注册成功！"),
+    LOGOUTSUCCESS(200, "注销成功！"),
+    UPLOADSUCCESS(200,"上传成功！"),
+    USERNOTFOUND(420, "用户不存在"),
+    TOKENEXCEPTION(421, "未获取到有效Token，请检查Token"),
+    USERALREADYFOUND(422, "用户已存在"),
+    USERPARAMERROR(423, "用户参数错误"),
+    PASSWORDERROR(424, "你输入的密码错误"),
+    LOGOUTERROR(425, "注销失败"),
+    UPLOADERROR(426, "上传失败");
+
+
+    private final Integer code;
+    private final String msg;
+    Status(Integer code, String msg) {
+        this.code = code;
+        this.msg = msg;
+    }
+
+    public Integer getCode() {
+        return code;
+    }
+
+    public String getMsg() {
+        return msg;
+    }
+}
