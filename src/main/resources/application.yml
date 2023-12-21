@@ -9,7 +9,7 @@ spring:
       host: 120.25.125.227
       port: 6379
       database: 2
-      password: my20030428.
+      password: myRedis
 server:
   port: 8080
 safety:
