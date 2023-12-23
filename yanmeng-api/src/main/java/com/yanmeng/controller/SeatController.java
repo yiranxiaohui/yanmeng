@@ -1,0 +1,42 @@
+package com.yanmeng.controller;
+
+import com.yanmeng.common.entity.Result;
+import com.yanmeng.common.entity.bo.ReservationLogBO;
+import com.yanmeng.common.service.SeatService;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * DATETIME: 2023/12/19 18:37
+ * USER: admin
+ **/
+@RequestMapping("/seat")
+@RestController
+public class SeatController {
+    private final SeatService seatService;
+
+    /**
+     * 获取最近三个预约记录
+     * @param request
+     * @return
+     */
+    @GetMapping("/lately")
+    public Result<List<ReservationLogBO>> getLatelyReservation(HttpServletRequest request){
+        Long userId = (Long) request.getAttribute("userId");
+        List<ReservationLogBO> reservationLogList = seatService.getReservationLogList(userId);
+        // 获取前三个数据
+        return Result.ok("获取成功！", reservationLogList.stream().limit(3).collect(Collectors.toList()));
+    }
+
+    @Autowired
+    public SeatController(SeatService seatService) {
+        this.seatService = seatService;
+    }
+
+}

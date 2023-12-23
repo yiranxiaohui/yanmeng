@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://120.25.125.227:3307/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: yanmeng
+    password: yanmeng
+
+  data:
+    redis:
+      host: 120.25.125.227
+      port: 6379
+      database: 2
+      password: myRedis
+server:
+  port: 8080
+safety:
+  toke:
+    name: "Authorization"
+    prefix: "Bearer"
+  snowflake:
+    epoch: 1701490209054
+    workerId: 1
+    dataCenterId: 1
+  qiniu:
+    accessKey: RRlIIMx8YqVbBLZ4cETt9SyFQ4LDBoogFSqXlSeU
+    secretKey: w-JranjpxtC30ch9_ESsefeNz8ZDK7jXQrgWuDBH
+    bucketName: yanmeng-oss
+    domain: http://cdn.huinao.top
