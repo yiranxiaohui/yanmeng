@@ -30,13 +30,13 @@ const listSwiper = ref([
 ])
 const keyword = ref('要看瀑布挂前川')
 const baseList = ref([
-	{ url: '/pages/seat/seat', name: 'photo', title: '招生信息' },
-	{ url: '/pages/seat/seat', name: 'lock', title: '院校信息' },
-	{ url: '/pages/seat/seat', name: 'bookmark', title: '自习室' },
-	{ url: '/pages/seat/seat', name: 'star', title: '自习室' },
-	{ url: '/pages/seat/seat', name: 'star', title: '自习室' },
-	{ url: '/pages/seat/seat', name: 'star', title: '自习室' },
-	{ url: '/pages/seat/seat', name: 'star', title: '更多' },
+	{ url: '/pages/rese/rese', name: 'photo', title: '招生信息' },
+	{ url: '/pages/rese/rese', name: 'lock', title: '院校信息' },
+	{ url: '/pages/rese/rese', name: 'bookmark', title: '自习室' },
+	{ url: '/pages/rese/rese', name: 'star', title: '自习室' },
+	{ url: '/pages/rese/rese', name: 'star', title: '自习室' },
+	{ url: '/pages/rese/rese', name: 'star', title: '自习室' },
+	{ url: '/pages/rese/rese', name: 'star', title: '更多' },
 ])
 const click = (index : number) => {
 	uni.navigateTo({

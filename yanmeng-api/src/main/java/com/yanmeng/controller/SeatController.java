@@ -1,8 +1,8 @@
 package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.bo.ReservationLogBO;
-import com.yanmeng.common.service.SeatService;
+import com.yanmeng.generator.entity.bo.ReservationLogBO;
+import com.yanmeng.service.SeatService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

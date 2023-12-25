@@ -27,16 +27,16 @@ public class SqlCodegen {
     }
 
     public static GlobalConfig createGlobalConfigUseStyle() {
-        String sourceDir = System.getProperty("user.dir") + "/yanmeng-common";
+//        String sourceDir = System.getProperty("user.dir") + "/yanmeng-common";
+        String sourceDir = System.getProperty("user.dir") + "/yanmeng-generator";
         //创建配置内容
         GlobalConfig globalConfig = new GlobalConfig();
 
         // 设置文件输出目录
         globalConfig.setSourceDir(sourceDir + "/src/main/java");
-        // 设置MapperXml路径
 
         //设置根包
-        globalConfig.setBasePackage("com.yanmeng.common");
+        globalConfig.setBasePackage("com.yanmeng.generator");
 
         //设置表前缀和只生成哪些表
         globalConfig.setTablePrefix("t_");
@@ -49,14 +49,22 @@ public class SqlCodegen {
         globalConfig.setEntityPackage(globalConfig.getBasePackage() + ".entity.bo");
 
         // 设置生成service
-        globalConfig.enableService();
+        globalConfig.enableService()
+                .setOverwriteEnable(true)
+                .setClassSuffix("BaseService");
+        globalConfig.setServicePackage(globalConfig.getBasePackage() + ".base.service");
         // 设置生成serviceImpl
-        globalConfig.enableServiceImpl();
+        globalConfig.enableServiceImpl()
+                .setOverwriteEnable(true)
+                .setClassSuffix("BaseServiceImpl");
+        globalConfig.setServiceImplPackage(globalConfig.getBasePackage() + ".base.service.impl");
         // 设置生成 mapperXml
-        globalConfig.enableMapperXml();
+        globalConfig.enableMapperXml()
+                .setOverwriteEnable(true);
         globalConfig.setMapperXmlPath(sourceDir + "/src/main/resources/mapper");
         //设置生成 mapper
-        globalConfig.setMapperGenerateEnable(true);
+        globalConfig.enableMapper()
+                .setOverwriteEnable(true);
 
         return globalConfig;
     }

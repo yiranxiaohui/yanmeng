@@ -32,9 +32,15 @@
 			}
 		},
 		{
-			"path": "pages/seat/seat",
+			"path": "pages/rese/rese",
 			"style": {
 				"navigationBarTitleText": "自习室预约"
+			}
+		},
+		{
+			"path": "pages/rese/list/list",
+			"style": {
+				"navigationBarTitleText": "自习室列表"
 			}
 		}
 	],

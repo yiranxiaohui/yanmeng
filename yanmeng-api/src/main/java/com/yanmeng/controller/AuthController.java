@@ -2,9 +2,9 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.bo.UserBO;
 import com.yanmeng.common.entity.dto.LoginDTO;
-import com.yanmeng.common.service.AuthService;
+import com.yanmeng.generator.entity.bo.UserBO;
+import com.yanmeng.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
