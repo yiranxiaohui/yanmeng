@@ -30,6 +30,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserBO> implements 
 
     @Override
     public UserBO getUserInfo(Long userId) {
+        if(null == userId) throw new GlobalException(Status.USERPARAMERROR);
         UserBO user = getById(userId);
         if(null == user) throw new GlobalException(Status.USERNOTFOUND);
         setUserAavtar(user);

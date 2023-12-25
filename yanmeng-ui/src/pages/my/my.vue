@@ -24,14 +24,14 @@ onShow(() => {
   const tempUser = uni.getStorageSync('user')
   if(!tempUser){
     loginStatus.value = false
-    userInfo()
-      .then((data : MyResult) => {
-        if(data.code == 200){
-          user.value = data.data
-          uni.setStorageSync('user', user.value);
-          loginStatus.value = true
-        }
-      })
+    if(uni.getStorageSync('token') == null) console.log("未登录")
+    else userInfo().then((data : MyResult) => {
+      if(data.code == 200){
+        user.value = data.data
+        uni.setStorageSync('user', user.value);
+        loginStatus.value = true
+      }
+    })
   }else{
     loginStatus.value = !!user.value
     user.value = tempUser;
