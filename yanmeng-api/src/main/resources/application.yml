@@ -26,3 +26,5 @@ safety:
     secretKey: w-JranjpxtC30ch9_ESsefeNz8ZDK7jXQrgWuDBH
     bucketName: yanmeng-oss
     domain: http://cdn.huinao.top
+mybatis-flex:
+  mapper-locations: classpath:mapper/*/*Mapper.xml

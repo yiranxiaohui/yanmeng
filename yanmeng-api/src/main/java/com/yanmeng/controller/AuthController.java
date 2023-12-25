@@ -8,6 +8,7 @@ import com.yanmeng.common.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,6 +26,7 @@ public class AuthController {
     private String tokenName;
     @Value("${safety.toke.prefix}")
     private String tokenPrefix;
+    @Qualifier("AuthServiceImpl")
     private final AuthService authService;
     private final HttpServletResponse response;
     private final HttpServletRequest request;
