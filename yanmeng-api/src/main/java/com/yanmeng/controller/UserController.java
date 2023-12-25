@@ -2,8 +2,8 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.bo.UserBO;
-import com.yanmeng.common.service.UserService;
+import com.yanmeng.generator.entity.bo.UserBO;
+import com.yanmeng.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

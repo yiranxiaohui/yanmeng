@@ -21,11 +21,11 @@ public class TokenInterceptor implements HandlerInterceptor {
     private String jwtName;
     @Value("${safety.toke.prefix}")
     private String jwtPrefix;
-    @Autowired
-    private StringRedisTemplate redisTemplate;
+    private final StringRedisTemplate redisTemplate;
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        if("OPTIONS".equals(request.getMethod())) return true;
         String str = request.getHeader(jwtName);
         if(StringUtils.hasLength(str)){
             String token = str.replaceFirst(jwtPrefix + " ", "");
@@ -34,5 +34,10 @@ public class TokenInterceptor implements HandlerInterceptor {
             request.setAttribute("userId", Long.parseLong(userId));
         }else throw new GlobalException(Status.TOKENEXCEPTION);
         return true;
+    }
+
+    @Autowired
+    public TokenInterceptor(StringRedisTemplate redisTemplate) {
+        this.redisTemplate = redisTemplate;
     }
 }

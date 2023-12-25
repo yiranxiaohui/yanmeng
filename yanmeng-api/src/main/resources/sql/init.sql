@@ -92,12 +92,29 @@ create table t_user_reservation (
     id int not null auto_increment primary key comment 'ID',
     user_id bigint(64) comment '用户ID',
     reservation_id int comment '预约记录ID'
-)  engine InnoDB default charset = utf8mb4 comment '用户预约记录表';
+) engine InnoDB default charset = utf8mb4 comment '用户预约记录表';
 
 insert into  t_user_reservation values (null, 1001, 1);
 insert into  t_user_reservation values (null, 1002, 2);
 insert into  t_user_reservation values (null, 45714692509696, 3);
 insert into  t_user_reservation values (null, 45714692509696, 4);
+
+drop table if exists t_study_room;
+create table t_study_room (
+    st_id int not null auto_increment primary key comment '自习室ID',
+    building varchar(255) comment '建筑物名称',
+    floor varchar(64) comment '楼层信息',
+    room_num varchar(64) comment '房间号码',
+    purpose varchar(255) comment '房间',
+    open_time time comment '开放时间',
+    close_time time comment '关闭时间',
+    seat_total int comment '座位总数'
+) engine InnoDB default charset = utf8mb4 comment '自习室表';
+
+insert into t_study_room values (null, '图书馆', '二楼', '207室', '学生共享空间', '07:00:00', '22:30:00', 223);
+insert into t_study_room values (null, '图书馆', '三楼', '301室', '文学类图书浏览室', '07:00:00', '22:30:00', 64);
+insert into t_study_room values (null, '图书馆', '四楼', '401室', '经济管理类图书阅览室(一)', '07:00:00', '22:30:00', 156);
+
 
 
 
