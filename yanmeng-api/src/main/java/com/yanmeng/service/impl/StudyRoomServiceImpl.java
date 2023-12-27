@@ -1,5 +1,6 @@
 package com.yanmeng.service.impl;
 
+import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.generator.base.service.StudyRoomBaseService;
 import com.yanmeng.generator.entity.bo.StudyRoomBO;
 import com.yanmeng.service.StudyRoomService;
@@ -19,6 +20,11 @@ public class StudyRoomServiceImpl implements StudyRoomService {
     @Override
     public List<StudyRoomBO> getStudyRoomList() {
         return studyRoomBaseService.list();
+    }
+
+    @Override
+    public StudyRoomBO getStudyRoom(int stId) {
+        return studyRoomBaseService.getOne(new QueryWrapper().eq("st_id", stId));
     }
 
     @Autowired

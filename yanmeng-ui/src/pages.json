@@ -42,6 +42,12 @@
 			"style": {
 				"navigationBarTitleText": "自习室列表"
 			}
+		},
+		{
+			"path": "pages/rese/list/seat/seat",
+			"style": {
+				"navigationBarTitleText": "座位列表"
+			}
 		}
 	],
 	"tabBar": {

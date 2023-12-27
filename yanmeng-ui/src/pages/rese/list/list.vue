@@ -2,27 +2,35 @@
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 import { getStudyRoomList } from '@/api/st/st';
+import type { StudyRoom } from '@/types/data';
 
-const dataList = ref([]);
+const dataList = ref(Array<StudyRoom>());
 
 onShow(() => {
     getStudyRoomList().then((res) => {
-        dataList.value = res.data;
+        dataList.value = res.data as Array<StudyRoom>;
+        console.log(dataList.value);
     })
 });
+
+const navTo = (stId : number) => {
+    uni.navigateTo({
+        url: '/pages/rese/list/seat/seat' + '?stId=' + stId
+    })
+}
 
 </script>
 
 <template>
     <view>
-        <u-row class="u-m-b-20 u-m-t-20 position" justify="center" v-for="item in dataList">
+        <up-row class="u-m-b-20 u-m-t-20 position" justify="center" v-for="item in dataList">
             <view class="box-1">
-                <u-row justify="center" class="u-m-t-20 u-m-l-15">
+                <up-row justify="center" class="u-m-t-20 u-m-l-15">
                     <u-col justify="start" span="12">
                         <up-text :text="item.building+'-'+item.floor+item.roomNum+'-'+item.purpose"></up-text>
                     </u-col>
-                </u-row>
-                <u-row justify="start" span="12" class="u-flex-x u-m-t-5">
+                </up-row>
+                <up-row justify="start" span="12" class="u-flex-x u-m-t-5">
                     <u-col span="9">
                         <u-row justify="start" span="12" class="u-m-t-20 u-m-l-15">
                             <u-col span="3">
@@ -42,11 +50,11 @@ onShow(() => {
                         </u-row>
                     </u-col>
                     <u-col span="3" justify="center">
-                        <u-button type="primary" class="button" text="选座"></u-button>
+                        <u-button type="primary" class="button" text="选座" @click="navTo(item.stId)"></u-button>
                     </u-col>
-                </u-row>
+                </up-row>
             </view>
-        </u-row>
+        </up-row>
     </view>
 </template>
 

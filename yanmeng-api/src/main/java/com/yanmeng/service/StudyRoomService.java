@@ -10,4 +10,6 @@ import java.util.List;
  **/
 public interface StudyRoomService {
     List<StudyRoomBO> getStudyRoomList();
+
+    StudyRoomBO getStudyRoom(int stId);
 }

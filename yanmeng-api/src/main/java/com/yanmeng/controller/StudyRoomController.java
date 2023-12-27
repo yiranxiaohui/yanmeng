@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -26,6 +27,12 @@ public class StudyRoomController {
     public Result<List<StudyRoomBO>> getStudyRoomList(){
         List<StudyRoomBO> list = studyRoomService.getStudyRoomList();
         return Result.ok(Status.SELECTSUCCESS.getMsg(), list);
+    }
+
+    @GetMapping()
+    public Result<StudyRoomBO> getStudyRoom(@RequestParam int stId){
+        StudyRoomBO studyRoom = studyRoomService.getStudyRoom(stId);
+        return Result.ok(Status.SELECTSUCCESS.getMsg(), studyRoom);
     }
 
     @Autowired

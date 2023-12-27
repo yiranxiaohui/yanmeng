@@ -20,3 +20,23 @@ export const getStudyRoomList = () : Promise<any> => {
         });
     })
 }
+
+export const getStudyRoom = (stId : number) : Promise<any> => {
+    return new Promise((resolve, reject) => {
+        uni.request({
+            header: {
+				'Authorization': 'Bearer ' + uni.getStorageSync('token')
+			},
+			url: Server + '/st' + '?stId=' + stId,
+			method: 'GET',
+			success: (res) => {
+                const myResult: MyResult = res.data as MyResult;
+                resolve(myResult);
+			},
+			fail: (err) => {
+				console.error(err);
+				reject(err);
+			}
+        });
+    })
+}
