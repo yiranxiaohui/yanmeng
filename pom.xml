@@ -13,6 +13,7 @@
         <module>yanmeng-common</module>
         <module>yanmeng-api</module>
         <module>yanmeng-generator</module>
+        <module>yanmeng-quartz</module>
     </modules>
     <properties>
         <java.version>17</java.version>
