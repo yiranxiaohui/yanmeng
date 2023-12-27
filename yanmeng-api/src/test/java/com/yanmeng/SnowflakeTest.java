@@ -1,6 +1,7 @@
 package com.yanmeng;
 
 import com.yanmeng.common.utils.SnowflakeUtils;
+import org.junit.Before;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +14,7 @@ import java.util.Date;
  **/
 @SpringBootTest
 public class SnowflakeTest {
+
     @Autowired
     private SnowflakeUtils snowflakeUtils;
 

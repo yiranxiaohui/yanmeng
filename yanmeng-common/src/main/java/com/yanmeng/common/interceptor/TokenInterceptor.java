@@ -27,6 +27,7 @@ public class TokenInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         if("OPTIONS".equals(request.getMethod())) return true;
         String str = request.getHeader(jwtName);
+        System.out.println(str);
         if(StringUtils.hasLength(str)){
             String token = str.replaceFirst(jwtPrefix + " ", "");
             String userId = redisTemplate.opsForValue().get(token);

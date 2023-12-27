@@ -4,6 +4,7 @@ import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.generator.entity.bo.StudyRoomBO;
 import com.yanmeng.service.StudyRoomService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +20,8 @@ import java.util.List;
  **/
 @RestController
 @RequestMapping("/st")
-public class StudyRoomController {
+@Tag(name = "自习室接口")
+        public class StudyRoomController {
     private final StudyRoomService studyRoomService;
     private final HttpServletRequest request;
 

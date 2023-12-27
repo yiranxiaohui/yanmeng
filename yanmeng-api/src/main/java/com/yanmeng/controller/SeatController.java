@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.generator.entity.bo.ReservationLogBO;
 import com.yanmeng.service.SeatService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +19,8 @@ import java.util.stream.Collectors;
  **/
 @RequestMapping("/seat")
 @RestController
-public class SeatController {
+@Tag(name = "座位接口")
+        public class SeatController {
     private final SeatService seatService;
 
     /**

@@ -4,6 +4,8 @@ import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.generator.entity.bo.UserBO;
 import com.yanmeng.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
  **/
 @RequestMapping("/user")
 @RestController
+@Tag(name = "用户接口")
 public class UserController {
     private final UserService userService;
     private final HttpServletRequest request;

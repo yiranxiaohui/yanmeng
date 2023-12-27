@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.service.UploadService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,7 +17,8 @@ import org.springframework.web.multipart.MultipartFile;
  **/
 @RestController
 @RequestMapping("/upload")
-public class UploadController {
+@Tag(name = "上传接口")
+        public class UploadController {
     private final UploadService uploadService;
 
     @PostMapping("/avatar")
