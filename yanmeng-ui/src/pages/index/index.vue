@@ -32,11 +32,12 @@ const keyword = ref('要看瀑布挂前川')
 const baseList = ref([
 	{ url: '/pages/rese/rese', name: 'photo', title: '招生信息' },
 	{ url: '/pages/rese/rese', name: 'lock', title: '院校信息' },
+	{ url: '/pages/rese/rese', name: 'file-text', title: '报名信息' },
 	{ url: '/pages/rese/rese', name: 'bookmark', title: '自习室' },
-	{ url: '/pages/rese/rese', name: 'star', title: '自习室' },
-	{ url: '/pages/rese/rese', name: 'star', title: '自习室' },
-	{ url: '/pages/rese/rese', name: 'star', title: '自习室' },
-	{ url: '/pages/rese/rese', name: 'star', title: '更多' },
+	{ url: '/pages/rese/rese', name: 'edit-pen', title: '刷题' },
+	{ url: '/pages/rese/rese', name: 'bag', title: '商城' },
+	{ url: '/pages/rese/rese', name: 'server-man', title: '客服' },
+	{ url: '/pages/rese/rese', name: 'more-circle', title: '更多' },
 ])
 const click = (index : number) => {
 	uni.navigateTo({
