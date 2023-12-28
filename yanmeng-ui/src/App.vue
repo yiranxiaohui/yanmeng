@@ -11,5 +11,6 @@ onHide(() => {
 });
 </script>
 <style lang="scss">
+@import "~@/static/iconfont.css";
 @import "uview-plus/index.scss";
 </style>

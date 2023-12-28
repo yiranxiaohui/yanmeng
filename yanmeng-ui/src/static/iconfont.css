@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "custom-icon"; /* Project id 4391113 */
+  /* Color fonts */
+  src: 
+       url('data:application/x-font-woff2;charset=utf-8;base64,d09GMgABAAAAAAHgAAwAAAAAA/AAAAGRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIhwjEgZgADwKgQyBBQE2AiQDDgsMAAQgBYIUByAbCgPInoHjOk3Vpq6yTfVV+TOJh/9fo933R9Ylmadd1KaxhCYasmjGM8lCok7o2OlmQ4Y8Q+e68oGmrnG8w0VpRNB8wh9iT58us+6J4WU8clMssSsaUObPmhf36fs7wAll8f1ggQQcZd7q9BgRm5ke9UsWU3p0AIF+jEISqSpDDkI09HOf77TyXDxVyNOzdBVwuhWJq4zYAlwMOrJzxrbA38wv2b32Htk9NikgSW8wAwxVZBiFRUYTK4CSC8nNty3g269TfyvF9gJ0n26ZA2wCkHtnCCl19vbevHbj/tQTA64X3XqjO++JPkeiX3fWYyB60oGXH/ccb+z68EQ9oalx4Hmvpn5ZN5rqZXWFPnz1sFYbvZnQmvfV2S1hDv7vxJHS19d/lls7bf/hX/qIUnKQLynNqdCsvogGUX6ofFUgCpNeb14q7cAi7xLGgc4m/UQCzBwkgrklKViY9jxdWvJyyeVwWkwkncJi5qs0LqPMTiNTRTHZHM1jMV1ZEgVYwGKVWGUnpps4wiII+BADbf5UBQAA') format('woff2');
+}
+
+.custom-icon {
+  font-family: "custom-icon" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.custom-icon-zuowei:before {
+  content: "\e618";
+}
+

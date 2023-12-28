@@ -4,6 +4,8 @@ import { getStudyRoom } from '@/api/st/st';
 import type { StudyRoom } from '@/types/data';
 import type { MyResult } from "@/types/request";
 import SelectState from "@/pages/template/select-state.vue";
+import yIcon from "@/pages/template/y-icon.vue";
+
 import { ref } from 'vue';
 import moment from 'moment';
 const stData = ref({} as StudyRoom);
@@ -51,14 +53,19 @@ onLoad((data) => {
         <view class="seat">
             <u-row justify="start" class="u-p-t-10">
                 <u-col span="3">
-                    <select-state textSpan="4" text="已选" color="blue" />
+                    <select-state :textSpan="4" text="已选" color="blue" />
                 </u-col>
                 <u-col span="3">
-                    <select-state textSpan="5" text="可选" color="white" />
+                    <select-state :textSpan="5" text="可选" color="white" />
                 </u-col>
                 <u-col span="3">
-                    <select-state textSpan="6" text="不可选" color="gray" />
+                    <select-state :textSpan="6" text="不可选" color="gray" />
                 </u-col>
+            </u-row>
+            <u-row justify="start" class="u-p-t-10">
+                <y-icon name="zuowei"></y-icon>
+                <!-- <u-icon name="zuowei" customPrefix="custom-icon"></u-icon> -->
+                <i class="custom-icon custom-icon-zuowei"></i>
             </u-row>
         </view>
     </view>
