@@ -1,4 +1,4 @@
-package com.yanmeng.common.exception.handler;
+package com.yanmeng.handler;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.exception.GlobalException;

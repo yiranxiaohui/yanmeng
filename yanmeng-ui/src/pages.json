@@ -48,6 +48,12 @@
 			"style": {
 				"navigationBarTitleText": "座位列表"
 			}
+		},
+		{
+			"path": "pages/teacher/teacher",
+			"style": {
+				"navigationBarTitleText": "助教"
+			}
 		}
 	],
 	"tabBar": {
@@ -57,6 +63,12 @@
 				"selectedIconPath": "static/tabbar/index-active.png",
 				"pagePath": "pages/index/index",
 				"text": "主页"
+			},
+			{
+				"iconPath": "static/tabbar/teacher.png",
+				"selectedIconPath": "static/tabbar/teacher-active.png",
+				"pagePath": "pages/teacher/teacher",
+				"text": "助教"
 			},
 			{
 				"iconPath": "static/tabbar/my.png",

@@ -18,18 +18,19 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/upload")
 @Tag(name = "上传接口")
-        public class UploadController {
+public class UploadController {
     private final UploadService uploadService;
-
+    private final HttpServletRequest request;
     @PostMapping("/avatar")
-    public Result<String> upload(MultipartFile file, HttpServletRequest request) {
+    public Result<String> upload(MultipartFile file) {
         Long userId = (Long) request.getAttribute("userId");
         uploadService.uploadAvatarByBytes(userId, file);
         return Result.ok(Status.UPLOADSUCCESS.getMsg());
     }
 
     @Autowired
-    public UploadController(UploadService uploadService) {
+    public UploadController(UploadService uploadService, HttpServletRequest request) {
         this.uploadService = uploadService;
+        this.request = request;
     }
 }

@@ -1,11 +1,10 @@
-package com.yanmeng.common.config;
+package com.yanmeng.config;
 
-import com.yanmeng.common.interceptor.TokenInterceptor;
+import com.yanmeng.interceptor.TokenInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
@@ -20,6 +19,7 @@ public class GlobalCorsConfiguration implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(tokenInterceptor)
                 .excludePathPatterns("/auth/**")
+                .excludePathPatterns("/chat/sse")
                 .excludePathPatterns("/**/login/**")
                 .excludePathPatterns("/swagger-resources/**", "/webjars/**", "/api-docs/**","/v3/**","/swagger-ui.html/**")
                 .excludePathPatterns("/swagger-ui/**","/api-docs/**")

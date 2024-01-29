@@ -1,4 +1,4 @@
-package com.yanmeng.common.interceptor;
+package com.yanmeng.interceptor;
 
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.common.exception.GlobalException;

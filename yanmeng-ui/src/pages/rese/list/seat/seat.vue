@@ -4,12 +4,12 @@ import { getStudyRoom } from '@/api/st/st';
 import type { StudyRoom } from '@/types/data';
 import type { MyResult } from "@/types/request";
 import SelectState from "@/pages/template/select-state.vue";
-import yIcon from "@/pages/template/y-icon.vue";
 
 import { ref } from 'vue';
 import moment from 'moment';
 const stData = ref({} as StudyRoom);
 const date = ref('')
+let num = 0
 onLoad((data) => {
     const st = data as StudyRoom
     console.log(st)
@@ -17,6 +17,8 @@ onLoad((data) => {
         if(res.code == 200){
             stData.value = res.data
             date.value = moment().format('YYYY-MM-DD')
+            num = Math.trunc(stData.value.seatTotal / 4)
+            console.log(num)
             console.log(stData.value)
             console.log(date.value)
         }
@@ -62,11 +64,12 @@ onLoad((data) => {
                     <select-state :textSpan="6" text="不可选" color="gray" />
                 </u-col>
             </u-row>
-            <u-row justify="start" class="u-p-t-10">
-                <y-icon name="zuowei"></y-icon>
-                <!-- <u-icon name="zuowei" customPrefix="custom-icon"></u-icon> -->
-                <i class="custom-icon custom-icon-zuowei"></i>
-            </u-row>
+            <!-- <u-grid align="center" :col="6" class="u-p-l-20 u-p-r-20 u-p-t-20">
+                <u-grid-item v-for="item in stData.seatTotal" class="box">
+                    <i class="custom-icon custom-icon-zuowei" style="font-size: 20px;"></i>
+                    <up-text type="info" :text="item" align="center"></up-text>c
+                </u-grid-item>
+            </u-grid> -->
         </view>
     </view>
 </template>
@@ -78,7 +81,9 @@ onLoad((data) => {
     width: 100%;
 }
 .box{
-    height: 10px;
-    width: 10px;
+    margin: 9px;
+    height: 50px;
+    border: #c7c7c7 solid 2px;
+    border-radius: 5px;
 }
 </style>

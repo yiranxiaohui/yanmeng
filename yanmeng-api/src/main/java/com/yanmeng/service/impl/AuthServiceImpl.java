@@ -9,6 +9,7 @@ import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.generator.base.service.UserBaseService;
 import com.yanmeng.generator.entity.bo.UserBO;
 import com.yanmeng.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserBaseService userService;
     private final StringRedisTemplate redisTemplate;
     private final SnowflakeUtils snowflakeUtils;
+    private final HttpServletRequest request;
 
     @Override
     public String login(LoginDTO login) {
@@ -40,6 +42,11 @@ public class AuthServiceImpl implements AuthService {
         String token = UUID.randomUUID().toString().replace("-", "");
         // 把Token存进Redis中，有效期为24小时
         redisTemplate.opsForValue().set(token, String.valueOf(user.getUserId()), 24, TimeUnit.HOURS);
+        // 刷新用户最后登录时间
+        user.setLastLoginTime(LocalDateTime.now());
+        // 刷新用户最后登录IP
+        user.setLastLoginIp(request.getLocalAddr());
+        userService.updateById(user);
         return token;
     }
 
@@ -76,9 +83,10 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Autowired
-    public AuthServiceImpl(UserBaseService userService, StringRedisTemplate redisTemplate, SnowflakeUtils snowflakeUtils) {
+    public AuthServiceImpl(UserBaseService userService, StringRedisTemplate redisTemplate, SnowflakeUtils snowflakeUtils, HttpServletRequest request) {
         this.userService = userService;
         this.redisTemplate = redisTemplate;
         this.snowflakeUtils = snowflakeUtils;
+        this.request = request;
     }
 }

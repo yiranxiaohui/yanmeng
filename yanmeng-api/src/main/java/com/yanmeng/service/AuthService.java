@@ -15,7 +15,6 @@ public interface AuthService {
      */
     String login(LoginDTO loginDTO);
 
-
     void register(UserBO user);
 
     void logout(String token);

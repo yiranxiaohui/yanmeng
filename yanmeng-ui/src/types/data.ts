@@ -8,3 +8,8 @@ export type StudyRoom = {
     seatTotal: number;
     stId: number;
 };
+
+export type ChatData = {
+    quiz: string;
+    reply: string;
+}

@@ -63,7 +63,7 @@ const navTo = (stId : number) => {
     width: 100px;
 }
 .box-1{
-    border: #ededed solid 2px;;
+    border: #ededed solid 2px;
     width: 350px;
     height: 100px;
     border-radius: 10px; 
