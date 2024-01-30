@@ -3,12 +3,13 @@ package com.yanmeng.controller;
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.common.entity.dto.ChatDTO;
+import com.yanmeng.socket.WebSocket;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
@@ -21,11 +22,22 @@ import java.io.IOException;
 @RequestMapping("/chat")
 @Slf4j
 public class ChatController {
+
+    private final HttpServletRequest request;
+    @GetMapping("/socket")
+    public void getChatMessage(){
+        Long userId = (Long) request.getAttribute("userId");
+        WebSocket.sendMessage(""+userId, "START");
+        WebSocket.sendMessage(""+userId, "你好啊，");
+        WebSocket.sendMessage(""+userId, "在干嘛！");
+        WebSocket.sendMessage(""+userId, "别回我！");
+        WebSocket.sendMessage(""+userId, "END");
+    }
+
     @GetMapping("/sse")
     public SseEmitter getSseEmitter(){
         log.info("--->");
         SseEmitter sseEmitter = new SseEmitter();
-
         try {
             sseEmitter.send(SseEmitter.event().id("[START]").data("开始！"));
             sseEmitter.send(SseEmitter.event().id("[DATA]").data("你好啊，"));
@@ -44,4 +56,8 @@ public class ChatController {
         return Result.ok(Status.SUCCESS.getMsg(), new ChatDTO("你好啊"));
     }
 
+    @Autowired
+    public ChatController(HttpServletRequest request) {
+        this.request = request;
+    }
 }

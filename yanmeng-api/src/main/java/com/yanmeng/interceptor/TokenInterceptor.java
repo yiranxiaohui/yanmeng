@@ -4,10 +4,12 @@ import com.yanmeng.common.entity.Status;
 import com.yanmeng.common.exception.GlobalException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -16,6 +18,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
  * USER: admin
  **/
 @Component
+@Slf4j
 public class TokenInterceptor implements HandlerInterceptor {
     @Value("${safety.toke.name}")
     private String jwtName;
@@ -27,7 +30,7 @@ public class TokenInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         if("OPTIONS".equals(request.getMethod())) return true;
         String str = request.getHeader(jwtName);
-        System.out.println(str);
+//        log.info(str);
         if(StringUtils.hasLength(str)){
             String token = str.replaceFirst(jwtPrefix + " ", "");
             String userId = redisTemplate.opsForValue().get(token);
