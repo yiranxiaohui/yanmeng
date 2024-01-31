@@ -38,7 +38,7 @@ public class WebSocket {
     public void onClose(@PathParam("userId") String userId){
         webSockets.remove(this);
         sessions.remove(userId);
-        log.info("【websocket消息】连接断开，总数：{}", webSockets.size());
+//        log.info("【websocket消息】连接断开，总数：{}", webSockets.size());
     }
 
     @OnMessage

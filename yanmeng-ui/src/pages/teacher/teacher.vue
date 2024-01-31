@@ -63,41 +63,36 @@ const send = () => {
                 </up-col>
             </up-row>
         </view>
-        <view class="list">
-            <u-list height="623">
-                <u-list-item v-for="(item, index) in data" :key="index" :anchor="anchor">
-                    <view class="u-p-t-20 u-p-l-10">
-                        <up-row align="top" justify="end">
-                            <up-col span="9.8" textAlign="right">
-                                <up-text class="text" :text="item.quiz"></up-text>
-                            </up-col>
-                            <up-col span="1.3">
-                                <u-avatar
-                                    :src="avatar"
-                                    fontSize="22"
-                                ></u-avatar>
-                            </up-col>
-                        </up-row>
-                        <up-row align="top" class="u-p-t-20">
-                            <up-col span="1.3">
-                                <u-avatar
-                                    src="../../static/tabbar/teacher.png"
-                                    fontSize="22"
-                                ></u-avatar>
-                            </up-col>
-                            <up-col span="9.5">
-                                <up-row class="direction-y">
-                                    <up-col span="12">
-                                        <up-text class="text" :text="item.reply"></up-text>
-                                    </up-col>
-                                </up-row>
+        <scroll-view scroll-y="true" class="list scroll-Y">
+            <view class="u-p-t-20 u-p-l-10" v-for="(item, index) in data" :key="index">
+                <up-row align="top" justify="end">
+                    <up-col span="9.8" textAlign="right">
+                        <up-text class="text" :text="item.quiz"></up-text>
+                    </up-col>
+                    <up-col span="1.3">
+                        <u-avatar
+                            :src="avatar"
+                            fontSize="22"
+                        ></u-avatar>
+                    </up-col>
+                </up-row>
+                <up-row align="top" class="u-p-t-20">
+                    <up-col span="1.3">
+                        <u-avatar
+                            src="../../static/tabbar/teacher.png"
+                            fontSize="22"
+                        ></u-avatar>
+                    </up-col>
+                    <up-col span="9.5">
+                        <up-row class="direction-y">
+                            <up-col span="12">
+                                <up-text class="text" :text="item.reply"></up-text>
                             </up-col>
                         </up-row>
-                    </view>
-                </u-list-item>
-            </u-list>
-        </view>
-        
+                    </up-col>
+                </up-row>
+            </view>
+        </scroll-view>
     </view>
 </template>
 
@@ -131,5 +126,6 @@ page{
 .list {
     display: flex;
     height: 100%;
+    flex-direction: column;
 }
 </style>
