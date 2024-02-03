@@ -63,7 +63,7 @@ const send = () => {
                 </up-col>
             </up-row>
         </view>
-        <scroll-view scroll-y="true" class="list scroll-Y">
+        <scroll-view scroll-y="true" class="list">
             <view class="u-p-t-20 u-p-l-10" v-for="(item, index) in data" :key="index">
                 <up-row align="top" justify="end">
                     <up-col span="9.8" textAlign="right">

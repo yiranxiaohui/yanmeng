@@ -22,6 +22,10 @@ public class Result<T> {
         return new Result<T>(200, msg, null);
     }
 
+    public static <T> Result<T> ok(Status status){
+        return new Result<T>(status.getCode(),status.getMsg(), null);
+    }
+
     public static <T> Result<T> ok(String msg, T data){
         return new Result<T>(200, msg, data);
     }

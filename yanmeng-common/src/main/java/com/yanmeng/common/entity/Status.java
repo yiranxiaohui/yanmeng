@@ -14,7 +14,7 @@ public enum Status {
     LOGOUTSUCCESS(200, "注销成功！"),
     UPLOADSUCCESS(200,"上传成功！"),
     SELECTSUCCESS(200, "查询成功！"),
-    SUCCESS(200, "查询成功！"),
+    SUCCESS(200, "获取成功！"),
     USERNOTFOUND(420, "用户不存在"),
     TOKENEXCEPTION(421, "未获取到有效Token，请检查Token"),
     USERALREADYFOUND(422, "用户已存在"),
@@ -22,7 +22,8 @@ public enum Status {
     PASSWORDERROR(424, "你输入的密码错误"),
     LOGOUTERROR(425, "注销失败"),
     UPLOADERROR(426, "上传失败"),
-
+    LOGINERROR(427, "用户名或密码错误！"),
+    AUTHNOTFOUND(427, "你还未登录！"),
     TOKENBUILDERROR(520, "Token生成错误");
 
 

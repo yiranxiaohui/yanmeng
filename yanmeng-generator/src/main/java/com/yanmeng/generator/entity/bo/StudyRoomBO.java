@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
  * 自习室表 实体类。
  *
  * @author admin
- * @since 2023-12-25
+ * @since 2024-02-01
  */
 @Data
 @Builder

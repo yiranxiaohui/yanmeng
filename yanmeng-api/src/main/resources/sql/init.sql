@@ -115,6 +115,88 @@ insert into t_study_room values (null, '图书馆', '二楼', '207室', '学生�
 insert into t_study_room values (null, '图书馆', '三楼', '301室', '文学类图书浏览室', '07:00:00', '22:30:00', 64);
 insert into t_study_room values (null, '图书馆', '四楼', '401室', '经济管理类图书阅览室(一)', '07:00:00', '22:30:00', 156);
 
+drop table if exists t_user_community;
+create table t_user_community (
+    id int not null auto_increment primary key comment 'ID',
+    user_id bigint not null comment '用户ID',
+    community_id bigint not null comment '社区ID'
+) engine InnoDB default charset = utf8mb4 comment '用户社区表';
 
+insert into t_user_community values (null, 45714692509696, 1);
+insert into t_user_community values (null, 45714692509696, 2);
+insert into t_user_community values (null, 45714692509696, 3);
 
+drop table if exists t_community;
+create table t_community (
+    community_id bigint not null primary key comment '社区ID',
+    name varchar(255) not null comment '社区名',
+    image varchar(255) comment '社区图片地址',
+    del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
+    create_time datetime comment '创建时间',
+    create_by bigint(64) comment '创建者ID',
+    remark varchar(500) default null comment '备注'
+) engine InnoDB default charset = utf8mb4 comment '社区表';
 
+insert into t_community values (1, '高数一考研地', '/static/log.png', '0', now(), 1000, '好');
+insert into t_community values (2, '英语一考研地', '/static/log.png', '0', now(), 1000, '好');
+insert into t_community values (3, '政治一考研地', '/static/log.png', '0', now(), 1000, '好');
+
+drop table if exists t_article;
+create table t_article (
+    article_id bigint not null primary key comment '文章ID',
+    theme varchar(255) comment '文章主题',
+    content longtext comment '文章内容',
+    create_time datetime not null comment '创建时间',
+    last_time datetime not null comment '最后编辑时间'
+) engine InnoDB default charset = utf8mb4 comment '文章表';
+
+insert into t_article values (123456, '世界，你好1！', '这是你的第一篇文章，请你仔细阅读其中的规则', now(), now());
+insert into t_article values (1234567, '世界，你好2！', '这是你的第一篇文章，请你仔细阅读其中的规则', now(), now());
+
+drop table if exists t_article_label;
+create table t_article_label (
+    id int not null auto_increment primary key comment 'ID',
+    article_id bigint not null comment '文章ID',
+    label_id bigint not null comment '标签ID'
+) engine InnoDB default charset = utf8mb4 comment '文章标签表';
+
+insert into t_article_label values (null, 123456, 100001);
+insert into t_article_label values (null, 1234567, 100001);
+insert into t_article_label values (null, 123456, 100002);
+insert into t_article_label values (null, 1234567, 100002);
+insert into t_article_label values (null, 123456, 100003);
+insert into t_article_label values (null, 1234567, 100003);
+insert into t_article_label values (null, 123456, 100004);
+insert into t_article_label values (null, 1234567, 100004);
+insert into t_article_label values (null, 123456, 100005);
+insert into t_article_label values (null, 1234567, 100005);
+
+drop table if exists t_label;
+create table t_label (
+    label_id bigint not null primary key comment '标签ID',
+    name varchar(255) not null comment '标签名'
+) engine InnoDB default charset = utf8mb4 comment '标签表';
+
+insert into t_label values (100001, '最新');
+insert into t_label values (100002, '最热');
+insert into t_label values (100003, '推荐');
+insert into t_label values (100004, '蓝星计划');
+insert into t_label values (100005, '只看星主');
+
+drop table if exists t_user_article;
+create table t_user_article (
+    id int not null auto_increment primary key comment 'ID',
+    user_id bigint not null comment '用户ID',
+    article_id bigint not null comment '文章ID'
+) engine InnoDB default charset = utf8mb4 comment '用户文章表';
+
+insert into t_user_article values (null, 45714692509696, 123456);
+
+drop table if exists t_community_article;
+create table t_community_article (
+    id int not null auto_increment primary key comment 'ID',
+    community_id bigint not null comment '社区ID',
+    article_id bigint not null  comment '文章ID'
+) engine InnoDB default charset = utf8mb4 comment '社区文章表';
+
+insert into t_community_article values (null, 1, 123456);

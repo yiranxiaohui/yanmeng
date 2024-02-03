@@ -14,6 +14,7 @@
         <module>yanmeng-api</module>
         <module>yanmeng-generator</module>
         <module>yanmeng-quartz</module>
+        <module>yanmeng-security</module>
     </modules>
     <properties>
         <java.version>17</java.version>
@@ -24,6 +25,7 @@
         <hutool.version>5.8.25</hutool.version>
         <qiniu.version>[7.13.0, 7.13.99]</qiniu.version>
         <springdoc.version>2.1.0</springdoc.version>
+        <fastjson2.version>2.0.46</fastjson2.version>
     </properties>
 
     <dependencyManagement>
@@ -81,6 +83,11 @@
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
                 <version>${springdoc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson2.version}</version>
             </dependency>
 
         </dependencies>

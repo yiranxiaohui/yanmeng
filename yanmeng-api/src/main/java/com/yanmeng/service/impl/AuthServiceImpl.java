@@ -12,6 +12,9 @@ import com.yanmeng.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -47,6 +50,9 @@ public class AuthServiceImpl implements AuthService {
         // 刷新用户最后登录IP
         user.setLastLoginIp(request.getLocalAddr());
         userService.updateById(user);
+        SecurityContext context = SecurityContextHolder.getContext();
+        UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(user.getUsername(), null, null);
+        context.setAuthentication(auth);
         return token;
     }
 

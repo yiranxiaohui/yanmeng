@@ -46,12 +46,6 @@ const click = (index : number) => {
 }
 </script>
 
-<style land="scss">
-/* page{
-	background-color: #ededed;
-} */
-/* .content{
-	background-color: #f8f8f8;
-} */
+<style land="scss" scoped>
 
 </style>

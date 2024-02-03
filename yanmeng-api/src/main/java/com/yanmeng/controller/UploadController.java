@@ -21,6 +21,12 @@ import org.springframework.web.multipart.MultipartFile;
 public class UploadController {
     private final UploadService uploadService;
     private final HttpServletRequest request;
+
+    /**
+     * 头像上传
+     * @param file
+     * @return Result<String>
+     */
     @PostMapping("/avatar")
     public Result<String> upload(MultipartFile file) {
         Long userId = (Long) request.getAttribute("userId");

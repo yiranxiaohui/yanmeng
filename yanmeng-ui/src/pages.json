@@ -56,6 +56,26 @@
 			"style": {
 				"navigationBarTitleText": "助教"
 			}
+		},
+		{
+			"path": "pages/community/community",
+			"style": {
+				"navigationBarTitleText": "社区"
+			}
+		},
+		{
+			"path": "pages/community/create/create",
+			"style": {
+				"navigationBarTitleText": "创建社区",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/community/index/index",
+			"style": {
+				"navigationBarTitleText": "社区主页",
+				"navigationStyle": "custom"
+			}
 		}
 	],
 	"tabBar": {
@@ -71,6 +91,12 @@
 				"selectedIconPath": "static/tabbar/teacher-active.png",
 				"pagePath": "pages/teacher/teacher",
 				"text": "助教"
+			},
+			{
+				"iconPath": "static/tabbar/community.png",
+				"selectedIconPath": "static/tabbar/community-active.png",
+				"pagePath": "pages/community/community",
+				"text": "社区"
 			},
 			{
 				"iconPath": "static/tabbar/my.png",
