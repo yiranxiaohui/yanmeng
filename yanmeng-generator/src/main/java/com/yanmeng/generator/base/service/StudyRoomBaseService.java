@@ -1,14 +1,14 @@
 package com.yanmeng.generator.base.service;
 
 import com.mybatisflex.core.service.IService;
-import com.yanmeng.generator.entity.bo.StudyRoomBO;
+import com.yanmeng.generator.domain.entity.TStudyRoom;
 
 /**
  * 自习室表 服务层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface StudyRoomBaseService extends IService<StudyRoomBO> {
+public interface StudyRoomBaseService extends IService<TStudyRoom> {
 
 }

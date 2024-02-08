@@ -1,0 +1,19 @@
+package com.yanmeng.framework.service;
+
+import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.security.domain.model.LoginUser;
+
+/**
+ * DATETIME: 2024/2/7 21:25
+ * USER: admin
+ **/
+public interface LoginUserService {
+
+    /**
+     * 根据用户名，获取登录用户信息
+     * @param username
+     * @return
+     */
+    LoginUser getLoginUserByUsername(String username);
+
+}

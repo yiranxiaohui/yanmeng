@@ -1,14 +1,14 @@
 package com.yanmeng.generator.base.service;
 
 import com.mybatisflex.core.service.IService;
-import com.yanmeng.generator.entity.bo.UserCommunityBO;
+import com.yanmeng.generator.domain.entity.TUserCommunity;
 
 /**
  * 用户社区表 服务层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface UserCommunityBaseService extends IService<UserCommunityBO> {
+public interface UserCommunityBaseService extends IService<TUserCommunity> {
 
 }

@@ -23,7 +23,7 @@ public class Result<T> {
     }
 
     public static <T> Result<T> ok(Status status){
-        return new Result<T>(status.getCode(),status.getMsg(), null);
+        return new Result<>(status.getCode(),status.getMsg(), null);
     }
 
     public static <T> Result<T> ok(String msg, T data){

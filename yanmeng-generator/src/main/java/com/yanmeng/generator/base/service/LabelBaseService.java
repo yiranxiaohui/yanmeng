@@ -1,14 +1,14 @@
 package com.yanmeng.generator.base.service;
 
 import com.mybatisflex.core.service.IService;
-import com.yanmeng.generator.entity.bo.LabelBO;
+import com.yanmeng.generator.domain.entity.TLabel;
 
 /**
  * 标签表 服务层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface LabelBaseService extends IService<LabelBO> {
+public interface LabelBaseService extends IService<TLabel> {
 
 }

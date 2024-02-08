@@ -2,7 +2,7 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
-import com.yanmeng.service.UploadService;
+import com.yanmeng.framework.service.UploadService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;

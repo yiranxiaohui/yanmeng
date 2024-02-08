@@ -2,9 +2,8 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
-import com.yanmeng.generator.entity.bo.UserBO;
-import com.yanmeng.service.UserService;
-import io.swagger.v3.oas.annotations.Operation;
+import com.yanmeng.framework.service.UserService;
+import com.yanmeng.generator.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +22,9 @@ public class UserController {
     private final UserService userService;
     private final HttpServletRequest request;
     @GetMapping("/info")
-    public Result<UserBO> getUserInfo(){
+    public Result<TUser> getUserInfo(){
         Long userId = (Long) request.getAttribute("userId");
-        UserBO userInfo = userService.getUserInfo(userId);
+        TUser userInfo = userService.getUserInfo(userId);
         return Result.ok(Status.USERINFOSEARCHSUCCESS.getMsg(), userInfo);
     }
 

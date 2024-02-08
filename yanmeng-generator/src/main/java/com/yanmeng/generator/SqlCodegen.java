@@ -44,9 +44,10 @@ public class SqlCodegen {
         //设置生成 entity 并启用 Lombok
         globalConfig.enableEntity()
                 .setWithLombok(true)
-                .setClassSuffix("BO")
+                .setClassPrefix("T")
+                .setClassSuffix("")
                 .setOverwriteEnable(true);
-        globalConfig.setEntityPackage(globalConfig.getBasePackage() + ".entity.bo");
+        globalConfig.setEntityPackage(globalConfig.getBasePackage() + ".domain.entity");
 
         // 设置生成service
         globalConfig.enableService()

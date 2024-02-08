@@ -1,14 +1,14 @@
 package com.yanmeng.generator.mapper;
 
 import com.mybatisflex.core.BaseMapper;
-import com.yanmeng.generator.entity.bo.UserBO;
+import com.yanmeng.generator.domain.entity.TUser;
 
 /**
  * 用户表 映射层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface UserMapper extends BaseMapper<UserBO> {
+public interface UserMapper extends BaseMapper<TUser> {
 
 }

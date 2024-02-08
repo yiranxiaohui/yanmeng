@@ -1,14 +1,14 @@
 package com.yanmeng.generator.base.service;
 
 import com.mybatisflex.core.service.IService;
-import com.yanmeng.generator.entity.bo.ArticleBO;
+import com.yanmeng.generator.domain.entity.TArticle;
 
 /**
  * 文章表 服务层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface ArticleBaseService extends IService<ArticleBO> {
+public interface ArticleBaseService extends IService<TArticle> {
 
 }

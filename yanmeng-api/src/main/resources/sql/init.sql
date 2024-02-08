@@ -36,7 +36,7 @@ create table t_role (
 insert into t_role values (1, 'ADMIN', '0', '0', now(), 1001, '小辉创建的');
 insert into t_role values (2, 'USER', '0', '0', now(), 1001, '小辉创建的');
 
-drop table if exists t_perm;
+drop table if exists t_rights;
 create table t_perm (
     perm_id bigint(64) not null primary key comment '权限ID',
     perm_name varchar(64) comment '权限名称',
@@ -62,6 +62,15 @@ create table t_role_perm (
 insert into t_role_perm values (null, 1, 1);
 insert into t_role_perm values (null, 1, 2);
 
+drop table if exists t_user_perm;
+create table t_user_perm (
+    id int not null auto_increment primary key comment 'ID',
+    user_id bigint(64) comment '用户ID',
+    perm_id bigint(64) comment '权限ID'
+) engine InnoDB default charset = utf8mb4 comment '用户权限表';
+
+insert into t_user_perm values (null, 45714692509696, 1);
+insert into t_user_perm values (null, 45714692509696, 2);
 
 drop table if exists t_user_role;
 create table t_user_role (

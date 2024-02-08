@@ -1,0 +1,20 @@
+package com.yanmeng.framework.service;
+
+import java.util.Set;
+
+/**
+ * DATETIME: 2024/2/7 20:25
+ * USER: admin
+ **/
+public interface RoleService {
+
+
+    /**
+     * 根据用户ID，获取用户角色集合
+     *
+     * @param userId 用户ID
+     * @return 用户角色集合
+     */
+    Set<String> getUserRoleSetByUserId(Long userId);
+
+}

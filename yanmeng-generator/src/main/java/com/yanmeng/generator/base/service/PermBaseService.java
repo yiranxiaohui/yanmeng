@@ -1,14 +1,14 @@
 package com.yanmeng.generator.base.service;
 
 import com.mybatisflex.core.service.IService;
-import com.yanmeng.generator.entity.bo.PermBO;
+import com.yanmeng.generator.domain.entity.TPerm;
 
 /**
  * 角色表 服务层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface PermBaseService extends IService<PermBO> {
+public interface PermBaseService extends IService<TPerm> {
 
 }

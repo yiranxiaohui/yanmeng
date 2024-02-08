@@ -1,14 +1,14 @@
 package com.yanmeng.generator.mapper;
 
 import com.mybatisflex.core.BaseMapper;
-import com.yanmeng.generator.entity.bo.RolePermBO;
+import com.yanmeng.generator.domain.entity.TRolePerm;
 
 /**
  * 角色权限表 映射层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface RolePermMapper extends BaseMapper<RolePermBO> {
+public interface RolePermMapper extends BaseMapper<TRolePerm> {
 
 }

@@ -22,8 +22,12 @@ public enum Status {
     PASSWORDERROR(424, "你输入的密码错误"),
     LOGOUTERROR(425, "注销失败"),
     UPLOADERROR(426, "上传失败"),
-    LOGINERROR(427, "用户名或密码错误！"),
     AUTHNOTFOUND(427, "你还未登录！"),
+    TOKENFAILURE(428, "Token已失效，请重新登录"),
+
+    LOGINERROR(430, "用户名或密码错误！"),
+    LOGINUSERISDELETED(431, "对不起，您的账号已被删除"),
+    LOGINUSERISDEACTIVATED(431, "对不起，您的账号已被删除"),
     TOKENBUILDERROR(520, "Token生成错误");
 
 

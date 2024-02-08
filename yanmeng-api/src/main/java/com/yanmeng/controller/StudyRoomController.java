@@ -2,8 +2,8 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
-import com.yanmeng.generator.entity.bo.StudyRoomBO;
-import com.yanmeng.service.StudyRoomService;
+import com.yanmeng.framework.service.StudyRoomService;
+import com.yanmeng.generator.domain.entity.TStudyRoom;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,14 +26,14 @@ import java.util.List;
     private final HttpServletRequest request;
 
     @GetMapping("/list")
-    public Result<List<StudyRoomBO>> getStudyRoomList(){
-        List<StudyRoomBO> list = studyRoomService.getStudyRoomList();
+    public Result<List<TStudyRoom>> getStudyRoomList(){
+        List<TStudyRoom> list = studyRoomService.getStudyRoomList();
         return Result.ok(Status.SELECTSUCCESS.getMsg(), list);
     }
 
     @GetMapping()
-    public Result<StudyRoomBO> getStudyRoom(@RequestParam int stId){
-        StudyRoomBO studyRoom = studyRoomService.getStudyRoom(stId);
+    public Result<TStudyRoom> getStudyRoom(@RequestParam int stId){
+        TStudyRoom studyRoom = studyRoomService.getStudyRoom(stId);
         return Result.ok(Status.SELECTSUCCESS.getMsg(), studyRoom);
     }
 

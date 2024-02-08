@@ -1,8 +1,8 @@
 package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
-import com.yanmeng.generator.entity.bo.ReservationLogBO;
-import com.yanmeng.service.SeatService;
+import com.yanmeng.framework.service.SeatService;
+import com.yanmeng.generator.domain.entity.TReservationLog;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,9 +29,9 @@ import java.util.stream.Collectors;
      * @return
      */
     @GetMapping("/lately")
-    public Result<List<ReservationLogBO>> getLatelyReservation(HttpServletRequest request){
+    public Result<List<TReservationLog>> getLatelyReservation(HttpServletRequest request){
         Long userId = (Long) request.getAttribute("userId");
-        List<ReservationLogBO> reservationLogList = seatService.getReservationLogList(userId);
+        List<TReservationLog> reservationLogList = seatService.getReservationLogList(userId);
         // 获取前三个数据
         return Result.ok("获取成功！", reservationLogList.stream().limit(3).collect(Collectors.toList()));
     }

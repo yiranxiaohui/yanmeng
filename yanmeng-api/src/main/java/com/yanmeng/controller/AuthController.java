@@ -2,9 +2,9 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.dto.LoginDTO;
-import com.yanmeng.generator.entity.bo.UserBO;
-import com.yanmeng.service.AuthService;
+import com.yanmeng.common.entity.dto.Login;
+import com.yanmeng.framework.service.AuthService;
+import com.yanmeng.generator.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -16,8 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Map;
-
 /**
  * DATETIME: 2023/11/28 14:29
  * USER: admin
@@ -26,9 +24,9 @@ import java.util.Map;
 @RestController
 @Tag(name = "认证接口")
 public class AuthController {
-    @Value("${safety.toke.name}")
+    @Value("${safety.token.header}")
     private String tokenName;
-    @Value("${safety.toke.prefix}")
+    @Value("${safety.token.prefix}")
     private String tokenPrefix;
     @Qualifier("AuthServiceImpl")
     private final AuthService authService;
@@ -36,14 +34,14 @@ public class AuthController {
     private final HttpServletRequest request;
 
     @PostMapping("/login")
-    public Result<String> login(@RequestBody LoginDTO login){
+    public Result<String> login(@RequestBody Login login){
         String token = authService.login(login);
         response.addHeader(tokenName, tokenPrefix + " " + token);
         return Result.ok(Status.LOGINSUCCESS.getMsg(), token);
     }
 
     @PostMapping("/register")
-    public Result<String> register(@RequestBody UserBO register){
+    public Result<String> register(@RequestBody TUser register){
         authService.register(register);
         return Result.ok(Status.REGISTERSUCCESS.getMsg());
     }

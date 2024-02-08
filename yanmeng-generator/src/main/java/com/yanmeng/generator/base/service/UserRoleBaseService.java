@@ -1,14 +1,14 @@
 package com.yanmeng.generator.base.service;
 
 import com.mybatisflex.core.service.IService;
-import com.yanmeng.generator.entity.bo.UserRoleBO;
+import com.yanmeng.generator.domain.entity.TUserRole;
 
 /**
  * 用户角色表 服务层。
  *
  * @author admin
- * @since 2024-02-01
+ * @since 2024-02-07
  */
-public interface UserRoleBaseService extends IService<UserRoleBO> {
+public interface UserRoleBaseService extends IService<TUserRole> {
 
 }

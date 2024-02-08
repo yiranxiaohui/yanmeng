@@ -18,9 +18,17 @@ spring:
 server:
   port: 8080
 safety:
-  toke:
-    name: "Authorization"
+  token:
+    # 令牌自定义标识
+    header: "Authorization"
+    # 令牌自定义前缀
     prefix: "Bearer"
+    # 令牌密钥
+    secret: abcdefghijklmnopqrstuvwxyz
+    # 令牌有效期（默认30分钟）
+    expireTime: 120
+    # web 令牌过期
+    expireTimeWeb: 60
   snowflake:
     epoch: 1701490209054
     workerId: 1
@@ -30,5 +38,15 @@ safety:
     secretKey: w-JranjpxtC30ch9_ESsefeNz8ZDK7jXQrgWuDBH
     bucketName: yanmeng-oss
     domain: http://cdn.huinao.top
+  security:
+    ignoreUrls:
+      - /auth/**
+      - /chat/sse
+      - /swagger-resources/**
+      - /webjars/**
+      - /api-docs/**
+      - /v3/**
+      - /swagger-ui.html/**
+      - /error
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
