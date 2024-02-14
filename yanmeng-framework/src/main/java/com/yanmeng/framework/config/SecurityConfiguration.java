@@ -9,8 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
@@ -42,7 +44,7 @@ public class SecurityConfiguration {
         http.userDetailsService(userDetailsService);
         // 因为不需要session，所以关闭csrf
         http.csrf(AbstractHttpConfigurer::disable);
-        http.cors(AbstractHttpConfigurer::disable);
+        http.cors(Customizer.withDefaults());
         http.exceptionHandling(e -> {
             e.authenticationEntryPoint(myAuthenticationEntryPoint);
         });
@@ -54,7 +56,10 @@ public class SecurityConfiguration {
         return http.build();
     }
 
-
+//    @Bean
+//    public WebSecurityCustomizer webSecurityCustomizer(){
+//        return web -> web.ignoring().requestMatchers("/ws/**");
+//    }
 
     @Autowired
     public SecurityConfiguration(UserDetailsServiceImpl userDetailsService, MyAuthenticationEntryPoint myAuthenticationEntryPoint, JwtAuthenticationFilter jwtAuthenticationFilter, IgnoreUrlsConfiguration ignoreUrlsConfiguration) {

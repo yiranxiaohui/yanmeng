@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { sendMessage } from '@/api/chat/chat';
-import type { ChatData } from '@/types/data';
-import type { User } from '@/types/user';
+import { ip } from '@/config/server';
+import type { User, Chat } from '@/types/data';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
-const data = ref([] as ChatData[]);
+const data = ref([] as Chat[]);
 const avatar = ref('');
 const message = ref('');
 const buttonShow = ref(false);
@@ -22,7 +22,7 @@ const send = () => {
     data.value.push({quiz: message.value, reply: '......'});
     const user = uni.getStorageSync('user') as User;
     var socketTask = uni.connectSocket({
-        url: 'ws://192.168.0.107:8080/chat/websocket/' + user.userId,
+        url: 'ws://'+ip+'/chat/websocket/' + user.userId,
         complete: ()=> {}
     });
     socketTask.onOpen(function (res) {
@@ -101,10 +101,6 @@ page{
     background-color: #fafafb;
     height: 100%;
 }
-.direction-y {
-    display: flex;
-    flex-direction: column; // 垂直方向排列
-}
 .text {
     padding: 5px;
     background-color: #fff;
@@ -119,13 +115,18 @@ page{
     height: 100%;
     display: flex;
     flex-direction: column-reverse; // 垂直方向排列
+    .position {
+        width: 100%;
+    }
+    .list {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        .direction-y {
+            display: flex;
+            flex-direction: column; // 垂直方向排列
+        }
+    }
 }
-.position {
-    width: 100%;
-}
-.list {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-}
+
 </style>

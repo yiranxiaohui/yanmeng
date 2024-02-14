@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { User } from "@/types/user";
+import type { User } from "@/types/data";
 import { logout } from "@/api/auth/auth";
 import { onShow } from "@dcloudio/uni-app";
 import { uploadAvatar } from '@/api/upload/upload';

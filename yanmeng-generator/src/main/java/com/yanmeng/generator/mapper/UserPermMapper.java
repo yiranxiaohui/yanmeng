@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TUserPerm;
  * 用户权限表 映射层。
  *
  * @author admin
- * @since 2024-02-07
+ * @since 2024-02-14
  */
 public interface UserPermMapper extends BaseMapper<TUserPerm> {
 

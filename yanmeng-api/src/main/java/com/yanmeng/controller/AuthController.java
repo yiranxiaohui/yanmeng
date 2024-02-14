@@ -5,12 +5,15 @@ import com.yanmeng.common.entity.Status;
 import com.yanmeng.common.entity.dto.Login;
 import com.yanmeng.framework.service.AuthService;
 import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.security.domain.model.LoginUser;
+import com.yanmeng.security.utils.JwtUtils;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,6 +33,7 @@ public class AuthController {
     private String tokenPrefix;
     @Qualifier("AuthServiceImpl")
     private final AuthService authService;
+    private final JwtUtils jwtUtils;
     private final HttpServletResponse response;
     private final HttpServletRequest request;
 
@@ -48,15 +52,17 @@ public class AuthController {
 
     @PostMapping("/logout")
     public Result<String> logout(){
-        String token = request.getHeader(tokenName);
-        String str = token.replace(tokenPrefix + " ", "");
-        authService.logout(str);
+        LoginUser loginUser = jwtUtils.getLoginUser(request);
+        if(!ObjectUtils.isEmpty(loginUser)){
+            authService.logout(loginUser.getToken());
+        }
         return Result.ok(Status.LOGOUTSUCCESS.getMsg());
     }
 
     @Autowired
-    public AuthController(AuthService authService, HttpServletResponse response, HttpServletRequest request) {
+    public AuthController(AuthService authService, JwtUtils jwtUtils, HttpServletResponse response, HttpServletRequest request) {
         this.authService = authService;
+        this.jwtUtils = jwtUtils;
         this.response = response;
         this.request = request;
     }

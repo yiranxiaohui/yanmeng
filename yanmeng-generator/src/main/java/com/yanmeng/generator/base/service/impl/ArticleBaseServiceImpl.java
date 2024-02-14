@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 文章表 服务层实现。
  *
  * @author admin
- * @since 2024-02-07
+ * @since 2024-02-14
  */
 @Service
 public class ArticleBaseServiceImpl extends ServiceImpl<ArticleMapper, TArticle> implements ArticleBaseService {

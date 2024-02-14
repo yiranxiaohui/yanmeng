@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { userInfo } from "@/api/user/user";
-import type { User } from "@/types/user";
+import type { User } from "@/types/data";
 import {ref} from "vue";
 import { onShow } from "@dcloudio/uni-app";
 import type { MyResult } from "@/types/request";
@@ -24,7 +24,7 @@ onShow(() => {
   const tempUser = uni.getStorageSync('user')
   if(!tempUser){
     loginStatus.value = false
-    if(uni.getStorageSync('token') == null) console.log("未登录")
+    if(uni.getStorageSync('token') == '') console.log("未登录")
     else userInfo().then((data : MyResult) => {
       if(data.code == 200){
         user.value = data.data

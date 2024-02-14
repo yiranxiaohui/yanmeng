@@ -48,5 +48,7 @@ safety:
       - /v3/**
       - /swagger-ui.html/**
       - /error
+      - HttpMethod.OPTIONS
+      - /chat/websocket/**
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml

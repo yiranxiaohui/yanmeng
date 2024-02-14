@@ -1,7 +1,9 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.entity.dto.CommunityDTO;
-import com.yanmeng.generator.entity.bo.CommunityBO;
+import com.yanmeng.framework.domain.dto.ArticleDTO;
+import com.yanmeng.generator.domain.entity.TArticle;
+import com.yanmeng.generator.domain.entity.TLabel;
 
 import java.util.List;
 
@@ -10,5 +12,9 @@ import java.util.List;
  * USER: admin
  **/
 public interface CommunityService {
-    List<CommunityDTO> getCommunityByUser(Long userId);
+    List<CommunityDTO> getCommunityByUserId(Long userId);
+
+    List<TLabel> getLabelListById(Long communityId);
+
+    List<ArticleDTO> getArticleListByLabelId(Long labelId);
 }

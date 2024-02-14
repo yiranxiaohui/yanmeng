@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { onShow } from '@dcloudio/uni-app';
-import type { User, CommunityData } from '@/types/data';
+import type { User, Community } from '@/types/data';
 import { getCommunityList } from '@/api/community/communitty';
 
 const keyword = ref('')
@@ -9,7 +9,7 @@ const imageSrc = ref('/static/logo.png')
 const avatar = ref('')
 const user = ref({} as User)
 
-const comData = ref([] as CommunityData[])
+const comData = ref([] as Community[])
 
 const createCommunity = () => {
     uni.navigateTo({

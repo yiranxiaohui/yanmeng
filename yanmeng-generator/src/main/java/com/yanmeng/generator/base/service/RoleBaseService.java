@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TRole;
  * 角色表 服务层。
  *
  * @author admin
- * @since 2024-02-07
+ * @since 2024-02-14
  */
 public interface RoleBaseService extends IService<TRole> {
 

@@ -13,7 +13,6 @@
         <module>yanmeng-common</module>
         <module>yanmeng-api</module>
         <module>yanmeng-generator</module>
-        <module>yanmeng-quartz</module>
         <module>yanmeng-security</module>
         <module>yanmeng-framework</module>
     </modules>

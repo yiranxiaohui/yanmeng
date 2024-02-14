@@ -153,7 +153,7 @@ public class JwtUtils {
     }
 
 
-    private String getTokenKey(String uuid){
+    public String getTokenKey(String uuid){
         return Constants.LOGIN_TOKEN_KEY + uuid;
     }
 

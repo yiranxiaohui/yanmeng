@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 文章表 实体类。
  *
  * @author admin
- * @since 2024-02-07
+ * @since 2024-02-14
  */
 @Data
 @Builder
@@ -27,6 +27,11 @@ public class TArticle implements Serializable {
      */
     @Id
     private Long articleId;
+
+    /**
+     * 作者ID
+     */
+    private Long author;
 
     /**
      * 文章主题
