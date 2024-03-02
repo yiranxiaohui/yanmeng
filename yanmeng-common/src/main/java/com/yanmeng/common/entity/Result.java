@@ -42,4 +42,8 @@ public class Result<T> {
         return new Result<T>(code, msg, null);
     }
 
+    public static <T> Result<T> fail(Status status){
+        return new Result<T>(status.getCode(), status.getMsg(), null);
+    }
+
 }

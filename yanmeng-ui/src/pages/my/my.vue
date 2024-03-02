@@ -15,7 +15,7 @@ const check = () => {
     })
   else
     uni.navigateTo({
-        url: '/pages/my/login/login'
+        url: '/pages/my/login'
     })
 }
 

@@ -2,14 +2,18 @@ package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.entity.dto.CommunityDTO;
-import com.yanmeng.framework.domain.dto.ArticleDTO;
+import com.yanmeng.common.utils.SnowflakeUtils;
+import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
+import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.generator.base.service.*;
 import com.yanmeng.generator.domain.entity.*;
 import com.yanmeng.framework.service.CommunityService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,13 +58,13 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public List<ArticleDTO> getArticleListByLabelId(Long labelId) {
+    public List<UserArticleDTO> getArticleListByLabelId(Long labelId) {
         List<TArticleLabel> articleLabelList = articleLabelBaseService.list(new QueryWrapper().eq("label_id", labelId));
         List<Long> articleIdList = articleLabelList.stream().map(TArticleLabel::getArticleId).toList();
         List<TArticle> articleList = null;
         if(!CollectionUtils.isEmpty(articleIdList)) articleList = articleBaseService.listByIds(articleIdList);
         if(CollectionUtils.isEmpty(articleList)) return null;
-        List<ArticleDTO> articleDTOList = new ArrayList<>();
+        List<UserArticleDTO> articleDTOList = new ArrayList<>();
         List<Long> authorList = articleList.stream().map(TArticle::getAuthor).toList();
         List<TUser> userList = new ArrayList<>();
         for(Long i : authorList){
@@ -68,9 +72,39 @@ public class CommunityServiceImpl implements CommunityService {
             userList.add(user);
         }
         for (int i = 0; i < articleList.size(); i++){
-            articleDTOList.add(new ArticleDTO(userList.get(i), articleList.get(i)));
+            articleDTOList.add(new UserArticleDTO(userList.get(i), articleList.get(i)));
         }
         return articleDTOList;
+    }
+
+    @Override
+    public TArticle getArticleById(Long articleId) {
+        TArticle article = articleBaseService.getById(articleId);
+        return article;
+    }
+
+    @Override
+    public boolean articleEdit(TCommunity community, TArticle article) {
+        List<TLabel> labelList = getLabelListById(community.getCommunityId());
+        article.setLastTime(LocalDateTime.now());
+        boolean t;
+        if(null == article.getArticleId()){
+            article.setArticleId(SnowflakeUtils.createId());
+            article.setCreateTime(LocalDateTime.now());
+            article.setTheme("null");
+            t = articleBaseService.save(article);
+            boolean save = articleLabelBaseService.save(new TArticleLabel(null, article.getArticleId(), labelList.get(0).getLabelId()));
+            t = (t && save);
+        }else {
+            t = articleBaseService.updateById(article);
+        }
+        return t;
+    }
+
+    @Override
+    public TCommunity getCommunityInfoById(Long communityId) {
+        TCommunity community = communityBaseService.getById(communityId);
+        return community;
     }
 
     @Autowired

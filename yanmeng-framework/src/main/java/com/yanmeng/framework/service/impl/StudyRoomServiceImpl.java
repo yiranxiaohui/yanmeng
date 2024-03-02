@@ -23,7 +23,7 @@ public class StudyRoomServiceImpl implements StudyRoomService {
     }
 
     @Override
-    public TStudyRoom getStudyRoom(int stId) {
+    public TStudyRoom getStudyRoom(Long stId) {
         return studyRoomBaseService.getOne(new QueryWrapper().eq("st_id", stId));
     }
 

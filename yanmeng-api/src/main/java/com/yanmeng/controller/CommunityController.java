@@ -3,15 +3,15 @@ package com.yanmeng.controller;
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.common.entity.dto.CommunityDTO;
-import com.yanmeng.framework.domain.dto.ArticleDTO;
+import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
+import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;
+import com.yanmeng.generator.domain.entity.TArticle;
+import com.yanmeng.generator.domain.entity.TCommunity;
 import com.yanmeng.generator.domain.entity.TLabel;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -33,17 +33,41 @@ public class CommunityController {
         return Result.ok(Status.SUCCESS, list);
     }
 
+    @GetMapping("/info")
+    public Result<TCommunity> getCommunityInfo(@RequestParam("communityId") Long communityId){
+        TCommunity community = communityService.getCommunityInfoById(communityId);
+        return Result.ok(Status.SUCCESS, community);
+    }
+
     @GetMapping("/label/list")
-    public Result<List<TLabel>> getLabelList(@RequestParam Long communityId){
+    public Result<List<TLabel>> getLabelList(@RequestParam("communityId") Long communityId){
         List<TLabel> labelList = communityService.getLabelListById(communityId);
         return Result.ok(Status.SUCCESS, labelList);
     }
 
     @GetMapping("/article/list")
-    public Result<List<ArticleDTO>> getArticleList(@RequestParam Long labelId){
+    public Result<List<UserArticleDTO>> getArticleList(@RequestParam("labelId") Long labelId){
 //        System.out.println("labelId = " + labelId);
-        List<ArticleDTO> articleList = communityService.getArticleListByLabelId(labelId);
+        List<UserArticleDTO> articleList = communityService.getArticleListByLabelId(labelId);
         return Result.ok(Status.SUCCESS, articleList);
+    }
+
+    @GetMapping("/article/info")
+    public Result<TArticle> getArticleInfo(@RequestParam("articleId") Long articleId){
+        TArticle tArticle =  communityService.getArticleById(articleId);
+        return Result.ok(Status.SUCCESS, tArticle);
+    }
+
+    @PostMapping("/article/edit")
+    public Result<String> articleEdit(@RequestBody CommunityArticleDTO communityArticleDTO){
+        Long userId = (Long) request.getAttribute("userId");
+        communityArticleDTO.getArticle().setAuthor(userId);
+        boolean t  = communityService.articleEdit(communityArticleDTO.getCommunity(), communityArticleDTO.getArticle());
+        if(t){
+            return Result.ok(Status.ARTICLEEDITSUCCESS);
+        }else {
+            return Result.fail(Status.ARTICLEEDITERROR);
+        }
     }
 
 

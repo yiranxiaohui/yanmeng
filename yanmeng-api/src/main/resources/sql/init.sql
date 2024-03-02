@@ -169,8 +169,8 @@ insert into t_community_label values (null, 1, 100009);
 
 drop table if exists t_article;
 create table t_article (
-    article_id bigint not null primary key comment '文章ID',
-    author bigint not null comment '作者ID',
+    article_id bigint(64) not null primary key comment '文章ID',
+    author bigint(64) not null comment '作者ID',
     theme varchar(255) comment '文章主题',
     content longtext comment '文章内容',
     create_time datetime not null comment '创建时间',

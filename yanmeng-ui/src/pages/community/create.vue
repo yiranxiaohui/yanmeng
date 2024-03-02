@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-
 const src = ref('/static/logo.png')
 const value = ref('')
 
-
 const cancal = () => {
     uni.navigateBack()
+    // uni.navigateTo({
+    //     url: '/pages/community/community'
+    // });
 }
 
 </script>

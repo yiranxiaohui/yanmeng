@@ -27,6 +27,8 @@
         <springdoc.version>2.1.0</springdoc.version>
         <fastjson2.version>2.0.46</fastjson2.version>
         <jwt.version>4.4.0</jwt.version>
+        <sms.version>2.0.24</sms.version>
+        <uni.version>0.0.4</uni.version>
     </properties>
 
     <dependencyManagement>
@@ -96,6 +98,17 @@
                 <artifactId>java-jwt</artifactId>
                 <version>${jwt.version}</version>
             </dependency>
+            <!--阿里云短信服务-->
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>dysmsapi20170525</artifactId>
+                <version>${sms.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.apistd.uni</groupId>
+                <artifactId>uni-sdk</artifactId>
+                <version>${uni.version}</version>
+            </dependency>
 
         </dependencies>
     </dependencyManagement>
@@ -109,12 +122,12 @@
 
 
     </dependencies>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
+<!--    <build>-->
+<!--        <plugins>-->
+<!--            <plugin>-->
+<!--                <groupId>org.springframework.boot</groupId>-->
+<!--                <artifactId>spring-boot-maven-plugin</artifactId>-->
+<!--            </plugin>-->
+<!--        </plugins>-->
+<!--    </build>-->
 </project>

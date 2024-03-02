@@ -6,8 +6,8 @@ export const login = (username : string, password : string): Promise<any> => {
 		uni.request({
 			url: Server + '/auth/login',
             data: {
-                username: username,
-                password: password
+                'username': username,
+                'password': password
             },
 			method: 'POST',
 			success: (res) => {

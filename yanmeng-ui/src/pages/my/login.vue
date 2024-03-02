@@ -7,6 +7,7 @@ const submit = () => {
     login(username.value, password.value)
         .then((myResult) => {
             if(myResult.code == 200){
+                // console.log(myResult.data);
                 uni.setStorageSync('token', myResult.data);
                 uni.navigateBack({
                     delta: 1,
@@ -14,10 +15,16 @@ const submit = () => {
             }
         })
 }
+
+const register = () => {
+    uni.navigateTo({
+        url: "/pages/my/register"
+    })
+}
 </script>
 
 <template>
-    <view>
+    <view class="body">
         <u-row
             justify="center"
             customStyle="margin-bottom: 20px;margin-top: 60px;"
@@ -55,9 +62,19 @@ const submit = () => {
                 <u-button type="primary" text="登录" @click="submit()"></u-button>
             </u-col>
         </u-row>
+        <view class="bottom">
+            <up-text align="right" text="忘记密码"></up-text>
+            <up-text align="center" text="|"></up-text>
+            <up-text @click="register()" align="left" text="注册账号"></up-text>
+        </view>
     </view>
 </template>
 
 <style lang="scss" scoped>
-
+.body{
+    .bottom{
+        display: flex;
+        flex-direction: row;
+    }
+}
 </style>

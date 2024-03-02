@@ -6,20 +6,19 @@ import { getCommunityList } from '@/api/community/communitty';
 
 const keyword = ref('')
 const imageSrc = ref('/static/logo.png')
-const avatar = ref('')
 const user = ref({} as User)
 
 const comData = ref([] as Community[])
 
 const createCommunity = () => {
     uni.navigateTo({
-        url: 'create/create'
+        url: 'create'
     });
 }
 
 const toCommunity = (communityId : number) => {
     uni.navigateTo({
-        url: 'index/index?communityId=' + communityId
+        url: 'index?communityId=' + communityId
     });
 }
 
@@ -28,7 +27,6 @@ onShow(() => {
     getCommunityList().then((res) => {
         comData.value = res.data;
     });
-
 })
 
 </script>

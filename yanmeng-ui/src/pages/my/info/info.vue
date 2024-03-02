@@ -21,6 +21,10 @@ const modelContent = ref('确认退出？')
 onShow(() => {
 	console.log('info页面加载-->');
     user.value = uni.getStorageSync('user')
+	console.log(user.value);
+	if(user.value.sex === '0') user.value.sex = '女';
+	else user.value.sex = '男';
+	console.log(user.value);
 })
 
 const selectClick = (index: { name: string; }) => {
