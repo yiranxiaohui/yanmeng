@@ -27,7 +27,10 @@ export const getStudyRoom = (stId : number) : Promise<any> => {
             header: {
 				'Authorization': 'Bearer ' + uni.getStorageSync('token')
 			},
-			url: Server + '/st' + '?stId=' + stId,
+			url: Server + '/st',
+			data: {
+				'stId': stId
+			},
 			method: 'GET',
 			success: (res) => {
                 const myResult: MyResult = res.data as MyResult;

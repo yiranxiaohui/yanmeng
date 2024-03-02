@@ -23,12 +23,12 @@ const submit = () => {
 
 onLoad((data) => {
     const st = data as StudyRoom
-    console.log(st.stId)
+    // console.log(st.stId)
     getStudyRoom(st.stId).then((res : MyResult) => {
         if(res.code == 200){
             stData.value = res.data
-            console.log(stData.value)
-            console.log(date.value)
+            // console.log(stData.value)
+            // console.log(date.value)
         }
     })
 })

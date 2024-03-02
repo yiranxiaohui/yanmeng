@@ -14,7 +14,6 @@ spring:
     api-docs:
       path: /api-docs
       default-language: zh-CN # 设置Springdoc-OpenAPI-UI的语言为中文
-
 server:
   port: 8080
 safety:

@@ -21,7 +21,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/st")
 @Tag(name = "自习室接口")
-        public class StudyRoomController {
+public class StudyRoomController {
     private final StudyRoomService studyRoomService;
     private final HttpServletRequest request;
 
@@ -31,8 +31,8 @@ import java.util.List;
         return Result.ok(Status.SELECTSUCCESS.getMsg(), list);
     }
 
-    @GetMapping()
-    public Result<TStudyRoom> getStudyRoom(@RequestParam int stId){
+    @GetMapping("")
+    public Result<TStudyRoom> getStudyRoom(@RequestParam Long stId){
         TStudyRoom studyRoom = studyRoomService.getStudyRoom(stId);
         return Result.ok(Status.SELECTSUCCESS.getMsg(), studyRoom);
     }

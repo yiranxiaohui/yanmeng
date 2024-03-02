@@ -12,5 +12,5 @@ import java.util.List;
 public interface StudyRoomService {
     List<TStudyRoom> getStudyRoomList();
 
-    TStudyRoom getStudyRoom(int stId);
+    TStudyRoom getStudyRoom(Long stId);
 }

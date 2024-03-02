@@ -21,9 +21,15 @@
 			}
 		},
 		{
-			"path": "pages/my/login/login",
+			"path": "pages/my/login",
 			"style": {
 				"navigationBarTitleText": "登录"
+			}
+		},
+		{
+			"path": "pages/my/register",
+			"style": {
+				"navigationBarTitleText": "注册"
 			}
 		},
 		{
@@ -57,22 +63,29 @@
 			}
 		},
 		{
-			"path": "pages/community/community",
+			"path": "pages/community/list",
 			"style": {
 				"navigationBarTitleText": "社区"
 			}
 		},
 		{
-			"path": "pages/community/create/create",
+			"path": "pages/community/create",
 			"style": {
 				"navigationBarTitleText": "创建社区",
 				"navigationStyle": "custom"
 			}
 		},
 		{
-			"path": "pages/community/index/index",
+			"path": "pages/community/index",
 			"style": {
 				"navigationBarTitleText": "社区主页",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/community/edit",
+			"style": {
+				"navigationBarTitleText": "发布文章",
 				"navigationStyle": "custom"
 			}
 		}
@@ -94,7 +107,7 @@
 			{
 				"iconPath": "static/tabbar/community.png",
 				"selectedIconPath": "static/tabbar/community-active.png",
-				"pagePath": "pages/community/community",
+				"pagePath": "pages/community/list",
 				"text": "社区"
 			},
 			{

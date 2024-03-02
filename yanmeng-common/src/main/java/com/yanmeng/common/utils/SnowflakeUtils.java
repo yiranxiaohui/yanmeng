@@ -108,6 +108,11 @@ public class SnowflakeUtils {
         return timestamp - this.twepoch << 22 | this.dataCenterId << 17 | this.workerId << 12 | this.sequence;
     }
 
+    public static long createId(){
+        SnowflakeUtils snowflakeUtils = new SnowflakeUtils();
+        return snowflakeUtils.nextId();
+    }
+
     public String nextIdStr() {
         return Long.toString(this.nextId());
     }

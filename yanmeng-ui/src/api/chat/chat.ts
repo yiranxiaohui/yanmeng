@@ -32,7 +32,7 @@ export const sendMessage = (question: string): Promise<any> => {
 			},
 			url: Server + '/chat/socket',
             data: {
-                q: question
+                'q': question
             },
 			method: 'GET',
 			success: (res) => {

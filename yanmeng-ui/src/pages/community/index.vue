@@ -8,9 +8,11 @@ const searchValue = ref('');
 const labelData = ref([] as Label[]);
 const selectLabel = ref(0);
 const articleList = ref([] as CommunityArticle[]);
+const communityId = ref(0);
 
 onLoad((option) =>{
     let communityData = option as Community;
+    communityId.value = communityData.communityId;
     // 获取社区id
     // console.log(communityData.communityId)
     getCommunityLabelList(communityData.communityId)
@@ -36,6 +38,11 @@ const selectLabelChange = (index: number) => {
             // console.log(res);
             articleList.value = res.data;
         })
+}
+const editNavTo = () => {
+    uni.navigateTo({
+        url: '/pages/community/edit?communityId=' + communityId.value + '&articleId=' + -1
+    })
 }
 </script>
 
@@ -90,7 +97,7 @@ const selectLabelChange = (index: number) => {
                 </view>
             </view>
         </view>
-        
+        <u-icon class="fixed-button" @click="editNavTo()" name="edit-pen-fill" size="32" color="#ffffff"></u-icon>
     </view>
 </template>
 
@@ -170,6 +177,17 @@ page{
                 }
             }
         // }
+    }
+    .fixed-button {
+        position: fixed; /* 固定定位 */
+        bottom: 40px; /* 距离底部的距离 */
+        right: 20px; /* 距离右侧的距离 */
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        justify-content: center;
+        align-items: center;
+        background-color: #3cb5b5fe;
     }
     
 }
