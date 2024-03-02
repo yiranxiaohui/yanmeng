@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.entity.Result;
 import com.yanmeng.common.entity.Status;
 import com.yanmeng.common.entity.dto.ChatDTO;
+import com.yanmeng.framework.service.GPTService;
 import com.yanmeng.socket.WebSocket;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +25,9 @@ import java.io.IOException;
 public class ChatController {
 
     private final HttpServletRequest request;
+    @Autowired
+    private GPTService gptService;
+
     @GetMapping("/socket")
     public void getChatMessage(){
         Long userId = (Long) request.getAttribute("userId");
@@ -53,7 +57,8 @@ public class ChatController {
     @GetMapping("")
     public Result<ChatDTO> getChatMessage(String q){
         log.info(q);
-        return Result.ok(Status.SUCCESS.getMsg(), new ChatDTO("你好啊"));
+        String reply = gptService.chat(q);
+        return Result.ok(Status.SUCCESS.getMsg(), new ChatDTO(reply));
     }
 
     @Autowired
