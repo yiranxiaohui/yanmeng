@@ -59,3 +59,8 @@ chatgpt:
   temperature: 0.8
   maxChatNum: 15
   isContinuous: true
+minio:
+  url: http://yanmeng.huinao.top:19000
+  accessKey: yanmeng
+  secretKey: yanmeng666
+  bucketName: yanmeng

@@ -1,8 +1,8 @@
 package com.yanmeng.security.entity;
 
 import com.alibaba.fastjson2.JSON;
-import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;

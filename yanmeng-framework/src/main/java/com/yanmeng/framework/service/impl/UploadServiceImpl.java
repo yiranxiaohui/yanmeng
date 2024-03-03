@@ -5,11 +5,15 @@ import com.qiniu.storage.Configuration;
 import com.qiniu.storage.Region;
 import com.qiniu.storage.UploadManager;
 import com.qiniu.util.Auth;
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.config.MinioConfiguration;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.utils.MinioUtils;
 import com.yanmeng.framework.service.UploadService;
-import com.yanmeng.framework.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.yanmeng.generator.base.service.UserBaseService;
+import com.yanmeng.generator.domain.entity.TUser;
+import io.minio.ObjectWriteResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +25,7 @@ import java.io.IOException;
  * USER: admin
  **/
 @Service
+@RequiredArgsConstructor
 public class UploadServiceImpl implements UploadService {
     @Value("${safety.qiniu.accessKey}")
     private String accessKey;
@@ -30,7 +35,9 @@ public class UploadServiceImpl implements UploadService {
     private String bucketName;
     @Value("${safety.qiniu.domain}")
     private String domain;
-    private final UserService userService;
+    private final UserBaseService userBaseService;
+    private final MinioUtils minioUtils;
+    private final MinioConfiguration minioConfig;
 
     @Override
     public void uploadAvatarByBytes(Long userId, MultipartFile data) {
@@ -58,8 +65,13 @@ public class UploadServiceImpl implements UploadService {
         }
     }
 
-    @Autowired
-    public UploadServiceImpl(UserService userService) {
-        this.userService = userService;
+    @Override
+    public void uploadAvatarByBase64(Long userId, String avatar) {
+        String str = avatar.substring(avatar.indexOf(",") + 1);
+//        System.out.println("str = " + str);
+        String avatarUrl = "/avatar/" + userId;
+        ObjectWriteResponse response = minioUtils.uploadImage(minioConfig.getBucketName(), str, avatarUrl);
+        boolean update = userBaseService.updateById(new TUser(userId, avatarUrl + ".jpg"));
+        if(response == null || !update) throw new GlobalException(Status.UPLOADERROR);
     }
 }

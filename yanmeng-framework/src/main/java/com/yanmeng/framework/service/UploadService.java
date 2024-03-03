@@ -9,4 +9,6 @@ import org.springframework.web.multipart.MultipartFile;
 public interface UploadService {
 
     void uploadAvatarByBytes(Long userId, MultipartFile data);
+
+    void uploadAvatarByBase64(Long userId, String avatar);
 }

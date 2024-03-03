@@ -103,4 +103,8 @@ public class TUser implements Serializable {
      */
     private String remark;
 
+    public TUser(Long userId, String avatar) {
+        this.userId = userId;
+        this.avatar = avatar;
+    }
 }

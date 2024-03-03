@@ -1,8 +1,8 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.dto.Login;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.Login;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.PasswordUtils;
 import com.yanmeng.common.utils.RedisUtils;

@@ -1,14 +1,16 @@
 package com.yanmeng.controller;
 
-import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.config.MinioConfiguration;
+import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.UploadDTO;
+import com.yanmeng.common.utils.MinioUtils;
 import com.yanmeng.framework.service.UploadService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
@@ -18,25 +20,42 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/upload")
 @Tag(name = "上传接口")
+@RequiredArgsConstructor
 public class UploadController {
     private final UploadService uploadService;
     private final HttpServletRequest request;
+    private final MinioUtils minioUtils;
+    private final MinioConfiguration minioConfig;
 
     /**
      * 头像上传
-     * @param file
+     * @param upload
      * @return Result<String>
      */
     @PostMapping("/avatar")
-    public Result<String> upload(MultipartFile file) {
+    public Result<String> uploadAvatar(@RequestBody UploadDTO upload) {
         Long userId = (Long) request.getAttribute("userId");
-        uploadService.uploadAvatarByBytes(userId, file);
+        uploadService.uploadAvatarByBase64(userId, upload.getAvatar());
         return Result.ok(Status.UPLOADSUCCESS.getMsg());
     }
 
-    @Autowired
-    public UploadController(UploadService uploadService, HttpServletRequest request) {
-        this.uploadService = uploadService;
-        this.request = request;
+    @PostMapping("/file")
+    public Result<String> uploadFile(@RequestParam("file") MultipartFile file) {
+        Long userId = (Long) request.getAttribute("userId");
+        //文件名
+        String fileName = file.getOriginalFilename();
+        String newFileName = "avatar/"+ userId + "." + StringUtils.substringAfterLast(fileName, ".");
+        //类型
+        String contentType = file.getContentType();
+        minioUtils.uploadFile(minioConfig.getBucketName(), file, newFileName, contentType);
+//        uploadService.uploadAvatarByBytes(userId, file);
+        return Result.ok(Status.UPLOADSUCCESS.getMsg());
     }
+
+    @GetMapping("/getUrl")
+    public Result<String> getFileUrl(){
+        String url = minioUtils.getPresignedObjectUrl(minioConfig.getBucketName(), "avatar/45714692509696.jpg");
+        return Result.ok(Status.SUCCESS, url);
+    }
+
 }

@@ -1,7 +1,7 @@
 package com.yanmeng.common.exception;
 
 
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.domain.Status;
 
 /**
  * DATETIME: 2023/12/2 12:32

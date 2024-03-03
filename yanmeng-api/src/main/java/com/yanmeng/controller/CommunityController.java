@@ -1,8 +1,8 @@
 package com.yanmeng.controller;
 
-import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.dto.CommunityDTO;
+import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;

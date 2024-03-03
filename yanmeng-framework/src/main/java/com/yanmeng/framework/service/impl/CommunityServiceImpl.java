@@ -1,9 +1,8 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.entity.dto.CommunityDTO;
+import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.common.utils.SnowflakeUtils;
-import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.generator.base.service.*;
 import com.yanmeng.generator.domain.entity.*;
@@ -11,7 +10,6 @@ import com.yanmeng.framework.service.CommunityService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
-import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

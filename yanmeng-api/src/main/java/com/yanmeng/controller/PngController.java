@@ -1,6 +1,6 @@
 package com.yanmeng.controller;
 
-import com.yanmeng.common.entity.Result;
+import com.yanmeng.common.domain.Result;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

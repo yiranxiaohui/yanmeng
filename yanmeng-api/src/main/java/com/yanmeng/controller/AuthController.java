@@ -1,8 +1,8 @@
 package com.yanmeng.controller;
 
-import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.dto.Login;
+import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.Login;
 import com.yanmeng.framework.service.AuthService;
 import com.yanmeng.generator.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;

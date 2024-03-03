@@ -1,6 +1,6 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.common.entity.dto.Login;
+import com.yanmeng.common.domain.dto.Login;
 import com.yanmeng.generator.domain.entity.TUser;
 
 /**

@@ -34,7 +34,17 @@ const selectClick = (index: { name: string; }) => {
             sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
             sourceType: ['album'], //从相册选择
             success: function (res) {
-                uploadAvatar(res.tempFilePaths)
+                // uni.getImageInfo({
+                //     src: res.tempFilePaths[0],
+                //     success: function (image) {
+                        
+                //         console.log(image.width);
+                //         console.log(image.height);
+                //     }
+                // });
+                const files = res.tempFiles as File[];
+                let file = files[0];
+                uploadAvatar(file)
             }
         });
     }

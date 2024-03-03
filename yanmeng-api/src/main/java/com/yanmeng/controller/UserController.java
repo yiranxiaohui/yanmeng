@@ -1,7 +1,7 @@
 package com.yanmeng.controller;
 
-import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.generator.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;

@@ -1,6 +1,6 @@
 package com.yanmeng.handler;
 
-import com.yanmeng.common.entity.Result;
+import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.exception.GlobalException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;

@@ -1,7 +1,6 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.common.entity.dto.CommunityDTO;
-import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
+import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.generator.domain.entity.TArticle;
 import com.yanmeng.generator.domain.entity.TCommunity;

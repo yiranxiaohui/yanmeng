@@ -1,7 +1,7 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.framework.service.LoginUserService;
 import com.yanmeng.framework.service.PermService;

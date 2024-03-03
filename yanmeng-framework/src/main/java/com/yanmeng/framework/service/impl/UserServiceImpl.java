@@ -1,14 +1,13 @@
 package com.yanmeng.framework.service.impl;
 
-import com.qiniu.util.Auth;
+import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.config.QiniuConfiguration;
-import com.yanmeng.common.entity.Status;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.generator.base.service.UserBaseService;
 import com.yanmeng.generator.domain.entity.TUser;
-import com.yanmeng.generator.entity.bo.UserBO;
 import com.yanmeng.framework.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 /**
@@ -18,14 +17,16 @@ import org.springframework.stereotype.Service;
  * @since 2023-12-23
  */
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
     private final QiniuConfiguration qiniuConfiguration;
     private final UserBaseService userBaseService;
+    private final MinioConfiguration minioConfig;
 
     @Override
-    public void setUserAavtar(UserBO user) {
-        Auth auth = Auth.create(qiniuConfiguration.getAccessKey(), qiniuConfiguration.getSecretKey());
-        String avatarUrl = auth.privateDownloadUrl(user.getAvatar(), 3600 * 24);
+    public void setUserAavtar(TUser user) {
+//        Auth auth = Auth.create(qiniuConfiguration.getAccessKey(), qiniuConfiguration.getSecretKey());
+        String avatarUrl = minioConfig.getEndpoint() + "/" + minioConfig.getBucketName() + user.getAvatar();
         user.setAvatar(avatarUrl);
     }
 
@@ -34,13 +35,7 @@ public class UserServiceImpl implements UserService {
         if(null == userId) throw new GlobalException(Status.USERPARAMERROR);
         TUser user = userBaseService.getById(userId);
         if(null == user) throw new GlobalException(Status.USERNOTFOUND);
-//        setUserAavtar(user);
+        setUserAavtar(user);
         return user;
-    }
-
-    @Autowired
-    public UserServiceImpl(QiniuConfiguration qiniuConfiguration, UserBaseService userBaseService) {
-        this.qiniuConfiguration = qiniuConfiguration;
-        this.userBaseService = userBaseService;
     }
 }

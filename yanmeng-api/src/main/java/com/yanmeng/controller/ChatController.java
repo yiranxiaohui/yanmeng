@@ -1,8 +1,8 @@
 package com.yanmeng.controller;
 
-import com.yanmeng.common.entity.Result;
-import com.yanmeng.common.entity.Status;
-import com.yanmeng.common.entity.dto.ChatDTO;
+import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.ChatDTO;
 import com.yanmeng.framework.service.GPTService;
 import com.yanmeng.socket.WebSocket;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,12 +29,14 @@ public class ChatController {
     private GPTService gptService;
 
     @GetMapping("/socket")
-    public void getChatMessage(){
+    public void getChatSocketMessage(String q){
         Long userId = (Long) request.getAttribute("userId");
+        String reply = gptService.chat(q);
         WebSocket.sendMessage(""+userId, "START");
-        WebSocket.sendMessage(""+userId, "你好啊，");
-        WebSocket.sendMessage(""+userId, "在干嘛！");
-        WebSocket.sendMessage(""+userId, "别回我！");
+        WebSocket.sendMessage(""+userId, reply);
+//        WebSocket.sendMessage(""+userId, "你好啊，");
+//        WebSocket.sendMessage(""+userId, "在干嘛！");
+//        WebSocket.sendMessage(""+userId, "别回我！");
         WebSocket.sendMessage(""+userId, "END");
     }
 
