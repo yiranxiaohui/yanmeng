@@ -47,6 +47,7 @@ declare global {
 
   declare interface IResponse<T = any> {
     code: number
+    msg: string
     data: T extends any ? T : T & any
   }
 

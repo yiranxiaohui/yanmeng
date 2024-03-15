@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -13,4 +14,8 @@ public interface PermService {
      * @return 用户权限集合
      */
     Set<String> getUserPermSetByUserId(Long userId);
+
+    Set<String> getUserPermSetByRole(String role);
+
+    Set<String> getUserPermSetByRoleIdList(List<Long> roleIdList);
 }

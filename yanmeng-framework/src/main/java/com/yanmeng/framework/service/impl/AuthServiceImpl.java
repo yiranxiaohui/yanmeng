@@ -2,7 +2,7 @@ package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.domain.Status;
-import com.yanmeng.common.domain.dto.Login;
+import com.yanmeng.common.domain.dto.LoginDTO;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.PasswordUtils;
 import com.yanmeng.common.utils.RedisUtils;
@@ -13,6 +13,8 @@ import com.yanmeng.generator.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;
 import com.yanmeng.security.utils.JwtUtils;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -27,27 +29,28 @@ import java.time.LocalDateTime;
  * USER: admin
  **/
 @Service
+@RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
     private final UserBaseService userService;
     private final SnowflakeUtils snowflakeUtils;
     private final HttpServletRequest request;
+    private final HttpServletResponse response;
     private final JwtUtils jwtUtils;
     private final AuthenticationManager authenticationManager;
     private final RedisUtils redisUtils;
 
     @Override
-    public String login(Login login) {
-        Authentication authentication = null;
-
+    public LoginDTO login(LoginDTO login) {
+        Authentication authentication;
         try {
             authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(login.getUsername(), login.getPassword()));
         } catch (Exception e){
             throw new GlobalException(Status.LOGINERROR);
         }
-
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
-
-        return jwtUtils.createToken(loginUser);
+        loginUser.setIpAddr(request.getLocalAddr());
+        jwtUtils.addJwtToHeader(loginUser, response);
+        return new LoginDTO(loginUser.getUsername(), loginUser.getPassword(), loginUser.getRole(), loginUser.getPermissions());
     }
 
     @Override
@@ -80,15 +83,5 @@ public class AuthServiceImpl implements AuthService {
             String tokenKey = jwtUtils.getTokenKey(token);
             redisUtils.deleteObject(tokenKey);
         }
-    }
-
-    @Autowired
-    public AuthServiceImpl(UserBaseService userService, SnowflakeUtils snowflakeUtils, HttpServletRequest request, JwtUtils jwtUtils, AuthenticationManager authenticationManager, RedisUtils redisUtils) {
-        this.userService = userService;
-        this.snowflakeUtils = snowflakeUtils;
-        this.request = request;
-        this.jwtUtils = jwtUtils;
-        this.authenticationManager = authenticationManager;
-        this.redisUtils = redisUtils;
     }
 }

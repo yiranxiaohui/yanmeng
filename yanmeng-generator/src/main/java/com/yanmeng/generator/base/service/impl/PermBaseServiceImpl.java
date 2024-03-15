@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 角色表 服务层实现。
  *
  * @author admin
- * @since 2024-02-14
+ * @since 2024-03-06
  */
 @Service
 public class PermBaseServiceImpl extends ServiceImpl<PermMapper, TPerm> implements PermBaseService {

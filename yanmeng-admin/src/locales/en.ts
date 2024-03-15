@@ -527,5 +527,21 @@ export default {
   inputPasswordDemo: {
     title: 'InputPassword',
     inputPasswordDes: 'Secondary packaging of Input components based on ElementPlus'
+  },
+  user: {
+    userId: 'User ID',
+    username: 'Username',
+    nickname: 'Nickname',
+    sex: 'Sex',
+    avatar: 'Avatar',
+    phone: 'Phone',
+    email: 'Email',
+    role: 'Role',
+    status: 'Status',
+    operation: 'Operation',
+    edit: 'Edit',
+    close: 'Close',
+    confirm: 'Confirm',
+    editUserInfo: 'Edit user info'
   }
 }

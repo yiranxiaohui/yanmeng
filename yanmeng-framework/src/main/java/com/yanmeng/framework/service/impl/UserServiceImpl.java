@@ -1,14 +1,24 @@
 package com.yanmeng.framework.service.impl;
 
+import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.config.QiniuConfiguration;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.generator.base.service.RoleBaseService;
 import com.yanmeng.generator.base.service.UserBaseService;
+import com.yanmeng.generator.base.service.UserRoleBaseService;
+import com.yanmeng.generator.domain.entity.TRole;
 import com.yanmeng.generator.domain.entity.TUser;
 import com.yanmeng.framework.service.UserService;
+import com.yanmeng.generator.domain.entity.TUserRole;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 用户表 服务层实现。
@@ -22,6 +32,8 @@ public class UserServiceImpl implements UserService {
     private final QiniuConfiguration qiniuConfiguration;
     private final UserBaseService userBaseService;
     private final MinioConfiguration minioConfig;
+    private final UserRoleBaseService userRoleBaseService;
+    private final RoleBaseService roleBaseService;
 
     @Override
     public void setUserAavtar(TUser user) {
@@ -37,5 +49,45 @@ public class UserServiceImpl implements UserService {
         if(null == user) throw new GlobalException(Status.USERNOTFOUND);
         setUserAavtar(user);
         return user;
+    }
+
+    @Override
+    public List<UserDTO> getUserList() {
+        List<TUser> list = userBaseService.list();
+        List<UserDTO> userDTOList = new ArrayList<>();
+        if(CollectionUtils.isEmpty(list)) return null;
+        list.forEach((i) -> {
+            TUserRole userRole = userRoleBaseService.getOne(new QueryWrapper().eq("user_id", i.getUserId()));
+            TRole role = roleBaseService.getById(userRole.getRoleId());
+            UserDTO userDTO = UserDTO.builder()
+                    .userId(i.getUserId())
+                    .username(i.getUsername())
+                    .nickname(i.getNickname())
+                    .sex(i.getSex())
+                    .avatar(i.getAvatar())
+                    .phone(i.getPhone())
+                    .email(i.getEmail())
+                    .status(i.getStatus())
+                    .role(role.getRoleName())
+                    .build();
+            userDTOList.add(userDTO);
+        });
+        return userDTOList;
+    }
+
+    @Override
+    public void updateUserInfo(UserDTO userDTO) {
+        TUser user = TUser.builder()
+                .userId(userDTO.getUserId())
+                .username(userDTO.getUsername())
+                .nickname(userDTO.getNickname())
+                .sex(userDTO.getSex())
+                .avatar(userDTO.getAvatar())
+                .phone(userDTO.getPhone())
+                .email(userDTO.getEmail())
+                .status(userDTO.getStatus())
+                .build();
+        boolean update = userBaseService.updateById(user);
+        if(!update) throw new GlobalException(Status.USERINFOUPDATEERROR);
     }
 }

@@ -71,7 +71,7 @@ public class UploadServiceImpl implements UploadService {
 //        System.out.println("str = " + str);
         String avatarUrl = "/avatar/" + userId;
         ObjectWriteResponse response = minioUtils.uploadImage(minioConfig.getBucketName(), str, avatarUrl);
-        boolean update = userBaseService.updateById(new TUser(userId, avatarUrl + ".jpg"));
+        boolean update = userBaseService.updateById(new TUser(userId,null,null,null,null,null,avatarUrl + ".jpg",null,null,null,null,null,null,null,null,null));
         if(response == null || !update) throw new GlobalException(Status.UPLOADERROR);
     }
 }

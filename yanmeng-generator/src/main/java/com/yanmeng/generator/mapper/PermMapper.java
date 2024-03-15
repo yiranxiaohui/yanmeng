@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TPerm;
  * 角色表 映射层。
  *
  * @author admin
- * @since 2024-02-14
+ * @since 2024-03-06
  */
 public interface PermMapper extends BaseMapper<TPerm> {
 

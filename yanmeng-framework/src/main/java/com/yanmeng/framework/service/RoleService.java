@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service;
 
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -16,5 +17,9 @@ public interface RoleService {
      * @return 用户角色集合
      */
     Set<String> getUserRoleSetByUserId(Long userId);
+
+    List<Long> getRoleIdByUserId(Long userId);
+
+    Set<String> getRoleSetByRoleId(List<Long> roleIdList);
 
 }

@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TUser;
  * 用户表 服务层。
  *
  * @author admin
- * @since 2024-02-14
+ * @since 2024-03-06
  */
 public interface UserBaseService extends IService<TUser> {
 

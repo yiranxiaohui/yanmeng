@@ -4,7 +4,7 @@ import { Form, FormSchema } from '@/components/Form'
 import { useI18n } from '@/hooks/web/useI18n'
 import { ElCheckbox, ElLink } from 'element-plus'
 import { useForm } from '@/hooks/web/useForm'
-import { loginApi, getTestRoleApi, getAdminRoleApi } from '@/api/login'
+import { loginApi, getTestRoleApi, getMenuListApi } from '@/api/login'
 import { useAppStore } from '@/store/modules/app'
 import { usePermissionStore } from '@/store/modules/permission'
 import { useRouter } from 'vue-router'
@@ -227,10 +227,9 @@ const signIn = async () => {
     if (isValid) {
       loading.value = true
       const formData = await getFormData<UserType>()
-
       try {
         const res = await loginApi(formData)
-
+        console.log(res)
         if (res) {
           // 是否记住我
           if (unref(remember)) {
@@ -243,6 +242,7 @@ const signIn = async () => {
           }
           userStore.setRememberMe(unref(remember))
           userStore.setUserInfo(res.data)
+          console.log('setUserInfo')
           // 是否使用动态路由
           if (appStore.getDynamicRouter) {
             getRole()
@@ -268,13 +268,15 @@ const getRole = async () => {
   const params = {
     roleName: formData.username
   }
+  console.log('getRole')
   const res =
     appStore.getDynamicRouter && appStore.getServerDynamicRouter
-      ? await getAdminRoleApi(params)
-      : await getTestRoleApi(params)
+      ? await getMenuListApi()
+      : await getMenuListApi()
   if (res) {
     const routers = res.data || []
     userStore.setRoleRouters(routers)
+    console.log('setRoleRouters')
     appStore.getDynamicRouter && appStore.getServerDynamicRouter
       ? await permissionStore.generateRoutes('server', routers).catch(() => {})
       : await permissionStore.generateRoutes('frontEnd', routers).catch(() => {})

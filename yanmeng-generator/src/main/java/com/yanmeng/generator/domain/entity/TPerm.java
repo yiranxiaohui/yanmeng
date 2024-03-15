@@ -1,6 +1,7 @@
 package com.yanmeng.generator.domain.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -13,7 +14,7 @@ import lombok.NoArgsConstructor;
  * 角色表 实体类。
  *
  * @author admin
- * @since 2024-02-14
+ * @since 2024-03-06
  */
 @Data
 @Builder
@@ -25,8 +26,8 @@ public class TPerm implements Serializable {
     /**
      * 权限ID
      */
-    @Id
-    private Long permId;
+    @Id(keyType = KeyType.Auto)
+    private Integer permId;
 
     /**
      * 权限名称

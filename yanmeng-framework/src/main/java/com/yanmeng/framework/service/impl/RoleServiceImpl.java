@@ -26,9 +26,23 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public Set<String> getUserRoleSetByUserId(Long userId) {
+        List<Long> roleIdList = getRoleIdByUserId(userId);
+        return getRoleSetByRoleId(roleIdList);
+    }
+
+    @Override
+    public List<Long> getRoleIdByUserId(Long userId) {
+        if(userId == null) return null;
         List<TUserRole> userRoleList = userRoleBaseService.list(new QueryWrapper().eq("user_id", userId));
-        List<Long> roleIdList = userRoleList.stream().map(TUserRole::getRoleId).toList();
+        if(userRoleList.isEmpty()) return null;
+        return userRoleList.stream().map(TUserRole::getRoleId).toList();
+    }
+
+    @Override
+    public Set<String> getRoleSetByRoleId(List<Long> roleIdList) {
+        if(roleIdList == null || roleIdList.isEmpty()) return null;
         List<TRole> roleList = roleBaseService.listByIds(roleIdList);
+        if(roleList.isEmpty()) return null;
         return roleList.stream().map(TRole::getRoleName).collect(Collectors.toSet());
     }
 

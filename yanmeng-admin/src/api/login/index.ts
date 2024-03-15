@@ -6,11 +6,15 @@ interface RoleParams {
 }
 
 export const loginApi = (data: UserType): Promise<IResponse<UserType>> => {
-  return request.post({ url: '/mock/user/login', data })
+  return request.post({ url: '/api/auth/login', data })
 }
 
 export const loginOutApi = (): Promise<IResponse> => {
   return request.get({ url: '/mock/user/loginOut' })
+}
+
+export const getMenuListApi = (): Promise<IResponse<AppCustomRouteRecordRaw[]>> => {
+  return request.get({ url: '/api/admin/menu/list' })
 }
 
 export const getAdminRoleApi = (

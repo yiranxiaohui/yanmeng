@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 用户表 实体类。
  *
  * @author admin
- * @since 2024-02-14
+ * @since 2024-03-06
  */
 @Data
 @Builder
@@ -103,8 +103,4 @@ public class TUser implements Serializable {
      */
     private String remark;
 
-    public TUser(Long userId, String avatar) {
-        this.userId = userId;
-        this.avatar = avatar;
-    }
 }

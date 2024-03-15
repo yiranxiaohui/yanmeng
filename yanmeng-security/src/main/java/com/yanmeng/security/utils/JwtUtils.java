@@ -10,9 +10,12 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.yanmeng.common.constant.Constants;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.RedisUtils;
 import com.yanmeng.security.domain.model.LoginUser;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,6 +103,13 @@ public class JwtUtils {
         claims.put(Constants.LOGIN_USER_KEY, token);
         return createToken(claims);
     }
+
+    public void addJwtToHeader(LoginUser loginUser, HttpServletResponse response){
+        String token = createToken(loginUser);
+        if(!StringUtils.hasLength(token)) throw new GlobalException(Status.TOKENBUILDERROR);
+        response.addHeader(header, prefix + " " + token);
+    }
+
 
     public void verityToken(LoginUser loginUser){
         long expireTime = loginUser!=null ? loginUser.getExpireTime() : 0;

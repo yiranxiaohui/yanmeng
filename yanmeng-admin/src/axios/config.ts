@@ -2,7 +2,7 @@ import { AxiosResponse, InternalAxiosRequestConfig } from './types'
 import { ElMessage } from 'element-plus'
 import qs from 'qs'
 import { SUCCESS_CODE, TRANSFORM_REQUEST_DATA } from '@/constants'
-import { useUserStoreWithOut } from '@/store/modules/user'
+import { useUserStore, useUserStoreWithOut } from '@/store/modules/user'
 import { objToFormData } from '@/utils'
 
 const defaultRequestInterceptors = (config: InternalAxiosRequestConfig) => {
@@ -39,9 +39,18 @@ const defaultResponseInterceptors = (response: AxiosResponse) => {
     // 如果是文件流，直接过
     return response
   } else if (response.data.code === SUCCESS_CODE) {
+    const userStore = useUserStore()
+    if (
+      response.headers['authorization'] !== null &&
+      response.headers['authorization'] !== undefined &&
+      response.headers['authorization'] !== ''
+    ) {
+      userStore.setToken(response.headers.get('Authorization'))
+      console.log(userStore.getToken as string)
+    }
     return response.data
   } else {
-    ElMessage.error(response?.data?.message)
+    ElMessage.error(response?.data?.msg)
     if (response?.data?.code === 401) {
       const userStore = useUserStoreWithOut()
       userStore.logout()

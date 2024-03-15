@@ -521,5 +521,21 @@ export default {
   inputPasswordDemo: {
     title: '密码输入框',
     inputPasswordDes: '基于 ElementPlus 的 Input 组件二次封装'
+  },
+  user: {
+    userId: '用户ID',
+    username: '用户名',
+    nickname: '昵称',
+    sex: '性别',
+    avatar: '头像',
+    phone: '手机号',
+    email: '邮箱',
+    role: '角色',
+    status: '状态',
+    operation: '操作',
+    edit: '修改',
+    close: '关闭',
+    confirm: '确定',
+    editUserInfo: '编辑用户信息'
   }
 }

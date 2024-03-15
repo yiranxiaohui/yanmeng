@@ -2,14 +2,16 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.generator.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * DATETIME: 2023/12/1 20:35
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/user")
 @RestController
 @Tag(name = "用户接口")
+@RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
     private final HttpServletRequest request;
@@ -28,9 +31,15 @@ public class UserController {
         return Result.ok(Status.USERINFOSEARCHSUCCESS.getMsg(), userInfo);
     }
 
-    @Autowired
-    public UserController(UserService userService, HttpServletRequest request) {
-        this.userService = userService;
-        this.request = request;
+    @GetMapping("/list")
+    public Result<List<UserDTO>> getUserList() {
+        List<UserDTO> userDTOList =  userService.getUserList();
+        return Result.ok(Status.SUCCESS, userDTOList);
+    }
+
+    @PutMapping("/update")
+    public Result<String> updateUserInfo(@RequestBody UserDTO userDTO) {
+        userService.updateUserInfo(userDTO);
+        return Result.ok(Status.UPDATESUCCESS);
     }
 }

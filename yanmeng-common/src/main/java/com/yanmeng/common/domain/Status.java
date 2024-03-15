@@ -16,6 +16,7 @@ public enum Status {
     SELECTSUCCESS(200, "查询成功！"),
     ARTICLEEDITSUCCESS(200, "文章修改成功！"),
     SUCCESS(200, "获取成功！"),
+    UPDATESUCCESS(200, "修改成功！"),
     USERNOTFOUND(420, "用户不存在"),
     TOKENEXCEPTION(421, "未获取到有效Token，请检查Token"),
     USERALREADYFOUND(422, "用户已存在"),
@@ -26,11 +27,12 @@ public enum Status {
     AUTHNOTFOUND(427, "你还未登录！"),
     TOKENFAILURE(428, "Token已失效，请重新登录"),
 
-    LOGINERROR(430, "用户名或密码错误！"),
+    LOGINERROR(430, "登录异常！"),
     LOGINUSERISDELETED(431, "对不起，您的账号已被删除"),
-    LOGINUSERISDEACTIVATED(431, "对不起，您的账号已被删除"),
+    LOGINUSERISDEACTIVATED(432, "对不起，您的账号已被禁用"),
     TOKENBUILDERROR(520, "Token生成错误"),
-    ARTICLEEDITERROR(530, "文章修改失败");
+    ARTICLEEDITERROR(530, "文章修改失败"),
+    USERINFOUPDATEERROR(531, "用户信息修改失败");
 
 
     private final Integer code;

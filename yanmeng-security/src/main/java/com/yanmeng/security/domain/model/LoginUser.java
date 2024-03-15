@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * DATETIME: 2024/2/7 13:46
@@ -96,6 +97,10 @@ public class LoginUser implements UserDetails {
         this.tUser = tUser;
     }
 
+    public Set<String> getRole(){
+        return authorities.stream().map(SimpleGrantedAuthority::getAuthority).collect(Collectors.toSet());
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
@@ -104,7 +109,7 @@ public class LoginUser implements UserDetails {
     @JSONField(serialize = false)
     @Override
     public String getPassword() {
-        return tUser.getPassword();
+        return this.tUser.getPassword();
     }
 
     @Override

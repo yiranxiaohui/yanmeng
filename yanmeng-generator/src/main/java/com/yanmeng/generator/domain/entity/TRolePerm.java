@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 角色权限表 实体类。
  *
  * @author admin
- * @since 2024-02-14
+ * @since 2024-03-06
  */
 @Data
 @Builder
@@ -33,6 +33,6 @@ public class TRolePerm implements Serializable {
     /**
      * 权限ID
      */
-    private Long permId;
+    private Integer permId;
 
 }
