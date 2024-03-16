@@ -104,10 +104,12 @@ public class JwtUtils {
         return createToken(claims);
     }
 
-    public void addJwtToHeader(LoginUser loginUser, HttpServletResponse response){
+    public String addJwtToHeader(LoginUser loginUser, HttpServletResponse response){
         String token = createToken(loginUser);
         if(!StringUtils.hasLength(token)) throw new GlobalException(Status.TOKENBUILDERROR);
-        response.addHeader(header, prefix + " " + token);
+        token = prefix + " " + token;
+        response.addHeader(header, token);
+        return token;
     }
 
 

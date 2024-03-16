@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service.impl;
 
+import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.LoginDTO;
@@ -20,6 +21,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
@@ -48,9 +50,11 @@ public class AuthServiceImpl implements AuthService {
             throw new GlobalException(Status.LOGINERROR);
         }
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
+        if(ObjectUtils.isEmpty(loginUser)) return null;
         loginUser.setIpAddr(request.getLocalAddr());
-        jwtUtils.addJwtToHeader(loginUser, response);
-        return new LoginDTO(loginUser.getUsername(), loginUser.getPassword(), loginUser.getRole(), loginUser.getPermissions());
+        String token = jwtUtils.addJwtToHeader(loginUser, response);
+        loginUser.setToken(token);
+        return JSON.parseObject(JSON.toJSONString(loginUser), LoginDTO.class);
     }
 
     @Override

@@ -7,9 +7,12 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.redis.connection.ConnectionUtils;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.util.CollectionUtils;
+import org.springframework.util.ObjectUtils;
 
 import java.io.Serial;
 import java.util.ArrayList;
@@ -98,6 +101,7 @@ public class LoginUser implements UserDetails {
     }
 
     public Set<String> getRole(){
+        if(CollectionUtils.isEmpty(authorities)) return null;
         return authorities.stream().map(SimpleGrantedAuthority::getAuthority).collect(Collectors.toSet());
     }
 
@@ -114,6 +118,7 @@ public class LoginUser implements UserDetails {
 
     @Override
     public String getUsername() {
+        if(ObjectUtils.isEmpty(tUser)) return null;
         return tUser.getUsername();
     }
 

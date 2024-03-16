@@ -47,7 +47,7 @@ public class UserServiceImpl implements UserService {
         if(null == userId) throw new GlobalException(Status.USERPARAMERROR);
         TUser user = userBaseService.getById(userId);
         if(null == user) throw new GlobalException(Status.USERNOTFOUND);
-        setUserAavtar(user);
+//        setUserAavtar(user);
         return user;
     }
 

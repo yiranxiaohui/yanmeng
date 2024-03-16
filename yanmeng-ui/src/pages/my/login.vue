@@ -8,7 +8,7 @@ const submit = () => {
         .then((myResult) => {
             if(myResult.code == 200){
                 // console.log(myResult.data);
-                uni.setStorageSync('token', myResult.data);
+                uni.setStorageSync('token', myResult.data.token);
                 uni.navigateBack({
                     delta: 1,
                 })

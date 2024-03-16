@@ -16,6 +16,7 @@ import java.util.Set;
 public class LoginDTO {
     private String username;
     private String password;
+    private String token;
     private Set<String> role;
     private Set<String> permissions;
 }
