@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
+import type { Rese } from "@/api/rese/types";
 import { getLatelyReservation } from "@/api/rese/rese";
 
 const nowRese = ref({});
-const reseData = ref([]);
+const reseData = ref([] as Rese[]);
 const baseList = ref([
 	{ url: '/pages/rese/list/list', name: 'photo', title: '预约选座' },
 	{ url: '/pages/rese/rese', name: 'lock', title: '快速选座' },
@@ -18,8 +19,8 @@ const click = (index: number) => {
 }
 onShow(() => {
     getLatelyReservation()
-        .then((res) => {
-            reseData.value = res.data
+        .then((data) => {
+            reseData.value = data as Rese[];
         })
 })
 </script>
@@ -40,7 +41,7 @@ onShow(() => {
         <u-row justify="center" >
             <view class="box-1">
                 <text class="u-flex u-m-t-10 u-m-l-10">当前预约</text>
-                <view v-if="nowRese.value == null">
+                <view>
                     <u-row justify="center" class="u-flex-x">
                         <u-col justify="center" span="5">
                             <up-text align="center" color="white" text="暂无预约" size="30"></up-text>

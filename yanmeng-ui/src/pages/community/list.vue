@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { onShow } from '@dcloudio/uni-app';
-import type { Community } from '@/types/data';
 import { getCommunityList } from '@/api/community/communitty';
+import type { Community } from '@/api/community/types';
 import type { AuthInfo } from '@/api/auth/types';
 
 const keyword = ref('')

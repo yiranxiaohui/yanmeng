@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onLoad } from '@dcloudio/uni-app';
-import type { Community, CommunityArticle, Label } from '@/types/data';
+import type { Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
 import { getCommunityArticleList, getCommunityLabelList } from '@/api/community/communitty';
 

@@ -7,9 +7,8 @@ import type { StudyRoom } from '@/types/data';
 const dataList = ref(Array<StudyRoom>());
 
 onShow(() => {
-    getStudyRoomList().then((res) => {
-        dataList.value = res.data as Array<StudyRoom>;
-        console.log(dataList.value);
+    getStudyRoomList().then((data) => {
+        dataList.value = data as Array<StudyRoom>;
     })
 });
 

@@ -2,7 +2,6 @@
 import { onLoad } from '@dcloudio/uni-app';
 import { getStudyRoom } from '@/api/st/st';
 import type { StudyRoom } from '@/types/data';
-import type { MyResult } from "@/types/request";
 import SelectState from "@/pages/template/select-state.vue";
 
 import { ref } from 'vue';
@@ -23,13 +22,8 @@ const submit = () => {
 
 onLoad((data) => {
     const st = data as StudyRoom
-    // console.log(st.stId)
-    getStudyRoom(st.stId).then((res : MyResult) => {
-        if(res.code == 200){
-            stData.value = res.data
-            // console.log(stData.value)
-            // console.log(date.value)
-        }
+    getStudyRoom(st.stId).then((data) => {
+        stData.value = data as StudyRoom
     })
 })
 </script>

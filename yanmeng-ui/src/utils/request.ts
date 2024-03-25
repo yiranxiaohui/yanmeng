@@ -1,6 +1,5 @@
 import type { LoginResult } from "@/api/auth/types";
 import { Server } from "@/config/server";
-import type { MyResult } from "@/types/request";
 
 function service(options : UniNamespace.RequestOptions) {
     console.log('request')
@@ -17,7 +16,6 @@ function service(options : UniNamespace.RequestOptions) {
     return new Promise((resolve, reject) => {
         options.success = (res: any) => {
             const result = res.data as MyResult;
-            console.log(result)
             if(result.code === 200)
                 resolve(result.data);
             else{
@@ -40,5 +38,11 @@ function service(options : UniNamespace.RequestOptions) {
         uni.request(options);
     })
 }
+
+export type MyResult = {
+    code: number;
+    msg: string;
+    data: any;
+};
 
 export default service

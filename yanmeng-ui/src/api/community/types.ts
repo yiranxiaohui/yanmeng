@@ -1,20 +1,4 @@
-
-
-export type StudyRoom = {
-    building: string;
-    closeTime: string;
-    floor: string;
-    openTime: string;
-    purpose: string;
-    roomNum: string;
-    seatTotal: number;
-    stId: number;
-};
-
-export type Chat = {
-    quiz: string;
-    reply: string;
-}
+import type { User } from "../user/types";
 
 export type Community = {
     communityId: number;
