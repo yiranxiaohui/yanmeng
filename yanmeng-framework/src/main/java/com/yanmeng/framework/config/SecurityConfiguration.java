@@ -1,21 +1,27 @@
 package com.yanmeng.framework.config;
 
 import com.yanmeng.framework.service.impl.UserDetailsServiceImpl;
+import com.yanmeng.security.auth.MyAccessDeniedHandler;
 import com.yanmeng.security.auth.MyAuthenticationEntryPoint;
 import com.yanmeng.security.config.IgnoreUrlsConfiguration;
 import com.yanmeng.security.filter.JwtAuthenticationFilter;
+import com.yanmeng.security.filter.PermissionFilter;
 import com.yanmeng.security.utils.JwtUtils;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import java.util.List;
@@ -25,11 +31,16 @@ import java.util.List;
  * USER: admin
  **/
 @Configuration
+@RequiredArgsConstructor
+@EnableWebSecurity
+
 public class SecurityConfiguration {
     private final UserDetailsServiceImpl userDetailsService;
     private final MyAuthenticationEntryPoint myAuthenticationEntryPoint;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final IgnoreUrlsConfiguration ignoreUrlsConfiguration;
+    private final MyAccessDeniedHandler myAccessDeniedHandler;
+    private final PermissionFilter permissionFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -47,26 +58,15 @@ public class SecurityConfiguration {
         http.cors(Customizer.withDefaults());
         http.exceptionHandling(e -> {
             e.authenticationEntryPoint(myAuthenticationEntryPoint);
+            e.accessDeniedHandler(myAccessDeniedHandler);
         });
         http.sessionManagement(s -> {
             s.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         });
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(permissionFilter, AuthorizationFilter.class);
 //        http.authenticationManager(authenticationManager);
         return http.build();
-    }
-
-//    @Bean
-//    public WebSecurityCustomizer webSecurityCustomizer(){
-//        return web -> web.ignoring().requestMatchers("/ws/**");
-//    }
-
-    @Autowired
-    public SecurityConfiguration(UserDetailsServiceImpl userDetailsService, MyAuthenticationEntryPoint myAuthenticationEntryPoint, JwtAuthenticationFilter jwtAuthenticationFilter, IgnoreUrlsConfiguration ignoreUrlsConfiguration) {
-        this.userDetailsService = userDetailsService;
-        this.myAuthenticationEntryPoint = myAuthenticationEntryPoint;
-        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
-        this.ignoreUrlsConfiguration = ignoreUrlsConfiguration;
     }
 
 }

@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -48,7 +49,12 @@ public class PermServiceImpl implements PermService {
     @Override
     public Set<String> getUserPermSetByRoleIdList(List<Long> roleIdList) {
         if(CollectionUtils.isEmpty(roleIdList)) return null;
-        List<TRolePerm> tRolePermList = rolePermBaseService.listByIds(roleIdList);
+        List<TRolePerm> tRolePermList = new ArrayList<>();
+        roleIdList.forEach(i -> {
+            tRolePermList.addAll(rolePermBaseService.list(new QueryWrapper().eq("role_id", i)));
+
+        });
+//        List<TRolePerm> tRolePermList = rolePermBaseService.list(roleIdList);
         if (CollectionUtils.isEmpty(tRolePermList)) return null;
         List<Integer> permIdList = tRolePermList.stream().map(TRolePerm::getPermId).toList();
         List<TPerm> tPermList = permBaseService.listByIds(permIdList);

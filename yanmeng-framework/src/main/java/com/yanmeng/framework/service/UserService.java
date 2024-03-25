@@ -4,6 +4,7 @@ import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.generator.domain.entity.TUser;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 用户表 服务层。
@@ -15,7 +16,13 @@ public interface UserService {
     void setUserAavtar(TUser user);
     TUser getUserInfo(Long userId);
 
+    TUser getUserInfoByUsername(String username);
+
     List<UserDTO> getUserList();
 
-    void updateUserInfo(UserDTO userDTO);
+    void updateUserInfoByUserDTO(UserDTO userDTO);
+
+    void saveUserInfo(TUser tUser);
+
+    Map<String, String> getAvatarAndNicknameByUserId(Long userId);
 }

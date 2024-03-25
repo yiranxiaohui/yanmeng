@@ -12,8 +12,8 @@ onLoad((option) => {
     // console.log(Data.articleId, Data.communityId);
     community.value.communityId = Data.communityId;
     getCommunityInfo(Data.communityId)
-        .then((res) => {
-            community.value = res.data;
+        .then((data) => {
+            community.value = data as Community;
         })
 
     if(Data.articleId != -1){
@@ -27,9 +27,7 @@ onLoad((option) => {
 
 const publish = () => {
     // 发布文章
-    // console.log(inputValue.value);
     article.value.content = inputValue.value;
-    // console.log(article.value);
     publishArticle(community.value, article.value)
         .then((res) => {
             console.log(res);
@@ -38,12 +36,17 @@ const publish = () => {
 
 const inputValue = ref('');
 
+const back = () => {
+    console.log(article.value);
+    uni.navigateBack();
+}
+
 </script>
 
 <template>
     <view class="body">
         <view class="head">
-            <u-text class="cancal" align="center" text="取消"></u-text>
+            <u-text class="cancal" align="center" text="取消" @click="back();"></u-text>
             <u-text class="name" align="center" :text="community.name"></u-text>
             <u-text class="release" @click="publish()" align="center" text="发布"></u-text>
         </view>

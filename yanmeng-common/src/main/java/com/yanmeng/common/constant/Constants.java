@@ -13,4 +13,6 @@ public class Constants {
     public static final String LOGIN_TOKEN_KEY = "login_token:";
 
     public static final String LOGIN_USER_KEY = "login_user:";
+
+    public static final String CAPTCHA = "captcha:";
 }

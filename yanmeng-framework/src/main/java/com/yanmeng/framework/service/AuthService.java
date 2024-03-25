@@ -1,8 +1,11 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.common.domain.dto.LoginDTO;
+import com.yanmeng.common.domain.Claims;
+import com.yanmeng.common.domain.dto.AuthInfo;
+import com.yanmeng.common.domain.dto.CaptchaDTO;
+import com.yanmeng.common.domain.dto.LoginRequestDTO;
+import com.yanmeng.common.domain.dto.LoginResponseDTO;
 import com.yanmeng.generator.domain.entity.TUser;
-import com.yanmeng.security.domain.model.LoginUser;
 
 /**
  * DATETIME: 2023/12/23 16:39
@@ -12,11 +15,16 @@ public interface AuthService {
 
     /**
      * 登录
-     * @return login
+     * @param login 登录信息对象
+     * @return 登录结果对象
      */
-    LoginDTO login(LoginDTO login);
+    LoginResponseDTO login(LoginRequestDTO login);
 
     void register(TUser user);
 
     void logout(String token);
+
+    CaptchaDTO getCaptcha();
+
+    AuthInfo getAuthInfoByClaims(Claims claims);
 }

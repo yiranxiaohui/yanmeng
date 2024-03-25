@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { login } from "@/api/auth/auth";
+import { getAuthInfo, login } from "@/api/auth/auth";
+import type { AuthInfo, Login, LoginResult } from "@/api/auth/types";
 import { ref } from "vue";
-const username = ref("");
-const password = ref("");
+const loginData = ref({} as Login);
+
 const submit = () => {
-    login(username.value, password.value)
-        .then((myResult) => {
-            if(myResult.code == 200){
-                // console.log(myResult.data);
-                uni.setStorageSync('token', myResult.data.token);
-                uni.navigateBack({
-                    delta: 1,
+    login(loginData.value)
+        .then((data) => {
+            console.log(data);
+            uni.setStorageSync('token', data as LoginResult);
+            getAuthInfo()
+                .then((data) => {
+                    uni.setStorageSync('authInfo', data as AuthInfo);
+                    uni.reLaunch({
+                        url: "/pages/index/index"
+                    })
                 })
-            }
         })
 }
 
@@ -32,7 +35,7 @@ const register = () => {
             <u-col span="10">
                 <up-input
                     placeholder="用户名"
-                    v-model="username"
+                    v-model="loginData.username"
                     prefixIcon="/static/username.png"
                     prefixIconStyle="font-size: 22px;color: #909399"
                     shape="circle"
@@ -46,7 +49,7 @@ const register = () => {
             <u-col span="10">
                 <up-input
                     placeholder="密码"
-                    v-model="password"
+                    v-model="loginData.password"
                     prefixIcon="/static/password.png"
                     prefixIconStyle="font-size: 22px;color: #909399"
                     shape="circle"
@@ -77,4 +80,4 @@ const register = () => {
         flex-direction: row;
     }
 }
-</style>
+</style>@/api/auth/types

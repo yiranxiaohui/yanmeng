@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { getCaptcha } from '@/api/auth/auth';
+import { Server } from '@/config/server';
+import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
-
+const captcha = ref('')
 const phone = ref('')
 const seconds = ref(60);
 const show = ref(0); 
@@ -18,6 +21,16 @@ const sendCode = () => {
             show.value = 2;
         }
     }, 1000);
+}
+
+onShow(() => {
+})
+
+const setCaptcha = () =>{
+    getCaptcha().then(res => {
+      captcha.value = res.data.base64;
+    })
+    //TODO: 获取验证码
 }
 </script>
 
@@ -44,11 +57,13 @@ const sendCode = () => {
             v-model="phone"
         >
             <template #suffix>
-                <view class="suffix">
-                    <u-text @click="sendCode()" v-if="show === 0" :text="'获取验证码'" type="primary"></u-text>
+                <up-image :show-loading="true" :src="captcha" width="80px" height="20px" @click="setCaptcha()"></up-image>
+
+                <!-- <view class="suffix"> -->
+                    <!-- <u-text @click="sendCode()" v-if="show === 0" :text="'获取验证码'" type="primary"></u-text>
                     <u-text v-else-if="show === 1" :text="'重新发送'+seconds+'s'" type="primary"></u-text>
-                    <u-text @click="sendCode()" v-else-if="show === 2" :text="'重新发送'" type="primary"></u-text>
-                </view>
+                    <u-text @click="sendCode()" v-else-if="show === 2" :text="'重新发送'" type="primary"></u-text> -->
+                <!-- </view> -->
             </template>
         </u-input>
         <u-button type="primary" size="large">下一步</u-button>

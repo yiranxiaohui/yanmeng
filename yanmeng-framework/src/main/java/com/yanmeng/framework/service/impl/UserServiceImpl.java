@@ -18,7 +18,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 用户表 服务层实现。
@@ -52,6 +54,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public TUser getUserInfoByUsername(String username) {
+        return userBaseService.getOne(new QueryWrapper().eq("username", username));
+    }
+
+    @Override
     public List<UserDTO> getUserList() {
         List<TUser> list = userBaseService.list();
         List<UserDTO> userDTOList = new ArrayList<>();
@@ -76,7 +83,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void updateUserInfo(UserDTO userDTO) {
+    public void updateUserInfoByUserDTO(UserDTO userDTO) {
         TUser user = TUser.builder()
                 .userId(userDTO.getUserId())
                 .username(userDTO.getUsername())
@@ -89,5 +96,20 @@ public class UserServiceImpl implements UserService {
                 .build();
         boolean update = userBaseService.updateById(user);
         if(!update) throw new GlobalException(Status.USERINFOUPDATEERROR);
+    }
+
+    @Override
+    public void saveUserInfo(TUser tUser) {
+        boolean save =  userBaseService.save(tUser);
+        if(!save) throw new GlobalException(Status.USERALREADYFOUND);
+    }
+
+    @Override
+    public Map<String, String> getAvatarAndNicknameByUserId(Long userId) {
+        TUser user = userBaseService.getById(userId);
+        Map<String, String> map = new HashMap<>();
+        map.put("avatar", user.getAvatar());
+        map.put("nickname", user.getNickname());
+        return map;
     }
 }

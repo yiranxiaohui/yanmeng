@@ -9,9 +9,11 @@ import com.yanmeng.framework.service.RoleService;
 import com.yanmeng.generator.base.service.UserBaseService;
 import com.yanmeng.generator.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
@@ -25,6 +27,7 @@ import java.util.Set;
  **/
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class LoginUserServiceImpl implements LoginUserService {
 
     private final UserBaseService userbaseService;
@@ -32,10 +35,10 @@ public class LoginUserServiceImpl implements LoginUserService {
     private final RoleService roleService;
 
     @Override
+    @Transactional
     public LoginUser getLoginUserByUsername(String username) {
         TUser user = userbaseService.getOne(new QueryWrapper().eq("username", username));
         if(ObjectUtils.isEmpty(user)) throw new GlobalException(Status.USERNOTFOUND);
-
         Set<String> permSet = new HashSet<>();
         Set<String> permTmp1 = permService.getUserPermSetByUserId(user.getUserId());
         if(!CollectionUtils.isEmpty(permTmp1)) permSet.addAll(permTmp1);
@@ -44,12 +47,5 @@ public class LoginUserServiceImpl implements LoginUserService {
         Set<String> permTmp2 = permService.getUserPermSetByRoleIdList(roleIdList);
         if(!CollectionUtils.isEmpty(permTmp2)) permSet.addAll(permTmp2);
         return new LoginUser(user.getUserId(), permSet, roleSet, user);
-    }
-
-    @Autowired
-    public LoginUserServiceImpl(UserBaseService userbaseService, PermService permService, RoleService roleService) {
-        this.userbaseService = userbaseService;
-        this.permService = permService;
-        this.roleService = roleService;
     }
 }

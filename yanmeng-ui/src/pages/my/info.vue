@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { User } from "@/types/data";
-import { logout } from "@/api/auth/auth";
+import { getUserInfo } from "@/api/user/user";
+import type { User } from "@/api/user/types";
 import { onShow } from "@dcloudio/uni-app";
 import { uploadAvatar } from '@/api/upload/upload';
+import { logout } from '@/api/auth/auth';
 
 const user = ref({} as User)
 const sheetShow = ref(false)
@@ -20,11 +21,12 @@ const modelShow = ref(false)
 const modelContent = ref('确认退出？')
 onShow(() => {
 	console.log('info页面加载-->');
-    user.value = uni.getStorageSync('user')
-	console.log(user.value);
+    getUserInfo()
+        .then((data) => {
+            user.value = data as User;
+        })
 	if(user.value.sex === '0') user.value.sex = '女';
 	else user.value.sex = '男';
-	console.log(user.value);
 })
 
 const selectClick = (index: { name: string; }) => {
@@ -34,14 +36,6 @@ const selectClick = (index: { name: string; }) => {
             sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
             sourceType: ['album'], //从相册选择
             success: function (res) {
-                // uni.getImageInfo({
-                //     src: res.tempFilePaths[0],
-                //     success: function (image) {
-                        
-                //         console.log(image.width);
-                //         console.log(image.height);
-                //     }
-                // });
                 const files = res.tempFiles as File[];
                 let file = files[0];
                 uploadAvatar(file)
@@ -51,13 +45,6 @@ const selectClick = (index: { name: string; }) => {
 }
 const modelConfirm = () => {
     logout()
-        .then(() => {
-            uni.removeStorageSync('token');
-            uni.removeStorageSync('user');
-            uni.switchTab({
-                url: '/pages/my/my'
-            })
-        })
 }
 </script>
 

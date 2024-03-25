@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import { userInfo } from "@/api/user/user";
-import type { User } from "@/types/data";
 import {ref} from "vue";
 import { onShow } from "@dcloudio/uni-app";
-import type { MyResult } from "@/types/request";
+import type { AuthInfo } from "@/api/auth/types";
 
-const user = ref({} as User)
+const user = ref({} as AuthInfo)
 const loginStatus = ref(false)
 
 const check = () => {
   if(loginStatus.value)
     uni.navigateTo({
-      url: '/pages/my/info/info'
+      url: '/pages/my/info'
     })
   else
     uni.navigateTo({
@@ -21,20 +19,12 @@ const check = () => {
 
 onShow(() => {
   console.log("my页面加载-->")
-  const tempUser = uni.getStorageSync('user')
-  if(!tempUser){
+  const authInfo = uni.getStorageSync('authInfo')
+  if(authInfo === undefined){
     loginStatus.value = false
-    if(uni.getStorageSync('token') == '') console.log("未登录")
-    else userInfo().then((data : MyResult) => {
-      if(data.code == 200){
-        user.value = data.data
-        uni.setStorageSync('user', user.value);
-        loginStatus.value = true
-      }
-    })
   }else{
     loginStatus.value = !!user.value
-    user.value = tempUser;
+    user.value = authInfo;
   }
 })
 </script>

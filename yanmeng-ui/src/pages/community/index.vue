@@ -13,17 +13,13 @@ const communityId = ref(0);
 onLoad((option) =>{
     let communityData = option as Community;
     communityId.value = communityData.communityId;
-    // 获取社区id
-    // console.log(communityData.communityId)
     getCommunityLabelList(communityData.communityId)
-        .then((res) => {
-            // console.log(res);
-            labelData.value = res.data;
+        .then((data) => {
+            labelData.value = data as Label[];
             if(labelData.value.length > 0){
                 getCommunityArticleList(labelData.value[0].labelId)
-                    .then((res) => {
-                        // console.log(res);
-                        articleList.value = res.data;
+                    .then((data) => {
+                        articleList.value = data as CommunityArticle[];
                     })
             }
         })
@@ -34,9 +30,8 @@ const back = () => {
 const selectLabelChange = (index: number) => {
     selectLabel.value = index;
     getCommunityArticleList(labelData.value[index].labelId)
-        .then((res) => {
-            // console.log(res);
-            articleList.value = res.data;
+        .then((data) => {
+            articleList.value = data as CommunityArticle[];
         })
 }
 const editNavTo = () => {

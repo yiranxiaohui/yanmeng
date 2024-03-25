@@ -33,7 +33,7 @@
 			}
 		},
 		{
-			"path": "pages/my/info/info",
+			"path": "pages/my/info",
 			"style": {
 				"navigationBarTitleText": "编辑资料"
 			}

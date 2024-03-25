@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { onShow } from '@dcloudio/uni-app';
-import type { User, Community } from '@/types/data';
+import type { Community } from '@/types/data';
 import { getCommunityList } from '@/api/community/communitty';
+import type { AuthInfo } from '@/api/auth/types';
 
 const keyword = ref('')
 const imageSrc = ref('/static/logo.png')
-const user = ref({} as User)
+const authInfo = ref({} as AuthInfo)
 
 const comData = ref([] as Community[])
 
@@ -23,9 +24,9 @@ const toCommunity = (communityId : number) => {
 }
 
 onShow(() => {
-    user.value = uni.getStorageSync('user') as User;
+    authInfo.value = uni.getStorageSync('authInfo') as AuthInfo;
     getCommunityList().then((res) => {
-        comData.value = res.data;
+        comData.value = res;
     });
 })
 
@@ -41,8 +42,8 @@ onShow(() => {
                 <view class="text">
                     <up-text :text="item.name"></up-text>
                     <view class="textAvatar">
-                        <up-text :text="user.nickname"></up-text>
-                        <up-avatar :src="user.avatar" size="24"></up-avatar>
+                        <up-text :text="authInfo.nickname"></up-text>
+                        <up-avatar :src="authInfo.avatar" size="24"></up-avatar>
                     </view>
                 </view>
             </view>

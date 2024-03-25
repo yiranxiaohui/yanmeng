@@ -31,25 +31,5 @@ export const uploadAvatar = (image : File): Promise<any> => {
 
 
 		}
-		// uni.uploadFile({
-		// 	url: Server + '/upload/avatar',
-		// 	filePath: filePaths[0],
-		// 	name: 'file',
-		// 	header: {
-		// 		'Authorization': 'Bearer ' + uni.getStorageSync('token')
-		// 	},
-		// 	success: (res) => {
-		// 		const myResult : MyResult = JSON.parse(res.data);
-        //         uni.showToast({
-        //             title: myResult.msg,
-        //             duration: 2000
-        //         });
-        //         resolve(myResult);
-		// 	},
-		// 	fail: (err) => {
-		// 		console.error(err);
-		// 		reject(err);
-		// 	}
-		// })
 	})
 }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { AuthInfo } from '@/api/auth/types';
 import { sendMessage } from '@/api/chat/chat';
 import { ip } from '@/config/server';
-import type { User, Chat } from '@/types/data';
+import type { Chat } from '@/types/data';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 const data = ref([] as Chat[]);
@@ -10,8 +11,8 @@ const message = ref('');
 const buttonShow = ref(false);
 const anchor = ref(0);
 onShow(() => {
-    const user = uni.getStorageSync('user') as User;
-    avatar.value = user.avatar;
+    const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
+    avatar.value = authInfo.avatar;
 })
 const change = () => {
     if(message.value === ''){
@@ -20,9 +21,9 @@ const change = () => {
 }
 const send = () => {
     data.value.push({quiz: message.value, reply: '......'});
-    const user = uni.getStorageSync('user') as User;
+    const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     var socketTask = uni.connectSocket({
-        url: 'ws://'+ip+'/chat/websocket/' + user.userId,
+        url: 'ws://'+ip+'/chat/websocket/' + authInfo.userId,
         complete: ()=> {}
     });
     socketTask.onOpen(function (res) {

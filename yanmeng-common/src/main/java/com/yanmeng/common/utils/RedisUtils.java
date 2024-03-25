@@ -6,6 +6,8 @@ import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -15,10 +17,11 @@ import java.util.concurrent.TimeUnit;
  * USER: admin
  **/
 @Component
-public class RedisUtils {
+public class RedisUtils implements Serializable {
 
     private final RedisTemplate<String, Object> redisTemplate;
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

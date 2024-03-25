@@ -30,6 +30,9 @@ public enum Status {
     LOGINERROR(430, "登录异常！"),
     LOGINUSERISDELETED(431, "对不起，您的账号已被删除"),
     LOGINUSERISDEACTIVATED(432, "对不起，您的账号已被禁用"),
+    CAPTCHAERROR(433, "验证码错误！"),
+    CAPTCHAOVERDUE(434, "验证码已过期！"),
+    USERPERMDEFICIENCY(440, "您没有权限访问该资源"),
     TOKENBUILDERROR(520, "Token生成错误"),
     ARTICLEEDITERROR(530, "文章修改失败"),
     USERINFOUPDATEERROR(531, "用户信息修改失败");

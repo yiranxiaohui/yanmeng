@@ -39,7 +39,7 @@ public class UserController {
 
     @PutMapping("/update")
     public Result<String> updateUserInfo(@RequestBody UserDTO userDTO) {
-        userService.updateUserInfo(userDTO);
+        userService.updateUserInfoByUserDTO(userDTO);
         return Result.ok(Status.UPDATESUCCESS);
     }
 }

@@ -2,10 +2,7 @@ package com.yanmeng.security.domain.model;
 
 import com.alibaba.fastjson2.annotation.JSONField;
 import com.yanmeng.generator.domain.entity.TUser;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.connection.ConnectionUtils;
 import org.springframework.security.core.GrantedAuthority;
@@ -30,6 +27,7 @@ import java.util.stream.Collectors;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class LoginUser implements UserDetails {
 
     @Serial
@@ -46,14 +44,14 @@ public class LoginUser implements UserDetails {
     private String token;
 
     /**
-     * 用户登录时间
+     * 用户登录时间，单位毫秒
      */
     private Long loginTime;
 
     /**
      * 过期时间
      */
-    private Long expireTime;
+    private Long expiresAt;
 
     /**
      * 登录IP地址
@@ -66,7 +64,7 @@ public class LoginUser implements UserDetails {
     private String loginLocation;
 
     /**
-     * 权限列表
+     * 权限集合
      */
     private Set<String> permissions;
 
@@ -80,12 +78,16 @@ public class LoginUser implements UserDetails {
      */
     private TUser tUser;
 
+    /**
+     * 角色集合
+     */
+    private Set<String> roles;
+
     public LoginUser(Long userId, Set<String> permissions, Set<String> roles, TUser tUser) {
         authorities = new ArrayList<>();
         roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
+        this.roles = roles;
         this.userId = userId;
-        this.ipAddr = ipAddr;
-        this.loginLocation = loginLocation;
         this.permissions = permissions;
         this.tUser = tUser;
     }
@@ -93,9 +95,9 @@ public class LoginUser implements UserDetails {
     public LoginUser(Long userId, String ipAddr, Set<String> permissions, Set<String> roles, TUser tUser) {
         authorities = new ArrayList<>();
         roles.forEach(i -> authorities.add(new SimpleGrantedAuthority(i)));
+        this.roles = roles;
         this.userId = userId;
         this.ipAddr = ipAddr;
-        this.loginLocation = loginLocation;
         this.permissions = permissions;
         this.tUser = tUser;
     }

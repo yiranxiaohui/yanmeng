@@ -34,6 +34,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             log.info("登录用户：{} 已被停用。", username);
             throw new GlobalException(Status.LOGINUSERISDEACTIVATED);
         }
+        loginUser.setLoginTime(System.currentTimeMillis());
         return loginUser;
     }
 

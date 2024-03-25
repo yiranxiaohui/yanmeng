@@ -1,3 +1,4 @@
+
 export default {
-    transpileDependencies: ['@dcloudio/uni-ui']
-  };
+  transpileDependencies: ['@dcloudio/uni-ui']
+};

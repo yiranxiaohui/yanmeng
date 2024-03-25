@@ -51,6 +51,12 @@ create table t_perm (
 insert into t_perm values (null, 'user:info', '/user/info', 3, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'ping', '/ping', 2,'0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:list', '/user/list', 3, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'auth:info', '/auth/info', 3, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'auth:logout', '/auth/logout', 3, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'community:list', '/community/list', 3, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'community:label:list', '/community/label/list', 4, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'community:article:list', '/community/article/list', 4, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'community:info', '/community/info', 3, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -62,6 +68,13 @@ create table t_role_perm (
 insert into t_role_perm values (null, 1, 1);
 insert into t_role_perm values (null, 1, 2);
 insert into t_role_perm values (null, 1, 3);
+insert into t_role_perm values (null, 1, 4);
+insert into t_role_perm values (null, 2, 4);
+insert into t_role_perm values (null, 2, 5);
+insert into t_role_perm values (null, 2, 6);
+insert into t_role_perm values (null, 2, 7);
+insert into t_role_perm values (null, 2, 8);
+insert into t_role_perm values (null, 2, 9);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -84,9 +97,8 @@ create table t_user_role (
     role_id bigint(64) comment '角色ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户角色表';
 
-insert into t_user_role values (null, 1001, 1);
-insert into t_user_role values (null, 1002, 2);
 insert into t_user_role values (null, 33493272689250304, 1);
+insert into t_user_role values (null, 45714692509696, 2);
 
 drop table if exists t_reservation_log;
 create table t_reservation_log (
@@ -233,47 +245,72 @@ create table t_user_article (
 
 insert into t_user_article values (null, 45714692509696, 123456);
 
+# drop table if exists t_community_article;
+# create table t_community_article (
+#                                      id int not null auto_increment primary key comment 'ID',
+#                                      community_id bigint not null comment '社区ID',
+#                                      article_id bigint not null  comment '文章ID'
+#
+#
+#
+# ) engine InnoDB default charset = utf8mb4 comment '社区文章表';
+# insert into t_community_article values (null, 1, 123456);
+
 drop table if exists t_community_article;
 create table t_community_article (
     id int not null auto_increment primary key comment 'ID',
-    community_id bigint not null comment '社区ID',
-    article_id bigint not null  comment '文章ID'
+    community_id bigint not null key comment '社区ID',
+    article_id bigint not null key comment '文章ID'
 ) engine InnoDB default charset = utf8mb4 comment '社区文章表';
 
 insert into t_community_article values (null, 1, 123456);
 
 drop table if exists t_menu;
-create table t_menu (
-    menu_id int not null auto_increment primary key comment '菜单ID',
-    path varchar(64) comment '路径',
-    component varchar(64) comment '视图路径',
-    redirect varchar(64) comment '重定向',
-    name varchar(64) not null comment '菜单名',
-    meta_id int comment '元数据ID',
-    father_id int comment '父菜单ID'
-) engine InnoDB default charset = utf8mb4 comment '菜单表';
-insert into t_menu values (null, '/user', '#', null, 'User', 1, null);
-insert into t_menu values (null, 'list', 'views/Level/User/List', null, 'UserList', 2, 1);
-#
-# create table t_menu_children (
-#     child_id int not null primary key comment '子菜单ID',
-#     father_id int not null comment '父菜单ID'
-# ) engine InnoDB default charset = utf8mb4 comment '菜单关系表';
+# create table t_menu (
+#     menu_id int not null auto_increment primary key comment '菜单ID',
+#     path varchar(64) comment '路径',
+#     component varchar(64) comment '视图路径',
+#     redirect varchar(64) comment '重定向',
+#     name varchar(64) not null comment '菜单名',
+#     meta_id int comment '元数据ID',
+#     father_id int comment '父菜单ID'
+# ) engine InnoDB default charset = utf8mb4 comment '菜单表';
+# insert into t_menu values (null, '/user', '#', null, 'User', 1, null);
+# insert into t_menu values (null, 'list', 'views/Level/User/List', null, 'UserList', 2, 1);
 
 drop table if exists t_menu_meta;
-create table t_router_meta(
-    meta_id int not null primary key auto_increment comment '元数据ID',
-    hidden bool default false not null comment '是否在侧边栏隐藏',
-    always_show bool default false not null comment '是否一直显示在根菜单',
-    title varchar(64) default '新菜单' not null comment '侧边栏名字',
-    icon varchar(64) not null comment '菜单图标',
-    no_cache bool default false not null comment '是否不缓存',
-    breadcrumb bool default true not null comment '是否在breadcrumb面包屑中显示',
-    affix bool default false not null comment '是否一直固定在tag项中',
-    no_tags_view bool default false not null comment '是否不会出现在tag中',
-    activeMenu varchar(64) comment '高亮菜单路径',
-    can_to bool default false not null comment '是否可以跳转'
-) engine InnoDB default charset = utf8mb4 comment '菜单元数据表';
+# create table t_router_meta(
+#     meta_id int not null primary key auto_increment comment '元数据ID',
+#     hidden bool default false not null comment '是否在侧边栏隐藏',
+#     always_show bool default false not null comment '是否一直显示在根菜单',
+#     title varchar(64) default '新菜单' not null comment '侧边栏名字',
+#     icon varchar(64) not null comment '菜单图标',
+#     no_cache bool default false not null comment '是否不缓存',
+#     breadcrumb bool default true not null comment '是否在breadcrumb面包屑中显示',
+#     affix bool default false not null comment '是否一直固定在tag项中',
+#     no_tags_view bool default false not null comment '是否不会出现在tag中',
+#     activeMenu varchar(64) comment '高亮菜单路径',
+#     can_to bool default false not null comment '是否可以跳转'
+# ) engine InnoDB default charset = utf8mb4 comment '菜单元数据表';
+#
+# insert into t_menu_meta (meta_id,title, icon, activeMenu) value (null, '用户管理', 'carbon:skill-level-advanced', '/dashboard');
+# insert into t_menu_meta (meta_id,title, icon, activeMenu) value (null, '用户列表', 'carbon:skill-level-advanced', '/dashboard');
 
-insert into t_menu_meta (meta_id,title, icon, activeMenu) value (null, '用户管理', 'carbon:skill-level-advanced', '/dashboard');
-insert into t_menu_meta (meta_id,title, icon, activeMenu) value (null, '用户列表', 'carbon:skill-level-advanced', '/dashboard');
+
+create table t_menu (
+                        id bigint not null primary key comment '菜单ID',
+                        parent_id bigint not null comment '父菜单ID',
+                        name varchar(32) not null comment '菜单名称',
+                        icon varchar(255) not null comment '图标',
+                        route_name varchar(64) not null comment '路由名称',
+                        route_path varchar(64) not null comment '路由相对路径',
+                        component varchar(64) not null comment '组件路径',
+                        level int default 0 comment '菜单级别',
+                        sort int comment '菜单次序',
+                        visible int comment '菜单是否可见（1：显示，0：隐藏）',
+                        redirect varchar(64) comment '跳转路径',
+                        type varchar(32) comment '菜单类型(1:菜单 2:目录 3:外链 4:按钮)',
+                        perm varchar(64) comment '按钮权限标识'
+) engine = InnoDB charset = utf8mb4 comment '菜单表';
+
+insert into t_menu values (1, 0, '系统管理', 'system', 'System', '/system', 'Layout', 0, 1, 1, '/system/user', 2, null);

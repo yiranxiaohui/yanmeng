@@ -5,6 +5,7 @@ import com.yanmeng.common.exception.GlobalException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -19,7 +20,8 @@ public class ServiceExceptionHandler {
 
     @ExceptionHandler(GlobalException.class)
     public Result<String> globalException(GlobalException exception) {
-        log.error("对于来自"+request.getLocalAddr()+request.getRequestURI()+"的请求,返回"+exception.getCode()+",错误信息为："+exception.getMessage());
+        if(!ObjectUtils.isEmpty(exception.getLogger()))
+            exception.getLogger().error("对于来自"+request.getLocalAddr()+" "+request.getRequestURI()+"的请求,返回"+exception.getCode()+",错误信息为："+exception.getMessage());
         return Result.fail(exception.getCode(), exception.getMessage());
     }
 
