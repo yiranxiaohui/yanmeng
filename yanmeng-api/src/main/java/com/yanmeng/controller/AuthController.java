@@ -3,10 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Claims;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
-import com.yanmeng.common.domain.dto.AuthInfo;
-import com.yanmeng.common.domain.dto.CaptchaDTO;
-import com.yanmeng.common.domain.dto.LoginRequestDTO;
-import com.yanmeng.common.domain.dto.LoginResponseDTO;
+import com.yanmeng.common.domain.dto.*;
 import com.yanmeng.framework.service.AuthService;
 import com.yanmeng.generator.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;
@@ -31,7 +28,6 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
-    private final JwtUtils jwtUtils;
     private final HttpServletRequest request;
 
     @GetMapping("/info")
@@ -48,7 +44,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public Result<String> register(@RequestBody TUser register){
+    public Result<String> register(@RequestBody RegisterRequest register){
         authService.register(register);
         return Result.ok(Status.REGISTERSUCCESS.getMsg());
     }
@@ -63,8 +59,8 @@ public class AuthController {
     }
 
     @GetMapping("/captcha")
-    public Result<CaptchaDTO> getCaptcha(){
-        CaptchaDTO captcha = authService.getCaptcha();
+    public Result<Captcha> getCaptcha(){
+        Captcha captcha = authService.getCaptcha();
         return Result.ok(Status.SUCCESS, captcha);
     }
 }

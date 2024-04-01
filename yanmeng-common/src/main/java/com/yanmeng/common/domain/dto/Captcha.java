@@ -9,7 +9,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class CaptchaDTO {
+public class Captcha {
     private String captchaKey;
+    private String captchaCode;
     private String captchaBase64;
 }

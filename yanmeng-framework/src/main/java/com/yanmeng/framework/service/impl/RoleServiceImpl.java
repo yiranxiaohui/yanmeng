@@ -6,6 +6,7 @@ import com.yanmeng.generator.base.service.UserRoleBaseService;
 import com.yanmeng.generator.domain.entity.TRole;
 import com.yanmeng.generator.domain.entity.TUserRole;
 import com.yanmeng.framework.service.RoleService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ import java.util.stream.Collectors;
  * USER: admin
  **/
 @Service
+@RequiredArgsConstructor
 public class RoleServiceImpl implements RoleService {
 
     private final UserRoleBaseService userRoleBaseService;
@@ -46,9 +48,12 @@ public class RoleServiceImpl implements RoleService {
         return roleList.stream().map(TRole::getRoleName).collect(Collectors.toSet());
     }
 
-    @Autowired
-    public RoleServiceImpl(UserRoleBaseService userRoleBaseService, RoleBaseService roleBaseService) {
-        this.userRoleBaseService = userRoleBaseService;
-        this.roleBaseService = roleBaseService;
+    @Override
+    public void setRoleToUser(Long userId) {
+        TRole role = roleBaseService.getOne(new QueryWrapper().eq("role_name", "USER"));
+        boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getRoleId()).build());
+        if(!save) throw new RuntimeException();
     }
+
+
 }

@@ -1,5 +1,3 @@
-import { Server } from "@/config/server";
-import type { MyResult } from "@/types/request";
 import request from "@/utils/request";
 
 export const getStudyRoomList = () => {

@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TLabel;
  * 标签表 映射层。
  *
  * @author admin
- * @since 2024-03-06
+ * @since 2024-03-31
  */
 public interface LabelMapper extends BaseMapper<TLabel> {
 

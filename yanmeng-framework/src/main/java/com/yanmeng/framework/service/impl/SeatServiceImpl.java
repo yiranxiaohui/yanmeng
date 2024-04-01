@@ -8,6 +8,7 @@ import com.yanmeng.generator.domain.entity.TReservationLog;
 import com.yanmeng.generator.domain.entity.TUserReservation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.Collections;
 import java.util.List;
@@ -24,10 +25,10 @@ public class SeatServiceImpl implements SeatService {
     @Override
     public List<TReservationLog> getReservationLogList(Long userId) {
         List<TUserReservation> reservationList = userReservationService.list(new QueryWrapper().eq("user_id", userId));
+        if(CollectionUtils.isEmpty(reservationList)) return null;
         Collections.reverse(reservationList);
         List<Integer> reservationIdList = reservationList.stream().map(TUserReservation::getReservationId).toList();
-        List<TReservationLog> reservationLogList = reservationLogService.listByIds(reservationIdList);
-        return reservationLogList;
+        return reservationLogService.listByIds(reservationIdList);
     }
 
     @Autowired

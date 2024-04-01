@@ -11,6 +11,5 @@ import lombok.*;
 public class LoginRequestDTO {
     private String username;
     private String password;
-    private String captchaCode;
-    private String captchaKey;
+    private Captcha captcha;
 }

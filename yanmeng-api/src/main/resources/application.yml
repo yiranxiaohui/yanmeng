@@ -41,15 +41,17 @@ safety:
     ignoreUrls:
       - /auth/login
       - /auth/captcha
+      - /auth/register
       - /chat/sse
       - /swagger-resources/**
       - /webjars/**
       - /api-docs/**
       - /v3/**
-      - /swagger-ui.html/**
+      - /swagger-ui/**
       - /error
       - HttpMethod.OPTIONS
       - /chat/websocket/**
+      - /context-path/**
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:

@@ -22,4 +22,6 @@ public interface RoleService {
 
     Set<String> getRoleSetByRoleId(List<Long> roleIdList);
 
+    void setRoleToUser(Long userId);
+
 }

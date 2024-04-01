@@ -2,7 +2,6 @@ import type { LoginResult } from "@/api/auth/types";
 import { Server } from "@/config/server";
 
 function service(options : UniNamespace.RequestOptions) {
-    console.log('request')
     options.url = Server + options.url;
     const token : LoginResult = uni.getStorageSync('token');
 

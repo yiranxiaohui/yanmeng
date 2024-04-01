@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onLoad } from '@dcloudio/uni-app';
 import { getStudyRoom } from '@/api/st/st';
-import type { StudyRoom } from '@/types/data';
 import SelectState from "@/pages/template/select-state.vue";
 
 import { ref } from 'vue';
+import type { StudyRoom } from '@/api/st/types';
 const stData = ref({} as StudyRoom);
 const date = ref('')
 const sub = ref(true)

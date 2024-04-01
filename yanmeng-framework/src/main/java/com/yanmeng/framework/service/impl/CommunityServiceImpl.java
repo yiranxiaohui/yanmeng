@@ -33,17 +33,20 @@ public class CommunityServiceImpl implements CommunityService {
     @Override
     public List<CommunityDTO> getCommunityByUserId(Long userId) {
         List<TUserCommunity> userCommunityList =  userCommunityBaseService.list(new QueryWrapper().eq("user_id", userId));
-        List<Long> list = userCommunityList.stream().map(TUserCommunity::getCommunityId).toList();
-        List<TCommunity> communityBOList = communityBaseService.listByIds(list);
-        List<CommunityDTO> communityList = new ArrayList<>();
-        for(TCommunity community : communityBOList){
-            CommunityDTO communityDTO = new CommunityDTO();
-            communityDTO.setName(community.getName());
-            communityDTO.setImage(community.getImage());
-            communityDTO.setCommunityId(community.getCommunityId());
-            communityList.add(communityDTO);
+        if(!CollectionUtils.isEmpty(userCommunityList)) {
+            List<Long> list = userCommunityList.stream().map(TUserCommunity::getCommunityId).toList();
+            List<TCommunity> communityBOList = communityBaseService.listByIds(list);
+            List<CommunityDTO> communityList = new ArrayList<>();
+            for(TCommunity community : communityBOList){
+                CommunityDTO communityDTO = new CommunityDTO();
+                communityDTO.setName(community.getName());
+                communityDTO.setImage(community.getImage());
+                communityDTO.setCommunityId(community.getCommunityId());
+                communityList.add(communityDTO);
+            }
+            return communityList;
         }
-        return communityList;
+        return null;
     }
 
     @Override

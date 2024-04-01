@@ -1,10 +1,7 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.Claims;
-import com.yanmeng.common.domain.dto.AuthInfo;
-import com.yanmeng.common.domain.dto.CaptchaDTO;
-import com.yanmeng.common.domain.dto.LoginRequestDTO;
-import com.yanmeng.common.domain.dto.LoginResponseDTO;
+import com.yanmeng.common.domain.dto.*;
 import com.yanmeng.generator.domain.entity.TUser;
 
 /**
@@ -20,11 +17,11 @@ public interface AuthService {
      */
     LoginResponseDTO login(LoginRequestDTO login);
 
-    void register(TUser user);
+    void register(RegisterRequest register);
 
     void logout(String token);
 
-    CaptchaDTO getCaptcha();
+    Captcha getCaptcha();
 
     AuthInfo getAuthInfoByClaims(Claims claims);
 }

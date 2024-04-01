@@ -18,13 +18,15 @@ const check = () => {
 }
 
 onShow(() => {
-  console.log("my页面加载-->")
-  const authInfo = uni.getStorageSync('authInfo')
-  if(authInfo === undefined){
+  // console.log("my页面加载-->")
+  user.value = uni.getStorageSync('authInfo')
+  console.log(user)
+  if(user.value === undefined || user.value == null || user.value == ''){
     loginStatus.value = false
+    // console.log("未登录")
   }else{
-    loginStatus.value = !!user.value
-    user.value = authInfo;
+    loginStatus.value = true
+    // console.log("已登录")
   }
 })
 </script>

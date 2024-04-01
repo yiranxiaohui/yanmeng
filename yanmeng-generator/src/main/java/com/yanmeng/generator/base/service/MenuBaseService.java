@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TMenu;
  * 菜单表 服务层。
  *
  * @author admin
- * @since 2024-03-06
+ * @since 2024-03-31
  */
 public interface MenuBaseService extends IService<TMenu> {
 

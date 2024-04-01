@@ -1,11 +1,13 @@
 package com.yanmeng.controller;
 
 import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.framework.service.SeatService;
 import com.yanmeng.generator.domain.entity.TReservationLog;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +22,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/seat")
 @RestController
 @Tag(name = "座位接口")
-        public class SeatController {
+public class SeatController {
     private final SeatService seatService;
 
     /**
@@ -33,7 +35,8 @@ import java.util.stream.Collectors;
         Long userId = (Long) request.getAttribute("userId");
         List<TReservationLog> reservationLogList = seatService.getReservationLogList(userId);
         // 获取前三个数据
-        return Result.ok("获取成功！", reservationLogList.stream().limit(3).collect(Collectors.toList()));
+        if(CollectionUtils.isEmpty(reservationLogList)) return Result.ok(Status.SUCCESS);
+        return Result.ok(Status.SUCCESS, reservationLogList.stream().limit(3).collect(Collectors.toList()));
     }
 
     @Autowired

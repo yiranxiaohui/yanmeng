@@ -6,7 +6,7 @@ import com.yanmeng.framework.service.StudyRoomService;
 import com.yanmeng.generator.domain.entity.TStudyRoom;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -21,9 +21,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/st")
 @Tag(name = "自习室接口")
+@RequiredArgsConstructor
 public class StudyRoomController {
     private final StudyRoomService studyRoomService;
-    private final HttpServletRequest request;
 
     @GetMapping("/list")
     public Result<List<TStudyRoom>> getStudyRoomList(){
@@ -35,11 +35,5 @@ public class StudyRoomController {
     public Result<TStudyRoom> getStudyRoom(@RequestParam Long stId){
         TStudyRoom studyRoom = studyRoomService.getStudyRoom(stId);
         return Result.ok(Status.SELECTSUCCESS.getMsg(), studyRoom);
-    }
-
-    @Autowired
-    public StudyRoomController(StudyRoomService studyRoomService, HttpServletRequest request) {
-        this.studyRoomService = studyRoomService;
-        this.request = request;
     }
 }

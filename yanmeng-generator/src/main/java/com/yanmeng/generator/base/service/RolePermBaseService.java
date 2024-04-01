@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TRolePerm;
  * 角色权限表 服务层。
  *
  * @author admin
- * @since 2024-03-06
+ * @since 2024-03-31
  */
 public interface RolePermBaseService extends IService<TRolePerm> {
 

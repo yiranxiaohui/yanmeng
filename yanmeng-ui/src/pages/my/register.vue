@@ -1,82 +1,89 @@
 <script setup lang="ts">
-import { getCaptcha } from '@/api/auth/auth';
-import { Server } from '@/config/server';
+import { getCaptcha, register } from '@/api/auth/auth';
+import type { Captcha, RegisterInfo } from '@/api/auth/types';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
-const captcha = ref('')
-const phone = ref('')
-const seconds = ref(60);
-const show = ref(0); 
-let timer: ReturnType<typeof setTimeout> | undefined = undefined;
-const sendCode = () => {
-    seconds.value = 10;
-    show.value = 1;
-    timer = setInterval(() => {
-        //TODO
-        seconds.value -= 1;
-        if(seconds.value === 0){
-            clearInterval(timer);
-			timer = undefined;
-            show.value = 2;
-        }
-    }, 1000);
-}
+const captcha = ref({} as Captcha)
+const formData = ref({} as RegisterInfo);
 
 onShow(() => {
+    setCaptcha();
 })
 
 const setCaptcha = () =>{
-    getCaptcha().then(res => {
-      captcha.value = res.data.base64;
+    getCaptcha().then(data => {
+        captcha.value = data as Captcha;
+        console.log(formData.value)
     })
     //TODO: 获取验证码
 }
+
+const submit = () => {
+    formData.value.captcha = captcha.value;
+    //TODO: 验证验证码
+    console.log(formData)
+    //TODO: 提交注册信息
+    register(formData.value)
+        .then(i => {
+            uni.navigateTo({
+                url: '/pages/my/login'
+            })
+        });
+}
+
+
 </script>
 
 <template>
     <view class="body">
-        <u-text size="32" text="输入手机号码"></u-text>
-        <u-input class="input"
-            placeholder="请输入手机号码"
-            v-model="phone"
-        >
-            <template #prefix>
-                <view class="prefix">
-                    <up-text
-                        text="+86"
-                        margin="0 3px 0 0"
-                        type="tips"
-                    ></up-text>
-                    <u-icon name="arrow-down"></u-icon>
-                </view>
-            </template>
-        </u-input>
-        <u-input class="input"
-            placeholder="请输入验证码"
-            v-model="phone"
-        >
-            <template #suffix>
-                <up-image :show-loading="true" :src="captcha" width="80px" height="20px" @click="setCaptcha()"></up-image>
-
-                <!-- <view class="suffix"> -->
-                    <!-- <u-text @click="sendCode()" v-if="show === 0" :text="'获取验证码'" type="primary"></u-text>
-                    <u-text v-else-if="show === 1" :text="'重新发送'+seconds+'s'" type="primary"></u-text>
-                    <u-text @click="sendCode()" v-else-if="show === 2" :text="'重新发送'" type="primary"></u-text> -->
-                <!-- </view> -->
-            </template>
-        </u-input>
-        <u-button type="primary" size="large">下一步</u-button>
+        <u-form
+				labelPosition="left"
+				:model="formData"
+                labelWidth="70"
+                labelAlign="center"
+		>
+            <u-form-item label="用户名" prop="username" borderBottom ref="item1" :required="true">
+				<u-input v-model="formData.username"></u-input>
+			</u-form-item>
+            <u-form-item label="密码" prop="password" borderBottom ref="item1" :required="true">
+				<u-input v-model="formData.password" type="password"></u-input>
+			</u-form-item>
+			<u-form-item label="昵称" prop="nickname" borderBottom ref="item1" :required="true">
+				<u-input v-model="formData.nickname"></u-input>
+			</u-form-item>
+            <u-form-item label="性别" prop="sex" borderBottom ref="item1">
+				<u-input v-model="formData.sex"></u-input>
+			</u-form-item>
+            <u-form-item label="手机号" prop="phone">
+                <u-input v-model="formData.phone" placeholder="请输入手机号码">
+                    <template #prefix>
+                        <view class="prefix">
+                            <up-text text="+86" margin="0 3px 0 0" type="tips"></up-text>
+                            <u-icon name="arrow-down"></u-icon>
+                        </view>
+                    </template>
+                </u-input>
+            </u-form-item>
+            <u-form-item label="验证码" prop="captcha.captchaCode">
+                <u-input v-model="captcha.captchaCode" placeholder="请输入验证码">
+                    <template #suffix>
+                        <up-image :show-loading="true" :src="captcha.captchaBase64" width="80px" height="24px" @click="setCaptcha()"></up-image>
+                    </template>
+                </u-input>
+            </u-form-item>
+		</u-form>
+        <u-button type="primary" size="large" @click="submit()">下一步</u-button>
     </view>
 </template>
 
 <style scoped lang="scss">
 .body{
-    padding: 50rpx;
-    .input{
-        margin-top: 50rpx;
-        margin-bottom: 50rpx;
-    }
+    padding: 5%;
+    // .input{
+    //     margin-top: 5%;
+    //     margin-bottom: 5%;
+    // }
 }
 .prefix{
     display: flex;

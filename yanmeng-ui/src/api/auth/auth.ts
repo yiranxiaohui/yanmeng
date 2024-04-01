@@ -1,11 +1,17 @@
-import { Server } from "@/config/server";
-import type { MyResult } from "@/types/request";
 import request from "@/utils/request";
-import type { Login } from "./types";
+import type { Login, RegisterInfo } from "./types";
 
 export const login = (data : Login) => {
 	return request({
 		url: '/auth/login',
+		method: 'POST',
+		data
+	})
+}
+
+export const register = (data : RegisterInfo) => {
+	return request({
+		url: '/auth/register',
 		method: 'POST',
 		data
 	})
@@ -30,19 +36,9 @@ export const logout = async () => {
 	});
 }
 
-export const getCaptcha = (): Promise<any> => {
-	return new Promise((resolve, reject) => {
-		uni.request({
-			url: Server + '/auth/captcha',
-			method: 'GET',
-			success: (res) => {
-				const myResult: MyResult = res.data as MyResult;
-                resolve(myResult);
-			},
-			fail: (err) => {
-				console.error(err);
-				reject(err);
-			}
-		});
+export const getCaptcha = () => {
+	return request({
+		url: '/auth/captcha',
+		method: 'GET'
 	})
 }
