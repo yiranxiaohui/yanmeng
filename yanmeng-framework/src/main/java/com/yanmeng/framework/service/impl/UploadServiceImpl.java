@@ -16,6 +16,7 @@ import io.minio.ObjectWriteResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -66,12 +67,12 @@ public class UploadServiceImpl implements UploadService {
     }
 
     @Override
+    @Transactional
     public void uploadAvatarByBase64(Long userId, String avatar) {
         String str = avatar.substring(avatar.indexOf(",") + 1);
-//        System.out.println("str = " + str);
         String avatarUrl = "/avatar/" + userId;
         ObjectWriteResponse response = minioUtils.uploadImage(minioConfig.getBucketName(), str, avatarUrl);
-        boolean update = userBaseService.updateById(new TUser(userId,null,null,null,null,null,avatarUrl + ".jpg",null,null,null,null,null,null,null,null,null));
+        boolean update = userBaseService.updateById(TUser.builder().id(userId).avatar(minioConfig.getEndpoint() +"/"+ minioConfig.getBucketName() + avatarUrl + ".jpg").build());
         if(response == null || !update) throw new GlobalException(Status.UPLOADERROR);
     }
 }

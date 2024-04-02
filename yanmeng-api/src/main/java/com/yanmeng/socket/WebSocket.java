@@ -62,7 +62,7 @@ public class WebSocket {
             try {
                 webSocket.session.getBasicRemote().sendText(message);
             } catch (Exception e) {
-                e.printStackTrace();
+                throw new RuntimeException(e);
             }
         }
     }

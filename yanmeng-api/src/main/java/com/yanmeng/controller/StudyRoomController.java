@@ -32,7 +32,7 @@ public class StudyRoomController {
     }
 
     @GetMapping("")
-    public Result<TStudyRoom> getStudyRoom(@RequestParam Long stId){
+    public Result<TStudyRoom> getStudyRoom(@RequestParam("stId") Long stId){
         TStudyRoom studyRoom = studyRoomService.getStudyRoom(stId);
         return Result.ok(Status.SELECTSUCCESS.getMsg(), studyRoom);
     }

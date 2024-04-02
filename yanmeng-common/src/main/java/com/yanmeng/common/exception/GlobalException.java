@@ -11,7 +11,7 @@ import org.slf4j.Logger;
  * USER: admin
  **/
 @Getter
-public class GlobalException  extends RuntimeException{
+public class GlobalException  extends RuntimeException {
 
     private final Integer code;
     private Logger logger = null;

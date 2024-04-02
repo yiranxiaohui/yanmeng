@@ -48,7 +48,6 @@ public class UploadController {
         //类型
         String contentType = file.getContentType();
         minioUtils.uploadFile(minioConfig.getBucketName(), file, newFileName, contentType);
-//        uploadService.uploadAvatarByBytes(userId, file);
         return Result.ok(Status.UPLOADSUCCESS.getMsg());
     }
 

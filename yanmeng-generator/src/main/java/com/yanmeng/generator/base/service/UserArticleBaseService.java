@@ -7,7 +7,7 @@ import com.yanmeng.generator.domain.entity.TUserArticle;
  * 用户文章表 服务层。
  *
  * @author admin
- * @since 2024-03-31
+ * @since 2024-04-02
  */
 public interface UserArticleBaseService extends IService<TUserArticle> {
 

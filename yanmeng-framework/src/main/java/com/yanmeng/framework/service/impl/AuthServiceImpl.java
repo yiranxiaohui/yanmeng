@@ -82,7 +82,7 @@ public class AuthServiceImpl implements AuthService {
         // 利用雪花算法，生成分布式ID
         long id = snowflakeUtils.nextId();
         try {
-            user.setUserId(id);
+            user.setId(id);
             // 设置用户加密后的密码
             user.setPassword(PasswordUtils.encrypt(user.getPassword()));
             // 设置用户盐值
@@ -97,7 +97,7 @@ public class AuthServiceImpl implements AuthService {
         // 保存用户信息
         userService.saveUserInfo(user);
         // 设置用户角色为USER
-        roleService.setRoleToUser(user.getUserId());
+        roleService.setRoleToUser(user.getId());
     }
 
     @Override

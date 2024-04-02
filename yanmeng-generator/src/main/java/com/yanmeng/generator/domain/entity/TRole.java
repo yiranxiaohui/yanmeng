@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
  * 角色表 实体类。
  *
  * @author admin
- * @since 2024-03-31
+ * @since 2024-04-02
  */
 @Data
 @Builder
@@ -26,12 +26,17 @@ public class TRole implements Serializable {
      * 角色ID
      */
     @Id
-    private Long roleId;
+    private Long id;
 
     /**
      * 角色名称
      */
-    private String roleName;
+    private String name;
+
+    /**
+     * 角色编码
+     */
+    private String code;
 
     /**
      * 角色状态（0正常、1停用）

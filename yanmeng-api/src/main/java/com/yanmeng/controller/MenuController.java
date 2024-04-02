@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Menu;
+import com.yanmeng.common.domain.dto.Route;
 import com.yanmeng.framework.service.MenuService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/admin/system/menu")
+@RequestMapping("/system/menu")
 @RequiredArgsConstructor
 @Tag(name = "系统菜单")
 public class MenuController {
@@ -25,5 +26,12 @@ public class MenuController {
     public Result<List<Menu>> getMenuList(){
         List<Menu> menuList = menuService.getMenuList();
         return Result.ok(Status.SUCCESS, menuList);
+    }
+
+    @GetMapping("/route/list")
+    @Operation(summary = "获取菜单路由列表")
+    public Result<List<Route>> getMenuRouteList(){
+        List<Route> routeList = menuService.getMenuRouteList();
+        return Result.ok(Status.SUCCESS, routeList);
     }
 }

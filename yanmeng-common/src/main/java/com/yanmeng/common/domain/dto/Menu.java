@@ -22,19 +22,19 @@ public class Menu implements Serializable {
     private final static long serialVersionUID = 1;
 
     @Schema(description = "菜单ID")
-    private Integer id;
+    private Long id;
 
     @Schema(description = "父菜单ID")
-    private Integer parentId;
+    private Long parentId;
 
     @Schema(description = "菜单名称")
     private String name;
 
-    @Schema(description = "图标")
-    private String icon;
+    @Schema(description = "菜单类型")
+    private String type;
 
-    @Schema(description = "路由名称")
-    private String routeName;
+    @Schema(description = "菜单路径")
+    private String path;
 
     @Schema(description = "组件路径")
     private String component;
@@ -45,11 +45,11 @@ public class Menu implements Serializable {
     @Schema(description = "菜单是否可见（1：显示，0：隐藏）")
     private Integer visible;
 
+    @Schema(description = "图标")
+    private String icon;
+
     @Schema(description = "跳转路径")
     private String redirect;
-
-    @Schema(description = "菜单类型")
-    private String type;
 
     @Schema(description = "按钮权限")
     private String perm;

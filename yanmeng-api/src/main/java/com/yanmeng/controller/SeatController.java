@@ -6,6 +6,7 @@ import com.yanmeng.framework.service.SeatService;
 import com.yanmeng.generator.domain.entity.TReservationLog;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,7 @@ import java.util.stream.Collectors;
  **/
 @RequestMapping("/seat")
 @RestController
+@RequiredArgsConstructor
 @Tag(name = "座位接口")
 public class SeatController {
     private final SeatService seatService;
@@ -38,10 +40,4 @@ public class SeatController {
         if(CollectionUtils.isEmpty(reservationLogList)) return Result.ok(Status.SUCCESS);
         return Result.ok(Status.SUCCESS, reservationLogList.stream().limit(3).collect(Collectors.toList()));
     }
-
-    @Autowired
-    public SeatController(SeatService seatService) {
-        this.seatService = seatService;
-    }
-
 }

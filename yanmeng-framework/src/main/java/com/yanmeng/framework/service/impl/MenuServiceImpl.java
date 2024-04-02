@@ -1,9 +1,16 @@
 package com.yanmeng.framework.service.impl;
 
+import com.alibaba.fastjson2.JSON;
+import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.domain.dto.Menu;
+import com.yanmeng.common.domain.dto.Route;
 import com.yanmeng.framework.service.MenuService;
 import com.yanmeng.generator.base.service.MenuBaseService;
+import com.yanmeng.generator.base.service.MenuRoleBaseService;
+import com.yanmeng.generator.base.service.RoleBaseService;
 import com.yanmeng.generator.domain.entity.TMenu;
+import com.yanmeng.generator.domain.entity.TMenuRole;
+import com.yanmeng.generator.domain.entity.TRole;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.stereotype.Service;
@@ -13,6 +20,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor
@@ -20,27 +28,63 @@ import java.util.stream.Collectors;
 public class MenuServiceImpl implements MenuService {
 
     private final MenuBaseService menuBaseService;
+    private final MenuRoleBaseService menuRoleBaseService;
+    private final RoleBaseService roleBaseService;
 
     @Override
-    @Transactional
     public List<Menu> getMenuList() {
         List<TMenu> list = menuBaseService.list();
-        log.info(list);
+//        log.info(list);
         // 筛选出根目录列表
-        list.sort(Comparator.comparingInt(TMenu::getLevel));
-        List<TMenu> rootList = new ArrayList<>();
-        Map<Long, TMenu> rootMap = new HashMap<>();
-        int maxLevel = list.get(list.size() - 1).getLevel();
-        for(int i = 0, index = 0; i <= maxLevel; i++){
-            TMenu tMenu = list.get(index);
-            if(tMenu.getLevel() == 0){
-                rootList.add(tMenu);
-                rootMap.put(tMenu.getId(), tMenu);
-            }else{
-                TMenu root = rootMap.get(tMenu.getParentId());
-//                root.
+        Set<Long> root = list.stream().filter(i -> !ObjectUtils.isEmpty(i.getParentId()) && i.getParentId() == 0).map(TMenu::getId).collect(Collectors.toSet());
+        Map<Long, Menu> menuMap = new HashMap<>();
+        list.forEach(i -> {
+            String jsonString = JSON.toJSONString(i);
+            Menu menu = JSON.parseObject(jsonString, Menu.class);
+            menuMap.put(menu.getId(), menu);
+            if(!ObjectUtils.isEmpty(menu.getParentId())){
+                Menu parent = menuMap.get(menu.getParentId());
+                if(!ObjectUtils.isEmpty(parent)){
+                    if(ObjectUtils.isEmpty(parent.getChildren())) parent.setChildren(new ArrayList<>());
+                    parent.getChildren().add(menu);
+                }
             }
+        });
+        List<Menu> menuList = new ArrayList<>();
+        menuMap.forEach((k, v) -> {
+            if(root.contains(k)) menuList.add(v);
+        });
+        return menuList;
+    }
+
+    @Override
+    public List<Route> getMenuRouteList() {
+        List<Route> routeList = new ArrayList<>();
+        Map<Long, Route> routeMap = new HashMap<>();
+        List<TMenu> menuList = menuBaseService.list().stream().sorted(Comparator.comparing(TMenu::getId).thenComparing(TMenu::getSort)).toList();
+        Set<Long> root = new HashSet<>();
+        if(!CollectionUtils.isEmpty(menuList)){
+            menuList.forEach(i -> {
+                if(i.getParentId() == 0) root.add(i.getId());
+                Route route = Route.builder()
+                        .path(i.getPath())
+                        .component(i.getComponent())
+                        .redirect(i.getRedirect())
+                        .name(i.getName())
+                        .meta(Route.Meta.builder().title(i.getName()).icon(i.getIcon()).hidden(i.getHidden()).roles(new ArrayList<>()).build())
+                        .children(new ArrayList<>())
+                        .build();
+                routeMap.put(i.getId(), route);
+                List<Long> roleIdList = menuRoleBaseService.list(new QueryWrapper().eq("menu_id", i.getId())).stream().map(TMenuRole::getRoleId).toList();
+                List<TRole> roleList = roleBaseService.listByIds(roleIdList);
+                route.getMeta().getRoles().addAll(roleList.stream().map(TRole::getCode).toList());
+                Route parent = routeMap.get(i.getParentId());
+                if(!ObjectUtils.isEmpty(parent)) parent.getChildren().add(route);
+            });
         }
-        return null;
+        routeMap.forEach((k, v) -> {
+            if(root.contains(k)) routeList.add(v);
+        });
+        return routeList;
     }
 }

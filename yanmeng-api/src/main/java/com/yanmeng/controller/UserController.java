@@ -2,13 +2,13 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.generator.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -41,5 +41,11 @@ public class UserController {
     public Result<String> updateUserInfo(@RequestBody UserDTO userDTO) {
         userService.updateUserInfoByUserDTO(userDTO);
         return Result.ok(Status.UPDATESUCCESS);
+    }
+
+    @GetMapping("/page")
+    public Result<PageList<TUser>> getUserPageList(@RequestParam("pageNum") Integer pageNum, @RequestParam("pageSize") Integer pageSize, @RequestParam("keywords") String keywords){
+        PageList<TUser> userPageList = userService.getUserListOfPage(pageNum, pageSize, keywords);
+        return Result.ok(Status.SUCCESS, userPageList);
     }
 }

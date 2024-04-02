@@ -9,7 +9,9 @@ import com.yanmeng.framework.service.CommunityService;
 import com.yanmeng.generator.domain.entity.TArticle;
 import com.yanmeng.generator.domain.entity.TCommunity;
 import com.yanmeng.generator.domain.entity.TLabel;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +23,8 @@ import java.util.List;
  **/
 @RestController
 @RequestMapping("/community")
+@RequiredArgsConstructor
+@Tag(name = "社区接口", description = "社区")
 public class CommunityController {
 
     private final HttpServletRequest request;
@@ -68,12 +72,5 @@ public class CommunityController {
         }else {
             return Result.fail(Status.ARTICLEEDITERROR);
         }
-    }
-
-
-    @Autowired
-    public CommunityController(HttpServletRequest request, CommunityService communityService) {
-        this.request = request;
-        this.communityService = communityService;
     }
 }

@@ -60,9 +60,9 @@ public class SecurityConfiguration {
             e.authenticationEntryPoint(myAuthenticationEntryPoint);
             e.accessDeniedHandler(myAccessDeniedHandler);
         });
-        http.sessionManagement(s -> {
-            s.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        });
+//        http.sessionManagement(s -> {
+//            s.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+//        });
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         http.addFilterBefore(permissionFilter, AuthorizationFilter.class);
 //        http.authenticationManager(authenticationManager);

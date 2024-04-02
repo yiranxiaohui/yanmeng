@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service;
 
+import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.generator.domain.entity.TUser;
 
@@ -25,4 +26,6 @@ public interface UserService {
     void saveUserInfo(TUser tUser);
 
     Map<String, String> getAvatarAndNicknameByUserId(Long userId);
+
+    PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords);
 }

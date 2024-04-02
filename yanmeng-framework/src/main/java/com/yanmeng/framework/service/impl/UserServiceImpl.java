@@ -1,9 +1,13 @@
 package com.yanmeng.framework.service.impl;
 
+import com.alibaba.fastjson2.JSON;
+import com.mybatisflex.core.paginate.Page;
+import com.mybatisflex.core.query.QueryCondition;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.config.QiniuConfiguration;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.generator.base.service.RoleBaseService;
@@ -64,10 +68,10 @@ public class UserServiceImpl implements UserService {
         List<UserDTO> userDTOList = new ArrayList<>();
         if(CollectionUtils.isEmpty(list)) return null;
         list.forEach((i) -> {
-            TUserRole userRole = userRoleBaseService.getOne(new QueryWrapper().eq("user_id", i.getUserId()));
+            TUserRole userRole = userRoleBaseService.getOne(new QueryWrapper().eq("user_id", i.getId()));
             TRole role = roleBaseService.getById(userRole.getRoleId());
             UserDTO userDTO = UserDTO.builder()
-                    .userId(i.getUserId())
+                    .userId(i.getId())
                     .username(i.getUsername())
                     .nickname(i.getNickname())
                     .sex(i.getSex())
@@ -75,7 +79,7 @@ public class UserServiceImpl implements UserService {
                     .phone(i.getPhone())
                     .email(i.getEmail())
                     .status(i.getStatus())
-                    .role(role.getRoleName())
+                    .role(role.getCode())
                     .build();
             userDTOList.add(userDTO);
         });
@@ -85,7 +89,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void updateUserInfoByUserDTO(UserDTO userDTO) {
         TUser user = TUser.builder()
-                .userId(userDTO.getUserId())
+                .id(userDTO.getUserId())
                 .username(userDTO.getUsername())
                 .nickname(userDTO.getNickname())
                 .sex(userDTO.getSex())
@@ -111,5 +115,12 @@ public class UserServiceImpl implements UserService {
         map.put("avatar", user.getAvatar());
         map.put("nickname", user.getNickname());
         return map;
+    }
+
+    @Override
+    public PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords) {
+        Page<TUser> page = userBaseService.page(Page.of(pageNum, pageSize), new QueryWrapper().like("nickname", keywords));
+        List<TUser> tUserList = page.getRecords();
+        return PageList.<TUser>builder().list(tUserList).total(page.getTotalRow()).build();
     }
 }

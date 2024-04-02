@@ -25,8 +25,8 @@ onShow(() => {
         .then((data) => {
             user.value = data as User;
         })
-	if(user.value.sex === '0') user.value.sex = '女';
-	else user.value.sex = '男';
+	// if(user.value.sex === '0') user.value.sex = '女';
+	// else user.value.sex = '男';
 })
 
 const selectClick = (index: { name: string; }) => {

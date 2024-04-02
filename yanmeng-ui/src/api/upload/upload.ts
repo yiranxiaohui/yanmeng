@@ -1,35 +1,17 @@
-import { Server } from "@/config/server";
-import type { MyResult } from "@/types/request";
+import request from "@/utils/request";
 
-export const uploadAvatar = (image : File): Promise<any> => {
-	return new Promise((resolve, reject) => {
-		const reader = new FileReader();
-
-		reader.readAsDataURL(image);
-
-		reader.onload = () => {
-			const base64String = reader.result as String;
-			// console.log(base64String);
-			uni.request({
-				header: {
-					'Authorization': 'Bearer ' + uni.getStorageSync('token')
-				},
-				url: Server + '/upload/avatar',
-				method: 'POST',
-				data: {
-					'avatar': base64String
-				},
-				success: (res) => {
-					const myResult: MyResult = res.data as MyResult;
-					resolve(myResult);
-				},
-				fail: (err) => {
-					console.error(err);
-					reject(err);
-				}
-			});
-
-
-		}
-	})
+export const uploadAvatar = (image : File) => {
+	const reader = new FileReader();
+	reader.readAsDataURL(image);
+	reader.onload = () => {
+		const base64String = reader.result as String;
+		console.log(base64String);
+		return request({
+			url: '/upload/avatar',
+			method: 'POST',
+			data: {
+			    'avatar': base64String
+			}
+		})
+	}
 }

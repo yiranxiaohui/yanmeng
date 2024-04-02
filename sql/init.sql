@@ -1,6 +1,6 @@
 drop table if exists t_user;
 create table t_user (
-    user_id bigint(64) primary key comment '用户ID',
+    id bigint(64) primary key comment '用户ID',
     username varchar(32) comment '用户名',
     password varchar(65) comment '密码',
     salt varchar(32) comment '盐加密',
@@ -23,8 +23,9 @@ insert into t_user values (33493272689250304,'admin','1363ae0f4ab34aba9bb87622cf
 
 drop table if exists t_role;
 create table t_role (
-    role_id bigint(64) not null primary key comment '角色ID',
-    role_name varchar(32) comment '角色名称',
+    id bigint(64) not null primary key comment '角色ID',
+    name varchar(32) comment '角色名称',
+    code varchar(32) comment '角色编码',
     status char(1) default '0' comment '角色状态（0正常、1停用）',
     del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
     create_time datetime comment '创建时间',
@@ -32,8 +33,8 @@ create table t_role (
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '角色表';
 
-insert into t_role values (1, 'ADMIN', '0', '0', now(), 1001, '小辉创建的');
-insert into t_role values (2, 'USER', '0', '0', now(), 1001, '小辉创建的');
+insert into t_role values (1, '管理员', 'ADMIN', '0', '0', now(), 1001, '小辉创建的');
+insert into t_role values (2, '用户','USER', '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_perm;
 create table t_perm (
@@ -61,6 +62,10 @@ insert into t_perm values (null, 'seat:lately', '/seat/lately', 3, '0', '0', now
 insert into t_perm values (null, 'st:list', '/st/list', 3, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'st', '/st', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'admin:system:menu:list', '/admin/system/menu/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'upload:avatar', '/upload/avatar', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'chat:quiz', '/chat/quiz', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:menu:route:list', '/system/menu/route/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:page', '/user/page', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -84,6 +89,10 @@ insert into t_role_perm values (null, 2, 10);
 insert into t_role_perm values (null, 2, 11);
 insert into t_role_perm values (null, 2, 12);
 insert into t_role_perm values (null, 1, 13);
+insert into t_role_perm values (null, 2, 14);
+insert into t_role_perm values (null, 2, 15);
+insert into t_role_perm values (null, 1, 16);
+insert into t_role_perm values (null, 1, 17);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -310,19 +319,32 @@ create table t_menu (
     id bigint not null primary key comment '菜单ID',
     parent_id bigint comment '父菜单ID',
     name varchar(32) not null comment '菜单名称',
-    icon varchar(255) not null comment '图标',
-    route_name varchar(64) not null comment '路由名称',
-    route_path varchar(64) not null comment '路由相对路径',
+    type varchar(32) comment '菜单类型',
+    path varchar(64) comment '菜单路径',
     component varchar(64) not null comment '组件路径',
-    level int default 0 comment '菜单级别',
     sort int comment '菜单次序',
-    visible int comment '菜单是否可见（1：显示，0：隐藏）',
+    hidden boolean comment '菜单是否隐藏',
+    icon varchar(255) not null comment '图标',
     redirect varchar(64) comment '跳转路径',
-    type varchar(32) comment '菜单类型(1:菜单 2:目录 3:外链 4:按钮)',
     perm varchar(64) comment '按钮权限标识'
+
+#     route_name varchar(64) not null comment '路由名称',
+#     route_path varchar(64) not null comment '路由相对路径',
+#     level int default 0 comment '菜单级别',
 ) engine = InnoDB charset = utf8mb4 comment '菜单表';
 
 # insert into t_menu values (1, 1, 'Root', 'root', 'System', '/system', 'Layout', 0, 1, 1, '/system/user', 2, null);
-insert into t_menu values (1, null, '系统管理', 'system', 'System', '/system', 'Layout', 0, 1, 1, '/system/user', 2, null);
-insert into t_menu values (2, 1, '用户管理', 'user', 'User', '/system/user', 'Layout', 1, 1, 1, '/system/user', 1, null);
+# insert into t_menu values (1, 0, '系统管理', 'system', 'System', '/system', 'Layout', 0, 1, 1, '/system/user', 2, null);
+# insert into t_menu values (2, 1, '用户管理', 'user', 'User', '/system/user', 'system/user/index', 1, 1, 1, '/system/user', 1, null);
 
+insert into t_menu values (1, 0, '系统管理', 'CATALOG', '/system', 'Layout', 1, false, 'system', '/system/user', null);
+insert into t_menu values (2, 1, '用户管理', 'Menu', 'user', 'system/user/index', 1, false, 'user', null, null);
+
+drop table if exists t_menu_role;
+create table t_menu_role (
+    menu_id bigint not null comment '菜单ID',
+    role_id bigint not null comment '角色ID'
+) engine = InnoDB charset = utf8mb4 comment '菜单角色表';
+
+insert into t_menu_role values (1, 1);
+insert into t_menu_role values (2, 1);

@@ -45,13 +45,13 @@ public class RoleServiceImpl implements RoleService {
         if(roleIdList == null || roleIdList.isEmpty()) return null;
         List<TRole> roleList = roleBaseService.listByIds(roleIdList);
         if(roleList.isEmpty()) return null;
-        return roleList.stream().map(TRole::getRoleName).collect(Collectors.toSet());
+        return roleList.stream().map(TRole::getCode).collect(Collectors.toSet());
     }
 
     @Override
     public void setRoleToUser(Long userId) {
         TRole role = roleBaseService.getOne(new QueryWrapper().eq("role_name", "USER"));
-        boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getRoleId()).build());
+        boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getId()).build());
         if(!save) throw new RuntimeException();
     }
 

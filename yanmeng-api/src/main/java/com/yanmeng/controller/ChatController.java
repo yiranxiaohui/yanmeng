@@ -5,11 +5,14 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.ChatDTO;
 import com.yanmeng.framework.service.GPTService;
 import com.yanmeng.socket.WebSocket;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -22,14 +25,15 @@ import java.io.IOException;
 @RestController()
 @RequestMapping("/chat")
 @Slf4j
+@RequiredArgsConstructor
+@Tag(name = "聊天接口")
 public class ChatController {
 
     private final HttpServletRequest request;
-    @Autowired
-    private GPTService gptService;
+    private final GPTService gptService;
 
-    @GetMapping("/socket")
-    public void getChatSocketMessage(String q){
+    @GetMapping("/quiz")
+    public void getChatSocketMessage(@RequestParam("q") String q){
         Long userId = (Long) request.getAttribute("userId");
         String reply = gptService.chat(q);
         WebSocket.sendMessage(""+userId, "START");
@@ -61,10 +65,5 @@ public class ChatController {
         log.info(q);
         String reply = gptService.chat(q);
         return Result.ok(Status.SUCCESS.getMsg(), new ChatDTO(reply));
-    }
-
-    @Autowired
-    public ChatController(HttpServletRequest request) {
-        this.request = request;
     }
 }

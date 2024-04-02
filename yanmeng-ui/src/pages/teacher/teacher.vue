@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { AuthInfo } from '@/api/auth/types';
 import { sendMessage } from '@/api/chat/chat';
+import type { Chat } from '@/api/chat/types';
 import { ip } from '@/config/server';
-import type { Chat } from '@/types/data';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 const data = ref([] as Chat[]);
@@ -24,11 +24,14 @@ const send = () => {
     const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     var socketTask = uni.connectSocket({
         url: 'ws://'+ip+'/chat/websocket/' + authInfo.userId,
-        complete: ()=> {}
+        complete: ()=> {},
+        fail: () => {
+            console.log('连接失败');
+        }
     });
     socketTask.onOpen(function (res) {
         sendMessage(message.value);
-        // console.log("WebSocket连接已打开！");
+        console.log("WebSocket连接已打开！");
     })
     socketTask.onMessage(function (res) {
         if(res.data === 'END'){
@@ -41,6 +44,9 @@ const send = () => {
         }
         // console.log('收到服务器内容：' + res.data);
     })
+    socketTask.onError(function (res) {
+        console.log('WebSocket连接打开失败，请检查！');
+    });
 }
 </script>
 
@@ -77,6 +83,7 @@ const send = () => {
                         ></u-avatar>
                     </up-col>
                 </up-row>
+
                 <up-row align="top" class="u-p-t-20">
                     <up-col span="1.3">
                         <u-avatar
@@ -85,11 +92,10 @@ const send = () => {
                         ></u-avatar>
                     </up-col>
                     <up-col span="9.5">
-                        <up-row class="direction-y">
-                            <up-col span="12">
-                                <up-text class="text" :text="item.reply"></up-text>
-                            </up-col>
-                        </up-row>
+                        <view>
+                            <!-- <up-text class="text" :text="item.reply"></up-text> -->
+                            <u-parse class="text" :content="item.reply"></u-parse>
+                        </view>
                     </up-col>
                 </up-row>
             </view>
