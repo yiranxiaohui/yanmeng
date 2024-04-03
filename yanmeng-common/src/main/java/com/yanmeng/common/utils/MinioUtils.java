@@ -17,6 +17,7 @@ import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 @Slf4j
@@ -247,7 +248,7 @@ public class MinioUtils {
      * @return
      */
     public ObjectWriteResponse uploadImage(String bucketName, String imageBase64, String imageName) {
-        if (!StringUtils.isEmpty(imageBase64)) {
+        if (StringUtils.hasLength(imageBase64)) {
             InputStream in = base64ToInputStream(imageBase64);
             String newName = imageName + ".jpg";
             return uploadFile(bucketName, newName, in);
@@ -429,7 +430,7 @@ public class MinioUtils {
      */
     public String getUtf8ByURLDecoder(String str) throws UnsupportedEncodingException {
         String url = str.replaceAll("%(?![0-9a-fA-F]{2})", "%25");
-        return URLDecoder.decode(url, "UTF-8");
+        return URLDecoder.decode(url, StandardCharsets.UTF_8);
     }
 
 
