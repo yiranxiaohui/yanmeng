@@ -118,6 +118,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize) {
+        Page<TUser> page = userBaseService.page(Page.of(pageNum, pageSize));
+        List<TUser> tUserList = page.getRecords();
+        return PageList.<TUser>builder().list(tUserList).total(page.getTotalRow()).build();
+    }
+
+    @Override
     public PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords) {
         Page<TUser> page = userBaseService.page(Page.of(pageNum, pageSize), new QueryWrapper().like("nickname", keywords));
         List<TUser> tUserList = page.getRecords();

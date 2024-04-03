@@ -88,6 +88,12 @@
 				"navigationBarTitleText": "发布文章",
 				"navigationStyle": "custom"
 			}
+		},
+		{
+			"path": "pages/course/play",
+			"style": {
+			    "navigationBarTitleText": "播放视频",
+			}
 		}
 	],
 	"tabBar": {

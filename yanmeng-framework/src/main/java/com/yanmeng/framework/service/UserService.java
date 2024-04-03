@@ -27,5 +27,7 @@ public interface UserService {
 
     Map<String, String> getAvatarAndNicknameByUserId(Long userId);
 
+    PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize);
+
     PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords);
 }

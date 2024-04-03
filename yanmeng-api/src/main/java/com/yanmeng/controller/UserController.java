@@ -9,6 +9,8 @@ import com.yanmeng.generator.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -44,8 +46,10 @@ public class UserController {
     }
 
     @GetMapping("/page")
-    public Result<PageList<TUser>> getUserPageList(@RequestParam("pageNum") Integer pageNum, @RequestParam("pageSize") Integer pageSize, @RequestParam("keywords") String keywords){
-        PageList<TUser> userPageList = userService.getUserListOfPage(pageNum, pageSize, keywords);
+    public Result<PageList<TUser>> getUserPageList(@RequestParam("pageNum") Integer pageNum, @RequestParam("pageSize") Integer pageSize, @RequestParam(value = "keywords", required = false) String keywords){
+        PageList<TUser> userPageList;
+        if(StringUtils.hasLength(keywords)) userPageList = userService.getUserListOfPage(pageNum, pageSize);
+        else userPageList = userService.getUserListOfPage(pageNum, pageSize, keywords);
         return Result.ok(Status.SUCCESS, userPageList);
     }
 }

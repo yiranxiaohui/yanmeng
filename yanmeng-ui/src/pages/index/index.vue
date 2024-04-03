@@ -19,10 +19,21 @@
 			</u-grid>
 			<u-toast ref="uToast" />
 		</view>
+		<u-divider text="分割线" :dot="true"></u-divider>
+		<view class="course">
+			<u-grid @click="toCourse()" col="2">
+				<u-grid-item v-for="(item, index) in courseList" :key="index">
+					<u-image :src="item.cover" width="40" height="40"></u-image>
+				</u-grid-item>
+			</u-grid>
+		</view>
 	</view>
 </template>
 
 <script setup lang="ts">
+import { getCourseList } from '@/api/course/course'
+import type { Course } from '@/api/course/types'
+import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 const listSwiper = ref([
 	'/static/1.jpg',
@@ -39,13 +50,29 @@ const baseList = ref([
 	{ url: '/pages/rese/rese', name: 'server-man', title: '客服' },
 	{ url: '/pages/rese/rese', name: 'more-circle', title: '更多' },
 ])
+const courseList = ref([] as Course[])
 const click = (index : number) => {
 	uni.navigateTo({
       url: baseList.value[index].url,
     })
 }
+const toCourse = () => {
+	uni.navigateTo({
+		url: '/pages/course/play'
+	})
+}
+onShow(() => {
+	console.log('onShow')
+	// 获取课程列表
+	getCourseList()
+		.then(res => {
+		    courseList.value = res as Course[]
+		})
+})
 </script>
 
 <style land="scss" scoped>
+.course {
 
+}
 </style>

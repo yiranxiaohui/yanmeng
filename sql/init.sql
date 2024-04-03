@@ -66,6 +66,7 @@ insert into t_perm values (null, 'upload:avatar', '/upload/avatar', 2, '0', '0',
 insert into t_perm values (null, 'chat:quiz', '/chat/quiz', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:menu:route:list', '/system/menu/route/list', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:page', '/user/page', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'course:list', '/course/list', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -93,6 +94,7 @@ insert into t_role_perm values (null, 2, 14);
 insert into t_role_perm values (null, 2, 15);
 insert into t_role_perm values (null, 1, 16);
 insert into t_role_perm values (null, 1, 17);
+insert into t_role_perm values (null, 2, 18);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -284,37 +286,6 @@ create table t_community_article (
 insert into t_community_article values (null, 1, 123456);
 
 drop table if exists t_menu;
-# create table t_menu (
-#     menu_id int not null auto_increment primary key comment '菜单ID',
-#     path varchar(64) comment '路径',
-#     component varchar(64) comment '视图路径',
-#     redirect varchar(64) comment '重定向',
-#     name varchar(64) not null comment '菜单名',
-#     meta_id int comment '元数据ID',
-#     father_id int comment '父菜单ID'
-# ) engine InnoDB default charset = utf8mb4 comment '菜单表';
-# insert into t_menu values (null, '/user', '#', null, 'User', 1, null);
-# insert into t_menu values (null, 'list', 'views/Level/User/List', null, 'UserList', 2, 1);
-
-drop table if exists t_menu_meta;
-# create table t_router_meta(
-#     meta_id int not null primary key auto_increment comment '元数据ID',
-#     hidden bool default false not null comment '是否在侧边栏隐藏',
-#     always_show bool default false not null comment '是否一直显示在根菜单',
-#     title varchar(64) default '新菜单' not null comment '侧边栏名字',
-#     icon varchar(64) not null comment '菜单图标',
-#     no_cache bool default false not null comment '是否不缓存',
-#     breadcrumb bool default true not null comment '是否在breadcrumb面包屑中显示',
-#     affix bool default false not null comment '是否一直固定在tag项中',
-#     no_tags_view bool default false not null comment '是否不会出现在tag中',
-#     activeMenu varchar(64) comment '高亮菜单路径',
-#     can_to bool default false not null comment '是否可以跳转'
-# ) engine InnoDB default charset = utf8mb4 comment '菜单元数据表';
-#
-# insert into t_menu_meta (meta_id,title, icon, activeMenu) value (null, '用户管理', 'carbon:skill-level-advanced', '/dashboard');
-# insert into t_menu_meta (meta_id,title, icon, activeMenu) value (null, '用户列表', 'carbon:skill-level-advanced', '/dashboard');
-
-drop table if exists t_menu;
 create table t_menu (
     id bigint not null primary key comment '菜单ID',
     parent_id bigint comment '父菜单ID',
@@ -327,15 +298,7 @@ create table t_menu (
     icon varchar(255) not null comment '图标',
     redirect varchar(64) comment '跳转路径',
     perm varchar(64) comment '按钮权限标识'
-
-#     route_name varchar(64) not null comment '路由名称',
-#     route_path varchar(64) not null comment '路由相对路径',
-#     level int default 0 comment '菜单级别',
 ) engine = InnoDB charset = utf8mb4 comment '菜单表';
-
-# insert into t_menu values (1, 1, 'Root', 'root', 'System', '/system', 'Layout', 0, 1, 1, '/system/user', 2, null);
-# insert into t_menu values (1, 0, '系统管理', 'system', 'System', '/system', 'Layout', 0, 1, 1, '/system/user', 2, null);
-# insert into t_menu values (2, 1, '用户管理', 'user', 'User', '/system/user', 'system/user/index', 1, 1, 1, '/system/user', 1, null);
 
 insert into t_menu values (1, 0, '系统管理', 'CATALOG', '/system', 'Layout', 1, false, 'system', '/system/user', null);
 insert into t_menu values (2, 1, '用户管理', 'Menu', 'user', 'system/user/index', 1, false, 'user', null, null);
@@ -348,3 +311,28 @@ create table t_menu_role (
 
 insert into t_menu_role values (1, 1);
 insert into t_menu_role values (2, 1);
+
+
+drop table if exists t_course;
+create table t_course (
+    id bigint not null primary key comment '课程ID',
+    title varchar(64) comment '课程标题',
+    description varchar(255) comment '课程简介',
+    cover varchar(255) comment '视频封面地址',
+    url varchar(255) comment '课程地址',
+    upload_time datetime comment '上传时间',
+    update_time datetime comment '最后更新时间'
+) engine = InnoDB charset = utf8mb4 comment '课程表';
+
+insert into t_course values (1, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (2, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (3, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (4, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+
+drop table if exists t_user_course;
+create table t_user_course (
+    user_id bigint not null comment '用户ID',
+    course_id bigint not null comment '课程ID'
+) engine = InnoDB charset = utf8mb4 comment '用户课程表';
+
+insert into t_user_course values (45714692509696, 1);
