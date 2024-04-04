@@ -15,7 +15,6 @@
         <module>yanmeng-generator</module>
         <module>yanmeng-security</module>
         <module>yanmeng-framework</module>
-        <module>youlai-boot</module>
     </modules>
     <properties>
         <java.version>17</java.version>
@@ -31,6 +30,8 @@
 <!--        <sms.version>2.0.24</sms.version>-->
 <!--        <uni.version>0.0.4</uni.version>-->
         <minio.version>8.5.7</minio.version>
+        <httpclient.version>4.5.13</httpclient.version>
+        <fastjson>1.2.62</fastjson>
     </properties>
 
     <dependencyManagement>
@@ -112,6 +113,17 @@
                 <groupId>io.minio</groupId>
                 <artifactId>minio</artifactId>
                 <version>${minio.version}</version>
+            </dependency>
+            <!-- http请求-->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>${httpclient.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>${fastjson}</version>
             </dependency>
 
         </dependencies>

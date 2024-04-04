@@ -52,16 +52,20 @@ safety:
       - HttpMethod.OPTIONS
       - /chat/websocket/**
       - /context-path/**
+      - /chat/**
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:
   apiKey: sk-rOMU45VYNDCbiL8fn03twpodZrpsUsN37klH56UbzNzE4BmQ
   mode: gpt-3.5-turbo-16k
   chatEndpoint: https://api.openai-proxy.org/v1/chat/completions
-  maxTokens: 1024
-  temperature: 0.8
+  maxTokens: 2048
+  temperature: 0.6
   maxChatNum: 15
   isContinuous: true
+  langchainUrl: http://www.openx.icu:8080
+  langchainMode: openai-api #通义千问: Qwen-1_8B-Chat-Int4(本地)
+  knowledgeBaseName: National University Data
 minio:
   url: http://yanmeng.huinao.top:19000
   accessKey: yanmeng

@@ -15,4 +15,7 @@ public class GPTConfig {
     private String temperature;
     private String maxChatNum;
     private String isContinuous;
+    private String langchainUrl;
+    private String knowledgeBaseName;
+    private String langchainMode;
 }

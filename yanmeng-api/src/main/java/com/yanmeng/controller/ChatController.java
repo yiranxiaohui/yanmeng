@@ -3,20 +3,20 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.ChatDTO;
+import com.yanmeng.common.domain.dto.ChatRequestDTO;
+import com.yanmeng.common.domain.dto.ChatResponseDTO;
+import com.yanmeng.framework.service.ChatService;
 import com.yanmeng.framework.service.GPTService;
 import com.yanmeng.socket.WebSocket;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
+import java.util.UUID;
 
 /**
  * DATETIME: 2024/1/25 15:40
@@ -29,8 +29,10 @@ import java.io.IOException;
 @Tag(name = "聊天接口")
 public class ChatController {
 
+
     private final HttpServletRequest request;
     private final GPTService gptService;
+    private final ChatService chatService;
 
     @GetMapping("/quiz")
     public void getChatSocketMessage(@RequestParam("q") String q){
@@ -65,5 +67,22 @@ public class ChatController {
         log.info(q);
         String reply = gptService.chat(q);
         return Result.ok(Status.SUCCESS.getMsg(), new ChatDTO(reply));
+    }
+
+    @PostMapping("/clear")
+    public String clearChat(){
+        return gptService.clearChat();
+    }
+
+    @PostMapping("/database")
+    public ChatResponseDTO chat(@RequestBody ChatRequestDTO request) {
+        String sessionId = request.getSessionId(); // 前端应该传递会话ID
+        if (sessionId == null || sessionId.isEmpty()) {
+            sessionId = UUID.randomUUID().toString(); // 利用UUID生成新的会话ID
+        }
+
+        ChatResponseDTO response = chatService.chatWithDatabase(sessionId, request.getContent());
+
+        return response;
     }
 }

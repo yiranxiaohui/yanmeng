@@ -1,11 +1,9 @@
 package com.yanmeng.common.domain.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.SchemaProperty;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
@@ -18,7 +16,6 @@ import java.util.List;
 @Schema(description = "菜单")
 public class Menu implements Serializable {
 
-    @Serial
     private final static long serialVersionUID = 1;
 
     @Schema(description = "菜单ID")

@@ -2,7 +2,6 @@ package com.yanmeng.common.domain.dto;
 
 import lombok.*;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.Set;
 
@@ -12,7 +11,6 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 public class AuthInfo implements Serializable {
-    @Serial
     private static final long serialVersionUID = 1;
 
     private Long userId;
