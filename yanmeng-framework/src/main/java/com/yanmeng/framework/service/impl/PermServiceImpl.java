@@ -29,7 +29,6 @@ public class PermServiceImpl implements PermService {
 
     private final UserPermBaseService userPermBaseService;
     private final PermBaseService permBaseService;
-    private final RoleBaseService roleBaseService;
     private final RolePermBaseService rolePermBaseService;
 
     @Override
@@ -37,7 +36,7 @@ public class PermServiceImpl implements PermService {
         List<TUserPerm> userPermList = userPermBaseService.list(new QueryWrapper().eq("user_id", userId));
         List<Integer> permList = userPermList.stream().map(TUserPerm::getPermId).toList();
         if(permList.isEmpty()) return null;
-        return permBaseService.listByIds(permList).stream().map(TPerm::getPath).collect(Collectors.toSet());
+        return permBaseService.listByIds(permList).stream().map(TPerm::getPermName).collect(Collectors.toSet());
     }
 
     @Override
@@ -54,10 +53,9 @@ public class PermServiceImpl implements PermService {
             tRolePermList.addAll(rolePermBaseService.list(new QueryWrapper().eq("role_id", i)));
 
         });
-//        List<TRolePerm> tRolePermList = rolePermBaseService.list(roleIdList);
         if (CollectionUtils.isEmpty(tRolePermList)) return null;
         List<Integer> permIdList = tRolePermList.stream().map(TRolePerm::getPermId).toList();
         List<TPerm> tPermList = permBaseService.listByIds(permIdList);
-        return tPermList.stream().map(TPerm::getPath).collect(Collectors.toSet());
+        return tPermList.stream().map(TPerm::getPermName).collect(Collectors.toSet());
     }
 }

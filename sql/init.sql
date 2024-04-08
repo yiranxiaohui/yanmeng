@@ -67,6 +67,10 @@ insert into t_perm values (null, 'chat:quiz', '/chat/quiz', 2, '0', '0', now(), 
 insert into t_perm values (null, 'system:menu:route:list', '/system/menu/route/list', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:page', '/user/page', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'course:list', '/course/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:user:edit', '/system/user/edit', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:user:reset_pwd', '/system/user/reset_pwd', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:password', '/user/password', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:role:options', '/system/role/options', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -95,6 +99,10 @@ insert into t_role_perm values (null, 2, 15);
 insert into t_role_perm values (null, 1, 16);
 insert into t_role_perm values (null, 1, 17);
 insert into t_role_perm values (null, 2, 18);
+insert into t_role_perm values (null, 1, 19);
+insert into t_role_perm values (null, 1, 20);
+insert into t_role_perm values (null, 1, 21);
+insert into t_role_perm values (null, 1, 22);
 
 drop table if exists t_user_perm;
 create table t_user_perm (

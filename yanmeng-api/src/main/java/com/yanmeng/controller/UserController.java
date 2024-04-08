@@ -46,10 +46,15 @@ public class UserController {
     }
 
     @GetMapping("/page")
-    public Result<PageList<TUser>> getUserPageList(@RequestParam("pageNum") Integer pageNum, @RequestParam("pageSize") Integer pageSize, @RequestParam(value = "keywords", required = false) String keywords){
+    public Result<PageList<TUser>> getUserPageList(@RequestParam("pageNum") Integer pageNum, @RequestParam("pageSize") Integer pageSize){
         PageList<TUser> userPageList;
-        if(StringUtils.hasLength(keywords)) userPageList = userService.getUserListOfPage(pageNum, pageSize);
-        else userPageList = userService.getUserListOfPage(pageNum, pageSize, keywords);
+        userPageList = userService.getUserListOfPage(pageNum, pageSize);
         return Result.ok(Status.SUCCESS, userPageList);
+    }
+
+    @PatchMapping("/password")
+    public Result<String> updateUserPassword(@RequestParam("userId") Long userId, @RequestParam("password") String password){
+        userService.updateUserPasswordByUserId(TUser.builder().id(userId).password(password).build());
+        return Result.ok(Status.UPDATESUCCESS);
     }
 }

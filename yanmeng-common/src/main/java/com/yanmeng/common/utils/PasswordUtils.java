@@ -22,8 +22,7 @@ public class PasswordUtils {
         //生成加盐后的密码(需要使用MD5)
         String saltPassword = DigestUtils.md5DigestAsHex((salt + password).getBytes());
         //生成最终的密码格式
-        String finalPassword = salt + "$" + saltPassword;
-        return finalPassword;
+        return salt + "$" + saltPassword;
     }
 
     /**
@@ -37,8 +36,7 @@ public class PasswordUtils {
         //1.生成一个加密后的密码
         String saltPassword = DigestUtils.md5DigestAsHex((salt + password).getBytes());
         //2.生成最终的密码（待验证）
-        String finalPassword = salt + "$" + saltPassword;
-        return finalPassword;
+        return salt + "$" + saltPassword;
     }
 
     /**

@@ -1,15 +1,16 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.domain.dto.RoleOption;
 import com.yanmeng.generator.base.service.RoleBaseService;
 import com.yanmeng.generator.base.service.UserRoleBaseService;
 import com.yanmeng.generator.domain.entity.TRole;
 import com.yanmeng.generator.domain.entity.TUserRole;
 import com.yanmeng.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -53,6 +54,16 @@ public class RoleServiceImpl implements RoleService {
         TRole role = roleBaseService.getOne(new QueryWrapper().eq("role_name", "USER"));
         boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getId()).build());
         if(!save) throw new RuntimeException();
+    }
+
+    @Override
+    public List<RoleOption> getRoleOptions() {
+        List<RoleOption> roleOptionList = new ArrayList<>();
+        List<TRole> list = roleBaseService.list();
+        list.forEach(i -> {
+            roleOptionList.add(RoleOption.builder().label(i.getName()).value(i.getId()).build());
+        });
+        return roleOptionList;
     }
 
 

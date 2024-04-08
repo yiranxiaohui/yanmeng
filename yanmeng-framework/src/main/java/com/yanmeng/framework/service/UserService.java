@@ -30,4 +30,6 @@ public interface UserService {
     PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize);
 
     PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords);
+
+    void updateUserPasswordByUserId(TUser user);
 }

@@ -10,6 +10,7 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.utils.PasswordUtils;
 import com.yanmeng.generator.base.service.RoleBaseService;
 import com.yanmeng.generator.base.service.UserBaseService;
 import com.yanmeng.generator.base.service.UserRoleBaseService;
@@ -19,6 +20,7 @@ import com.yanmeng.framework.service.UserService;
 import com.yanmeng.generator.domain.entity.TUserRole;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.util.ArrayList;
@@ -35,7 +37,6 @@ import java.util.Map;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-    private final QiniuConfiguration qiniuConfiguration;
     private final UserBaseService userBaseService;
     private final MinioConfiguration minioConfig;
     private final UserRoleBaseService userRoleBaseService;
@@ -43,7 +44,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void setUserAavtar(TUser user) {
-//        Auth auth = Auth.create(qiniuConfiguration.getAccessKey(), qiniuConfiguration.getSecretKey());
         String avatarUrl = minioConfig.getEndpoint() + "/" + minioConfig.getBucketName() + user.getAvatar();
         user.setAvatar(avatarUrl);
     }
@@ -129,5 +129,17 @@ public class UserServiceImpl implements UserService {
         Page<TUser> page = userBaseService.page(Page.of(pageNum, pageSize), new QueryWrapper().like("nickname", keywords));
         List<TUser> tUserList = page.getRecords();
         return PageList.<TUser>builder().list(tUserList).total(page.getTotalRow()).build();
+    }
+
+    @Override
+    @Transactional
+    public void updateUserPasswordByUserId(TUser user) {
+        user.setPassword(PasswordUtils.encrypt(user.getPassword()));
+        user.setSalt(PasswordUtils.getSalt(user.getPassword()));
+        try{
+            userBaseService.updateById(user);
+        }catch (RuntimeException e){
+            throw new GlobalException(Status.USERPASSWORDUPDATEERROR);
+        }
     }
 }

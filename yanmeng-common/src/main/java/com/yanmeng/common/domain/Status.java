@@ -35,7 +35,8 @@ public enum Status {
     USERPERMDEFICIENCY(440, "您没有权限访问该资源"),
     TOKENBUILDERROR(520, "Token生成错误"),
     ARTICLEEDITERROR(530, "文章修改失败"),
-    USERINFOUPDATEERROR(531, "用户信息修改失败");
+    USERINFOUPDATEERROR(531, "用户信息修改失败"),
+    USERPASSWORDUPDATEERROR(532, "用户密码修改失败");
 
 
     private final Integer code;

@@ -1,5 +1,7 @@
 package com.yanmeng.framework.service;
 
+import com.yanmeng.common.domain.dto.RoleOption;
+
 import java.util.List;
 import java.util.Set;
 
@@ -24,4 +26,5 @@ public interface RoleService {
 
     void setRoleToUser(Long userId);
 
+    List<RoleOption> getRoleOptions();
 }

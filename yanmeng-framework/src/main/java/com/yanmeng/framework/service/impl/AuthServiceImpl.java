@@ -65,7 +65,6 @@ public class AuthServiceImpl implements AuthService {
         if(ObjectUtils.isEmpty(loginUser)) return null;
         // 构建出Token
         loginUser.setIpAddr(request.getLocalAddr());
-
         return jwtUtils.getLoginResponse(loginUser);
     }
 
