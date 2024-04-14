@@ -1,6 +1,6 @@
 package com.yanmeng.framework.domain.dto;
 
-import com.yanmeng.generator.domain.entity.TMenu;
+import com.yanmeng.common.domain.entity.TMenu;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

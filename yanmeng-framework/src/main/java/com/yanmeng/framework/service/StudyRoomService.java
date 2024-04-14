@@ -1,7 +1,6 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.generator.domain.entity.TStudyRoom;
-import com.yanmeng.generator.entity.bo.StudyRoomBO;
+import com.yanmeng.common.domain.entity.TStudyRoom;
 
 import java.util.List;
 

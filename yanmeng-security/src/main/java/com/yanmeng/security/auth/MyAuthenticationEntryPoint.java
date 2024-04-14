@@ -23,7 +23,7 @@ public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
         response.setContentType("application/json;charset=utf-8");
         PrintWriter out = response.getWriter();
-        out.write(JSON.toJSONString(Result.ok(Status.AUTHNOTFOUND)));
+        out.write(JSON.toJSONString(Result.ok(Status.LOGINERROR)));
         out.flush();
         out.close();
     }

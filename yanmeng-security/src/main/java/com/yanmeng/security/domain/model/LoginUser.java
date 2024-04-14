@@ -1,10 +1,9 @@
 package com.yanmeng.security.domain.model;
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.common.domain.entity.TUser;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.redis.connection.ConnectionUtils;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

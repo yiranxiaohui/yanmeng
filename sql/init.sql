@@ -71,6 +71,7 @@ insert into t_perm values (null, 'system:user:edit', '/system/user/edit', 2, '0'
 insert into t_perm values (null, 'system:user:reset_pwd', '/system/user/reset_pwd', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:password', '/user/password', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:role:options', '/system/role/options', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'question:list', '/question/list', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -103,6 +104,7 @@ insert into t_role_perm values (null, 1, 19);
 insert into t_role_perm values (null, 1, 20);
 insert into t_role_perm values (null, 1, 21);
 insert into t_role_perm values (null, 1, 22);
+insert into t_role_perm values (null, 2, 23);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -344,3 +346,50 @@ create table t_user_course (
 ) engine = InnoDB charset = utf8mb4 comment '用户课程表';
 
 insert into t_user_course values (45714692509696, 1);
+
+drop table if exists t_question;
+create table t_question (
+    id bigint not null primary key comment '题目ID',
+    content text not null comment '题目内容',
+    upload_time datetime comment '上传时间',
+    update_time datetime comment '最后更新时间'
+) engine = InnoDB charset = utf8mb4 comment '题目表';
+
+insert into t_question values (1, '世界上最大的洲是什么？', now(), now());
+insert into t_question values (2, '计算机编程语言Python的创始人是谁', now(), now());
+
+drop table if exists t_tag;
+create table t_tag (
+    id bigint not null primary key comment '标签ID',
+    name varchar(64) not null comment '标签名'
+) engine = InnoDB charset = utf8mb4 comment '标签表';
+
+insert into t_tag values (100, '常识题');
+
+drop table if exists t_tag_question;
+create table t_tag_question (
+    tag_id bigint not null comment '标签ID',
+    question_id bigint not null comment '题目ID'
+) engine = InnoDB charset = utf8mb4 comment '标签题目表';
+
+insert into t_tag_question values (100, 1);
+insert into t_tag_question values (100, 2);
+
+drop table if exists t_question_option;
+create table t_question_option (
+    id bigint not null primary key comment '选项ID',
+    question_id bigint not null comment '题目ID',
+    content varchar(255) not null comment '选项内容',
+    is_correct boolean not null comment '是否为正确答案'
+) engine = InnoDB charset = utf8mb4 comment '题目选项表';
+
+insert into t_question_option values (1, 1, '亚洲', true);
+insert into t_question_option values (2, 1, '非洲', false);
+insert into t_question_option values (3, 1, '南美洲', false);
+insert into t_question_option values (4, 1, '北美洲', false);
+insert into t_question_option values (5, 2, 'Guido van Rossum', TRUE);
+insert into t_question_option values (6, 2, 'Brendan Eich', FALSE);
+insert into t_question_option values (7, 2, 'Dennis Ritchie', FALSE);
+insert into t_question_option values (8, 2, 'James Gosling', FALSE);
+
+

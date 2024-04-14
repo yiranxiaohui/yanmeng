@@ -1,0 +1,33 @@
+package com.yanmeng.common.domain.entity;
+
+import com.mybatisflex.annotation.Table;
+import java.io.Serializable;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * 标签题目表 实体类。
+ *
+ * @author admin
+ * @since 2024-04-14
+ */
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(value = "t_tag_question")
+public class TTagQuestion implements Serializable {
+
+    /**
+     * 标签ID
+     */
+    private Long tagId;
+
+    /**
+     * 题目ID
+     */
+    private Long questionId;
+
+}

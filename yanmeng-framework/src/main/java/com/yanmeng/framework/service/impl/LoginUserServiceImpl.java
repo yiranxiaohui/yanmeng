@@ -1,17 +1,16 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.base.service.UserBaseService;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.framework.service.LoginUserService;
 import com.yanmeng.framework.service.PermService;
 import com.yanmeng.framework.service.RoleService;
-import com.yanmeng.generator.base.service.UserBaseService;
-import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.common.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;

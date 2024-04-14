@@ -1,16 +1,14 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.generator.base.service.PermBaseService;
-import com.yanmeng.generator.base.service.RoleBaseService;
-import com.yanmeng.generator.base.service.RolePermBaseService;
-import com.yanmeng.generator.base.service.UserPermBaseService;
-import com.yanmeng.generator.domain.entity.TPerm;
-import com.yanmeng.generator.domain.entity.TRolePerm;
-import com.yanmeng.generator.domain.entity.TUserPerm;
+import com.yanmeng.common.base.service.PermBaseService;
+import com.yanmeng.common.base.service.RolePermBaseService;
+import com.yanmeng.common.base.service.UserPermBaseService;
+import com.yanmeng.common.domain.entity.TPerm;
+import com.yanmeng.common.domain.entity.TRolePerm;
+import com.yanmeng.common.domain.entity.TUserPerm;
 import com.yanmeng.framework.service.PermService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 

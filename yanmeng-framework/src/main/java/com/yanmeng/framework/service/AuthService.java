@@ -2,7 +2,6 @@ package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.Claims;
 import com.yanmeng.common.domain.dto.*;
-import com.yanmeng.generator.domain.entity.TUser;
 
 /**
  * DATETIME: 2023/12/23 16:39

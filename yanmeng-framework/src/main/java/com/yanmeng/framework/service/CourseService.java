@@ -1,6 +1,6 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.generator.domain.entity.TCourse;
+import com.yanmeng.common.domain.entity.TCourse;
 
 import java.util.List;
 

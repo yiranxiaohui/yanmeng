@@ -4,10 +4,11 @@ import com.alibaba.fastjson2.JSON;
 import com.yanmeng.common.domain.ChatRecord;
 import com.yanmeng.common.domain.dto.ChatResponseDTO;
 import com.yanmeng.common.domain.dto.HistoryItem;
+import com.yanmeng.common.mapper.ChatRecordMapper;
 import com.yanmeng.common.utils.HttpUtils;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.ChatService;
-import com.yanmeng.generator.mapper.ChatRecordMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,17 +19,17 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class ChatServiceImpl implements ChatService {
 
-    @Autowired
-    private ChatRecordMapper chatRecordMapper;
-    @Autowired
-    private GPTConfig gptConfig;
+    private final ChatRecordMapper chatRecordMapper;
+    private final GPTConfig gptConfig;
 
     @Override
     public ChatResponseDTO chatWithDatabase(String sessionId, String content) {
 
-        List<HistoryItem> historySum = chatRecordMapper.selectBySessionId(sessionId);
+//        List<HistoryItem> historySum = chatRecordMapper.selectBySessionId(sessionId);
+        List<HistoryItem> historySum = new ArrayList<>();
         // 构建请求参数
         Map<String, Object> requestObj = new HashMap<>();
         requestObj.put("query", content);
@@ -63,7 +64,7 @@ public class ChatServiceImpl implements ChatService {
         userRecord.setRole("user");
         userRecord.setContent(content);
         userRecord.setTimestamp(new Timestamp(System.currentTimeMillis()));
-        chatRecordMapper.insert(userRecord);
+//        chatRecordMapper.insert(userRecord);
 
         // 调用API
         ChatResponseDTO response = HttpUtils.chatWithAssistant(gptConfig.getLangchainUrl()+"/chat/knowledge_base_chat", requestObj);
@@ -75,7 +76,7 @@ public class ChatServiceImpl implements ChatService {
         assistantRecord.setRole("assistant");
         assistantRecord.setContent(response.getContent());
         assistantRecord.setTimestamp(new Timestamp(System.currentTimeMillis()));
-        chatRecordMapper.insert(assistantRecord);
+//        chatRecordMapper.insert(assistantRecord);
 
         return response;
     }

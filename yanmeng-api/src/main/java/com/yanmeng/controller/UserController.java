@@ -5,12 +5,10 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.framework.service.UserService;
-import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.common.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.util.ObjectUtils;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

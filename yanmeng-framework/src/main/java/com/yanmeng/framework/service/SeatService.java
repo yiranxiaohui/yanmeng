@@ -1,7 +1,6 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.generator.domain.entity.TReservationLog;
-import com.yanmeng.generator.entity.bo.ReservationLogBO;
+import com.yanmeng.common.domain.entity.TReservationLog;
 
 import java.util.List;
 

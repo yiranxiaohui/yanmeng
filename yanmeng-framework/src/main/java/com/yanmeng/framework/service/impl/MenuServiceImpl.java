@@ -2,25 +2,23 @@ package com.yanmeng.framework.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.base.service.MenuBaseService;
+import com.yanmeng.common.base.service.MenuRoleBaseService;
+import com.yanmeng.common.base.service.RoleBaseService;
 import com.yanmeng.common.domain.dto.Menu;
 import com.yanmeng.common.domain.dto.Route;
+import com.yanmeng.common.domain.entity.TMenu;
+import com.yanmeng.common.domain.entity.TMenuRole;
+import com.yanmeng.common.domain.entity.TRole;
 import com.yanmeng.framework.service.MenuService;
-import com.yanmeng.generator.base.service.MenuBaseService;
-import com.yanmeng.generator.base.service.MenuRoleBaseService;
-import com.yanmeng.generator.base.service.RoleBaseService;
-import com.yanmeng.generator.domain.entity.TMenu;
-import com.yanmeng.generator.domain.entity.TMenuRole;
-import com.yanmeng.generator.domain.entity.TRole;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor

@@ -1,0 +1,154 @@
+<script lang="ts" setup>
+import { onLoad, onShow } from '@dcloudio/uni-app';
+import { getQuestionList } from '@/api/question/question'
+import { ref } from 'vue';
+import type { Option, Question, ViewCss } from '@/api/question/types';
+
+const question = ref([] as Question[]);
+const page = ref(1)
+const optionText = ['A', 'B', 'C', 'D', 'E', 'F']
+const optionData = ref([] as Option[])
+const style = ref([] as ViewCss[])
+const isSelect = ref(false)
+const selectIndex = ref(0)
+const size = ref(0)
+
+onShow(() => {
+    getQuestionList().then((res) => {
+        question.value = res as Question[];
+        size.value = question.value.length;
+        init();
+    })
+})
+
+const select = (index : number) => {
+    if(isSelect.value) return;
+    if(!optionData.value.at(index)?.isCorrect){
+        style.value[index].backgroundColor = 'rgba(247, 167, 167, 0.39)'
+        style.value[index].color = 'red'
+    }
+    optionData.value.forEach((i, index) => {
+        if(i.isCorrect){
+            style.value[index].backgroundColor = 'rgba(21, 226, 89, 0.096)'
+            style.value[index].color = 'green'
+        }
+    })
+    selectIndex.value = index;
+    // console.log(selectIndex.value, index)
+    isSelect.value = true;
+}
+
+const next = () => {
+    // console.log(size.value)
+    if(page.value < size.value){
+        page.value++;
+        init();
+    }else{
+        uni.showToast({
+            icon: 'none',
+            duration: 2000,
+            title: '已经是最后一题',
+        })
+    }
+}
+
+const init = () => {
+    style.value = [];
+    optionData.value = question.value.at(page.value - 1)?.optionList as Option[];
+    optionData.value.forEach(i => {
+        style.value.push({backgroundColor: 'rgba(0, 0, 0, 0.020)'} as ViewCss)
+    })
+    isSelect.value = false;
+    selectIndex.value = 0;
+}
+
+</script>
+
+
+<template>
+    <view class="body">
+        <view class="head">
+            <view>
+                <up-text :text="page + '/' + size "></up-text>
+            </view>
+            <up-line-progress :percentage="Math.trunc((page) / (size) * 100)"  height="6"></up-line-progress>
+        </view>
+        <view class="content">
+            <view class="title">
+                <up-text :text="page+ '. ' + question.at(page - 1)?.content" size="17"></up-text>
+            </view>
+            <view @click="select(index)" class="option" :style="style[index]" v-for="(item, index) in question.at(page - 1)?.optionList" :key="index">
+                <view class="left">
+                    <up-icon v-if="isSelect && item.isCorrect" v-show="item.isCorrect"  size="25" class="choice" labelPos="right" name="checkmark-circle-fill" :color="style.at(index)?.color"></up-icon>
+                    <up-icon v-else-if="isSelect && selectIndex === index" class="choice" size="25"  labelPos="right" name="close-circle-fill" :color="style.at(index)?.color"></up-icon>
+                    <up-text v-else class="choice" align="center" :text="optionText[index]" :color="style.at(index)?.color"></up-text>    
+                </view>
+                <up-text class="choice" type="info" align="center" text="|" :color="style.at(index)?.color"></up-text>
+                <up-text class="text" align="left" :text="item.content" :color="style.at(index)?.color"></up-text>
+            </view>
+        </view>
+        <view class="footer">
+            <view class="row">
+                <up-icon class="icon" name="star" label="收藏" labelPos="bottom" size="20"></up-icon>
+                <up-icon class="icon" name="file-text" label="错题本" labelPos="bottom" size="20"></up-icon>
+                <up-icon class="icon" name="error-circle" label="错误反馈" labelPos="bottom" size="20"></up-icon>
+                <up-button class="button" @click="next" type="primary" text="下一题"></up-button>
+            </view>
+        </view>
+    </view>
+</template>
+
+<style scoped lang="scss">
+.body{
+    .head{
+        margin-top: 2%;
+        // margin-left: 5%;
+        // margin-right: 5%;
+    }
+    .content{
+        display: flex;
+        flex-direction: column;
+        margin: 5%;
+        .title{
+            padding: 3%;
+            margin: 3%;
+            padding-bottom: 5%;
+            // background-color:
+        }
+        .option{
+            display: flex;
+            flex-direction: row;
+            height: 10%;
+            margin: 3%;
+            padding: 3%;
+            border-radius: 10px;
+            .left{
+                width: 10%;
+            }
+            
+            .text{
+                flex-grow: 10;
+            }
+        }
+    }
+    .footer{
+        position: fixed;
+        bottom: 0;
+        padding: 5%;
+        width: 100%;
+        .row{
+            display: flex;
+            flex-direction: row;
+            // padding-right: 2%;
+            .icon{
+                width: 18%;
+            }
+            .button{
+                margin-left: 3%;
+                margin-right: 8%;
+            }
+        }
+        
+    }
+}
+</style>

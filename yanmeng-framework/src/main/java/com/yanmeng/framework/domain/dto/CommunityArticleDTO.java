@@ -1,7 +1,7 @@
 package com.yanmeng.framework.domain.dto;
 
-import com.yanmeng.generator.domain.entity.TArticle;
-import com.yanmeng.generator.domain.entity.TCommunity;
+import com.yanmeng.common.domain.entity.TArticle;
+import com.yanmeng.common.domain.entity.TCommunity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

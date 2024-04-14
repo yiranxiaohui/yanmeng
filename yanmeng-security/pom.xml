@@ -23,12 +23,6 @@
     <dependencies>
         <dependency>
             <groupId>com.yanmeng</groupId>
-            <artifactId>yanmeng-generator</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.yanmeng</groupId>
             <artifactId>yanmeng-common</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>

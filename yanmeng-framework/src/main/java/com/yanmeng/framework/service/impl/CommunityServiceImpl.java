@@ -1,13 +1,13 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.domain.dto.CommunityDTO;
+import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
-import com.yanmeng.generator.base.service.*;
-import com.yanmeng.generator.domain.entity.*;
 import com.yanmeng.framework.service.CommunityService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -20,6 +20,7 @@ import java.util.List;
  * USER: admin
  **/
 @Service
+@RequiredArgsConstructor
 public class CommunityServiceImpl implements CommunityService {
 
     private final UserCommunityBaseService userCommunityBaseService;
@@ -106,16 +107,5 @@ public class CommunityServiceImpl implements CommunityService {
     public TCommunity getCommunityInfoById(Long communityId) {
         TCommunity community = communityBaseService.getById(communityId);
         return community;
-    }
-
-    @Autowired
-    public CommunityServiceImpl(UserCommunityBaseService userCommunityBaseService, CommunityBaseService communityBaseService, CommunityLabelBaseService communityLabelBaseService, LabelBaseService labelBaseService, ArticleLabelBaseService articleLabelBaseService, ArticleBaseService articleBaseService, UserBaseService userBaseService) {
-        this.userCommunityBaseService = userCommunityBaseService;
-        this.communityBaseService = communityBaseService;
-        this.communityLabelBaseService = communityLabelBaseService;
-        this.labelBaseService = labelBaseService;
-        this.articleLabelBaseService = articleLabelBaseService;
-        this.articleBaseService = articleBaseService;
-        this.userBaseService = userBaseService;
     }
 }

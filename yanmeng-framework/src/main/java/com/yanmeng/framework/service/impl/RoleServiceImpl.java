@@ -1,11 +1,11 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.base.service.RoleBaseService;
+import com.yanmeng.common.base.service.UserRoleBaseService;
 import com.yanmeng.common.domain.dto.RoleOption;
-import com.yanmeng.generator.base.service.RoleBaseService;
-import com.yanmeng.generator.base.service.UserRoleBaseService;
-import com.yanmeng.generator.domain.entity.TRole;
-import com.yanmeng.generator.domain.entity.TUserRole;
+import com.yanmeng.common.domain.entity.TRole;
+import com.yanmeng.common.domain.entity.TUserRole;
 import com.yanmeng.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

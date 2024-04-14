@@ -45,7 +45,7 @@ const baseList = ref([
 	{ url: '/pages/rese/rese', name: 'lock', title: '院校信息' },
 	{ url: '/pages/rese/rese', name: 'file-text', title: '报名信息' },
 	{ url: '/pages/rese/rese', name: 'bookmark', title: '自习室' },
-	{ url: '/pages/rese/rese', name: 'edit-pen', title: '刷题' },
+	{ url: '/pages/question/index', name: 'edit-pen', title: '刷题' },
 	{ url: '/pages/rese/rese', name: 'bag', title: '商城' },
 	{ url: '/pages/rese/rese', name: 'server-man', title: '客服' },
 	{ url: '/pages/rese/rese', name: 'more-circle', title: '更多' },

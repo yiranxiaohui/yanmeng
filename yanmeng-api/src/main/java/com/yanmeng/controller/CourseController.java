@@ -3,7 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.framework.service.CourseService;
-import com.yanmeng.generator.domain.entity.TCourse;
+import com.yanmeng.common.domain.entity.TCourse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;

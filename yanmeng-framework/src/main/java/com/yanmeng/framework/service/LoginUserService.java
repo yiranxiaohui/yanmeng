@@ -1,6 +1,5 @@
 package com.yanmeng.framework.service;
 
-import com.yanmeng.generator.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;
 
 /**

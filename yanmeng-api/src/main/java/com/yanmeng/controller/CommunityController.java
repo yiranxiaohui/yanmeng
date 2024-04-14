@@ -6,13 +6,12 @@ import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;
-import com.yanmeng.generator.domain.entity.TArticle;
-import com.yanmeng.generator.domain.entity.TCommunity;
-import com.yanmeng.generator.domain.entity.TLabel;
+import com.yanmeng.common.domain.entity.TArticle;
+import com.yanmeng.common.domain.entity.TCommunity;
+import com.yanmeng.common.domain.entity.TLabel;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

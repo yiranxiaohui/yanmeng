@@ -27,12 +27,6 @@
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.yanmeng</groupId>
-            <artifactId>yanmeng-generator</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
-            <scope>compile</scope>
-        </dependency>
-        <dependency>
             <groupId>com.yanmeng.security</groupId>
             <artifactId>yanmeng-security</artifactId>
             <version>0.0.1-SNAPSHOT</version>
@@ -41,6 +35,10 @@
             <groupId>org.apache.httpcomponents</groupId>
             <artifactId>httpclient</artifactId>
             <version>4.5.14</version>
+        </dependency>
+        <dependency>
+            <groupId>com.mybatis-flex</groupId>
+            <artifactId>mybatis-flex-codegen</artifactId>
         </dependency>
     </dependencies>
     <build>

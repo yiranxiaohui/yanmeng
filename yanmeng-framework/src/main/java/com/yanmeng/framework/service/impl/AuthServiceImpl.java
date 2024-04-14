@@ -1,12 +1,6 @@
 package com.yanmeng.framework.service.impl;
 
-import cn.hutool.captcha.CaptchaUtil;
-import cn.hutool.captcha.LineCaptcha;
-import cn.hutool.core.lang.UUID;
-import cn.hutool.core.util.IdUtil;
 import com.alibaba.fastjson2.JSON;
-import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.constant.Constants;
 import com.yanmeng.common.domain.Claims;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.*;
@@ -18,8 +12,7 @@ import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.service.AuthService;
 import com.yanmeng.framework.service.RoleService;
 import com.yanmeng.framework.service.UserService;
-import com.yanmeng.generator.base.service.UserBaseService;
-import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.common.domain.entity.TUser;
 import com.yanmeng.security.domain.model.LoginUser;
 import com.yanmeng.security.utils.JwtUtils;
 import jakarta.servlet.http.HttpServletRequest;
@@ -35,7 +28,6 @@ import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 /**
  * DATETIME: 2023/12/23 16:39

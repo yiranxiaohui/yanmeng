@@ -6,7 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
 @SpringBootApplication()
-@MapperScan("com.yanmeng.generator.mapper")
+@MapperScan("com.yanmeng.common.mapper")
 @EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 public class YanmengApplication {
 

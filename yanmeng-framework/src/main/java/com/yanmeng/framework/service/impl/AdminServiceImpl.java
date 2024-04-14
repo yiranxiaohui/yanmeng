@@ -1,8 +1,8 @@
 package com.yanmeng.framework.service.impl;
 
+import com.yanmeng.common.base.service.MenuBaseService;
 import com.yanmeng.framework.domain.dto.MenuDTO;
 import com.yanmeng.framework.service.AdminService;
-import com.yanmeng.generator.base.service.MenuBaseService;
 import com.yanmeng.security.utils.JwtUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;

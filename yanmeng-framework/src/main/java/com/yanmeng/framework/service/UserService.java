@@ -2,7 +2,7 @@ package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.generator.domain.entity.TUser;
+import com.yanmeng.common.domain.entity.TUser;
 
 import java.util.List;
 import java.util.Map;

@@ -20,7 +20,7 @@ const check = () => {
 onShow(() => {
   // console.log("my页面加载-->")
   user.value = uni.getStorageSync('authInfo')
-  console.log(user)
+  // console.log(user)
   if(user.value === undefined || user.value == null || user.value == ''){
     loginStatus.value = false
     // console.log("未登录")

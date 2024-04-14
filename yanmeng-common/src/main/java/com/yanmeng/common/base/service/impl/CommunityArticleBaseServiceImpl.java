@@ -1,0 +1,18 @@
+package com.yanmeng.common.base.service.impl;
+
+import com.mybatisflex.spring.service.impl.ServiceImpl;
+import com.yanmeng.common.domain.entity.TCommunityArticle;
+import com.yanmeng.common.mapper.CommunityArticleMapper;
+import com.yanmeng.common.base.service.CommunityArticleBaseService;
+import org.springframework.stereotype.Service;
+
+/**
+ * 社区文章表 服务层实现。
+ *
+ * @author admin
+ * @since 2024-04-14
+ */
+@Service
+public class CommunityArticleBaseServiceImpl extends ServiceImpl<CommunityArticleMapper, TCommunityArticle> implements CommunityArticleBaseService {
+
+}

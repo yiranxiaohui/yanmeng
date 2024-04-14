@@ -92,7 +92,19 @@
 		{
 			"path": "pages/course/play",
 			"style": {
-			    "navigationBarTitleText": "播放视频",
+			    "navigationBarTitleText": "播放视频"
+			}
+		},
+		{
+			"path": "pages/question/index",
+			"style": {
+				"navigationBarTitleText": "题单"
+			}
+		},
+		{
+			"path": "pages/question/exec",
+			"style": {
+				"navigationBarTitleText": "刷题"
 			}
 		}
 	],
