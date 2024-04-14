@@ -1,9 +1,12 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.Question;
+import com.yanmeng.common.domain.entity.TTag;
 
 import java.util.List;
 
 public interface QuestionService {
     List<Question> getQuestionList();
+
+    List<TTag> getTagList();
 }

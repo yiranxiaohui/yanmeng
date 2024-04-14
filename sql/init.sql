@@ -72,6 +72,7 @@ insert into t_perm values (null, 'system:user:reset_pwd', '/system/user/reset_pw
 insert into t_perm values (null, 'user:password', '/user/password', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:role:options', '/system/role/options', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question:list', '/question/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'question:tag:list', '/question/tag/list', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -105,6 +106,7 @@ insert into t_role_perm values (null, 1, 20);
 insert into t_role_perm values (null, 1, 21);
 insert into t_role_perm values (null, 1, 22);
 insert into t_role_perm values (null, 2, 23);
+insert into t_role_perm values (null, 2, 24);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -365,6 +367,9 @@ create table t_tag (
 ) engine = InnoDB charset = utf8mb4 comment '标签表';
 
 insert into t_tag values (100, '常识题');
+insert into t_tag values (101, '计算机组成原理题');
+insert into t_tag values (102, '计算机网络题');
+insert into t_tag values (103, '考研英语题');
 
 drop table if exists t_tag_question;
 create table t_tag_question (
@@ -374,6 +379,12 @@ create table t_tag_question (
 
 insert into t_tag_question values (100, 1);
 insert into t_tag_question values (100, 2);
+insert into t_tag_question values (101, 1);
+insert into t_tag_question values (101, 2);
+insert into t_tag_question values (102, 1);
+insert into t_tag_question values (102, 2);
+insert into t_tag_question values (103, 1);
+insert into t_tag_question values (103, 2);
 
 drop table if exists t_question_option;
 create table t_question_option (

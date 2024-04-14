@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Question;
+import com.yanmeng.common.domain.entity.TTag;
 import com.yanmeng.framework.service.QuestionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,12 @@ public class QuestionController {
     public Result<List<Question>> getQuestionList(){
         List<Question> questionList = questionService.getQuestionList();
         return Result.ok(Status.SUCCESS, questionList);
+    }
+
+    @GetMapping("/tag/list")
+    public Result<List<TTag>> getTagList(){
+        List<TTag> tagList = questionService.getTagList();
+        return Result.ok(Status.SUCCESS, tagList);
     }
 
 

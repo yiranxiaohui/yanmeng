@@ -13,3 +13,8 @@ export type ViewCss = {
     backgroundColor: string,
     color: string
 }
+
+export type Tag = {
+    id: string,
+    name: string
+}

@@ -6,3 +6,10 @@ export const getQuestionList = () => {
         method: 'GET'
     })
 }
+
+export const getQuestionTagList = () => {
+    return request({
+        url: '/question/tag/list',
+        method: 'GET'
+    })
+}
