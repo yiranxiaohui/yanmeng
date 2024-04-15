@@ -12,9 +12,10 @@ const style = ref([] as ViewCss[])
 const isSelect = ref(false)
 const selectIndex = ref(0)
 const size = ref(0)
+const tagId = ref('')
 
 onShow(() => {
-    getQuestionList().then((res) => {
+    getQuestionList(tagId.value).then((res) => {
         question.value = res as Question[];
         size.value = question.value.length;
         init();
@@ -61,6 +62,11 @@ const init = () => {
     isSelect.value = false;
     selectIndex.value = 0;
 }
+
+onLoad((res) => {
+    console.log(res?.tagId);
+    tagId.value = res?.tagId;
+})
 
 </script>
 

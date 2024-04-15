@@ -73,6 +73,7 @@ insert into t_perm values (null, 'user:password', '/user/password', 2, '0', '0',
 insert into t_perm values (null, 'system:role:options', '/system/role/options', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question:list', '/question/list', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question:tag:list', '/question/tag/list', 2, '0', '0', now(), 1001, '小辉创建的');
+# insert into t_perm values (null, 'question:', '/question/**', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (

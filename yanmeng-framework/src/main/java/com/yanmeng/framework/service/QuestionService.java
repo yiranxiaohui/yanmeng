@@ -8,5 +8,7 @@ import java.util.List;
 public interface QuestionService {
     List<Question> getQuestionList();
 
+    List<Question> getQuestionListByTagId(Long tagId);
+
     List<TTag> getTagList();
 }

@@ -1,42 +1,53 @@
 <script setup lang="ts">
 import { getQuestionTagList } from '@/api/question/question';
 import type { Tag } from '@/api/question/types';
-import { onShow } from '@dcloudio/uni-app';
+import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 
 const tagList = ref([] as Tag[])
-// const 
+const tagId = ref('')
+const current = ref(0);
 
 const toExec = () => {
     uni.navigateTo({
-        url: '/pages/question/exec'
+        url: '/pages/question/exec?tagId=' + tagId.value
     })
 }
 
-onShow(() => {
+const select = (index : number) => {
+    console.log(index)
+    tagId.value = tagList.value.at(index)?.id as string;
+}
+
+const sectionChange = (index : number) => {
+    current.value = index
+}
+
+onShow((res) => {
     getQuestionTagList()
         .then((res) => {
             // console.log(res);
             tagList.value = res as Tag[];
+            tagId.value = tagList.value.at(0)?.id as string;
+            console.log(tagId.value)
         })
 })
-
 </script>
 
 <template>
     <view class="body">
         <view class="head">
             <view class="scroll">
-                <view @click="" v-for="(item, index) in tagList">
+                <view @click="select(index)" v-for="(item, index) in tagList">
                     <view class="text">
-                        <text class="world">{{ item.name }}</text>
+                        <up-text class="world" :text="item.name" wordWrap="break-word" align="center"></up-text>
+                        <!-- <up-text text="1231" align="center"></up-text> -->
                     </view>
-                    
                 </view>
             </view>
             <view class="" style="background-color: #fafafa;">
-                <up-icon name="list-dot" size="40"></up-icon>
+                <up-icon name="list-dot" size="30"></up-icon>
             </view>
         </view>
         <view class="content">
@@ -58,20 +69,21 @@ onShow(() => {
         display: flex;
         flex-direction: row;
         width: 100%;
-        padding: 3%;
+        margin: 3%;
         .scroll {
             overflow-x: auto;
             display: flex;
             flex-direction: row;
             width: 100%;
+            align-items: center;
             .text {
-                padding: 3%;
-                background-color: #fafafa;
                 display: flex;
                 flex-direction: column;
+                width: 120px;
+                justify-content: center;
+                align-items: center;
                 .world {
-                    // word-wrap: break-word;
-                    white-space: nowrap;
+                    
                 }
             }
         }

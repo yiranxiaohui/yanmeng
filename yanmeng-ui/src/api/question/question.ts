@@ -1,9 +1,12 @@
 import request from "@/utils/request"
 
-export const getQuestionList = () => {
+export const getQuestionList = (tagId: string) => {
     return request({
         url: '/question/list',
-        method: 'GET'
+        method: 'GET',
+        data: {
+            'tagId': tagId
+        }
     })
 }
 

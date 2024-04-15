@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -23,16 +24,20 @@ public class QuestionController {
     private final QuestionService questionService;
 
     @GetMapping("/list")
-    public Result<List<Question>> getQuestionList(){
-        List<Question> questionList = questionService.getQuestionList();
+    public Result<List<Question>> getQuestionList(@RequestParam("tagId") Long tagId){
+        List<Question> questionList = questionService.getQuestionListByTagId(tagId);
         return Result.ok(Status.SUCCESS, questionList);
     }
+
+//    @GetMapping("/{tagId}")
+//    public Result<List<Question>> getQuestionList(@RequestParam("tagId") Long tagId){
+//        List<Question> questionList = questionService.getQuestionListByTagId(tagId);
+//        return Result.ok(Status.SUCCESS, questionList);
+//    }
 
     @GetMapping("/tag/list")
     public Result<List<TTag>> getTagList(){
         List<TTag> tagList = questionService.getTagList();
         return Result.ok(Status.SUCCESS, tagList);
     }
-
-
 }

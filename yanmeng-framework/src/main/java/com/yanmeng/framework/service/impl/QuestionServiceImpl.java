@@ -43,6 +43,19 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
+    public List<Question> getQuestionListByTagId(Long tagId) {
+        List<Question> questionList = new ArrayList<>();
+        List<TTagQuestion> list = tagQuestionBaseService.list(new QueryWrapper().eq("tag_id", tagId));
+        List<Long> questionIdList = list.stream().map(TTagQuestion::getQuestionId).collect(Collectors.toList());
+        List<TQuestion> tQuestionList = questionBaseService.listByIds(questionIdList);
+        tQuestionList.forEach(i -> {
+            List<TQuestionOption> tQuestionOptionList = questionOptionBaseService.list(new QueryWrapper().eq("question_id", i.getId()));
+            questionList.add(ObjectUtils.toQuestion(i, tQuestionOptionList));
+        });
+        return questionList;
+    }
+
+    @Override
     public List<TTag> getTagList() {
         List<TTagQuestion> list = tagQuestionBaseService.list();
         if(!CollectionUtils.isEmpty(list)){
