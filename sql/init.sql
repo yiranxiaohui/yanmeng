@@ -9,6 +9,7 @@ create table t_user (
     avatar varchar(128) default '' comment '头像路径',
     phone varchar(32) comment '电话',
     email varchar(32) comment '邮箱',
+#     school
     status char(1) default '0' comment '账号状态（0正常、1停用）',
     del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
     last_login_ip varchar(128) default '' comment '最后登录IP',
@@ -73,7 +74,9 @@ insert into t_perm values (null, 'user:password', '/user/password', 2, '0', '0',
 insert into t_perm values (null, 'system:role:options', '/system/role/options', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question:list', '/question/list', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question:tag:list', '/question/tag/list', 2, '0', '0', now(), 1001, '小辉创建的');
-# insert into t_perm values (null, 'question:', '/question/**', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'school:search', '/school/search', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'school:list', '/school/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:school', '/user/school', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -108,6 +111,9 @@ insert into t_role_perm values (null, 1, 21);
 insert into t_role_perm values (null, 1, 22);
 insert into t_role_perm values (null, 2, 23);
 insert into t_role_perm values (null, 2, 24);
+insert into t_role_perm values (null, 2, 25);
+insert into t_role_perm values (null, 2, 26);
+insert into t_role_perm values (null, 2, 27);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -404,4 +410,18 @@ insert into t_question_option values (6, 2, 'Brendan Eich', FALSE);
 insert into t_question_option values (7, 2, 'Dennis Ritchie', FALSE);
 insert into t_question_option values (8, 2, 'James Gosling', FALSE);
 
+drop table if exists t_school;
+create table t_school (
+    id bigint not null primary key comment '学校ID',
+    name varchar(64) not null comment '学校名',
+    level int default 0 comment '排序',
+    type varchar(16) comment '类型',
+    alpha varchar(2) comment '首字母'
+) engine = InnoDB charset = utf8mb4 comment '学校表';
+
+drop table if exists t_user_school;
+create table t_user_school (
+    user_id bigint not null primary key comment '用户ID',
+    school_id bigint not null comment '学校ID'
+) engine = InnoDB charset = utf8mb4 comment '用户学校表';
 

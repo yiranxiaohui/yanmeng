@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { getQuestionTagList } from '@/api/question/question';
-import type { Tag } from '@/api/question/types';
+import type { Tag, ViewCss } from '@/api/question/types';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 
 const tagList = ref([] as Tag[])
 const tagId = ref('')
-const current = ref(0);
+const index = ref(0)
+const style = ref([] as ViewCss[])
 
 const toExec = () => {
     uni.navigateTo({
@@ -16,33 +17,39 @@ const toExec = () => {
 }
 
 const select = (index : number) => {
-    console.log(index)
+    init();
     tagId.value = tagList.value.at(index)?.id as string;
+    style.value[index].backgroundColor = '#1fc757';
+    style.value[index].borderRadius = '10px';
 }
 
-const sectionChange = (index : number) => {
-    current.value = index
-}
-
-onShow((res) => {
+onShow(() => {
     getQuestionTagList()
         .then((res) => {
-            // console.log(res);
             tagList.value = res as Tag[];
             tagId.value = tagList.value.at(0)?.id as string;
-            console.log(tagId.value)
+            init();
+            style.value[index.value].backgroundColor = '#1fc757';
+            style.value[index.value].borderRadius = '10px';
         })
 })
+
+const init = () => {
+    style.value = []
+    tagList.value.forEach(i => {
+        style.value.push({backgroundColor: '#ffffff'} as ViewCss)
+    })
+}
+
 </script>
 
 <template>
     <view class="body">
         <view class="head">
-            <view class="scroll">
-                <view @click="select(index)" v-for="(item, index) in tagList">
+            <view class="scroll" scroll-x="true">
+                <view :style="style[index]" @click="select(index)" v-for="(item, index) in tagList">
                     <view class="text">
-                        <up-text class="world" :text="item.name" wordWrap="break-word" align="center"></up-text>
-                        <!-- <up-text text="1231" align="center"></up-text> -->
+                        <text class="world">{{item.name}}</text>
                     </view>
                 </view>
             </view>
@@ -78,12 +85,14 @@ onShow((res) => {
             align-items: center;
             .text {
                 display: flex;
-                flex-direction: column;
-                width: 120px;
+                margin-left: 3%;
+                margin-right: 3%;
+                padding: 7px;
+                border-radius: 10px;
                 justify-content: center;
-                align-items: center;
+                // background-color: #2399c7;
                 .world {
-                    
+                    white-space: nowrap;
                 }
             }
         }
@@ -91,7 +100,7 @@ onShow((res) => {
     .content {
         width: 80%;
         height: 80%;
-        background-color: #fff;
+        //background-color: #fff;
         .exec{
             display: flex;
             justify-content: center;
@@ -99,6 +108,7 @@ onShow((res) => {
             height: 100px;
             width: 100px;
             background-color: #2399c7;
+            border-radius: 20px;
         }
     }
 }

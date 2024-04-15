@@ -1,0 +1,18 @@
+package com.yanmeng.common.base.service.impl;
+
+import com.mybatisflex.spring.service.impl.ServiceImpl;
+import com.yanmeng.common.domain.entity.TSchool;
+import com.yanmeng.common.mapper.SchoolMapper;
+import com.yanmeng.common.base.service.SchoolBaseService;
+import org.springframework.stereotype.Service;
+
+/**
+ * 学校表 服务层实现。
+ *
+ * @author admin
+ * @since 2024-04-15
+ */
+@Service
+public class SchoolBaseServiceImpl extends ServiceImpl<SchoolMapper, TSchool> implements SchoolBaseService {
+
+}

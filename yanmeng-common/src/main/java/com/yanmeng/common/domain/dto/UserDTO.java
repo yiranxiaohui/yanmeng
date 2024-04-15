@@ -47,13 +47,13 @@ public class UserDTO {
      */
     private String email;
 
-    /**
-     * 账号状态（0正常、1停用）
-     */
-    private String status;
-
-    /**
-     * 角色
-     */
-    private String role;
+//    /**
+//     * 账号状态（0正常、1停用）
+//     */
+//    private String status;
+//
+//    /**
+//     * 角色
+//     */
+//    private String role;
 }

@@ -11,7 +11,8 @@ export type Option = {
 
 export type ViewCss = {
     backgroundColor: string,
-    color: string
+    color: string,
+    borderRadius: string
 }
 
 export type Tag = {

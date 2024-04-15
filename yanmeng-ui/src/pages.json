@@ -106,6 +106,13 @@
 			"style": {
 				"navigationBarTitleText": "刷题"
 			}
+		},
+		{
+			"path": "pages/school/list",
+			"style": {
+				"navigationBarTitleText": "学校列表",
+				"navigationStyle": "custom"
+			}
 		}
 	],
 	"tabBar": {

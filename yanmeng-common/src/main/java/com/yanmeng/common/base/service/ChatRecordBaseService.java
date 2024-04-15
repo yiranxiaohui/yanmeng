@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TChatRecord;
  *  服务层。
  *
  * @author admin
- * @since 2024-04-14
+ * @since 2024-04-15
  */
 public interface ChatRecordBaseService extends IService<TChatRecord> {
 

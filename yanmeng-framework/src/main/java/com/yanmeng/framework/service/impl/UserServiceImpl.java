@@ -2,17 +2,19 @@ package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.base.service.RoleBaseService;
-import com.yanmeng.common.base.service.UserBaseService;
-import com.yanmeng.common.base.service.UserRoleBaseService;
+import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
+import com.yanmeng.common.domain.dto.UserInfo;
+import com.yanmeng.common.domain.entity.TSchool;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.common.utils.PasswordUtils;
 import com.yanmeng.common.domain.entity.TRole;
 import com.yanmeng.common.domain.entity.TUser;
+import com.yanmeng.framework.service.SchoolService;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.common.domain.entity.TUserRole;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +40,7 @@ public class UserServiceImpl implements UserService {
     private final MinioConfiguration minioConfig;
     private final UserRoleBaseService userRoleBaseService;
     private final RoleBaseService roleBaseService;
+    private final SchoolService schoolService;
 
     @Override
     public void setUserAavtar(TUser user) {
@@ -46,12 +49,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public TUser getUserInfo(Long userId) {
+    public UserInfo getUserInfo(Long userId) {
         if(null == userId) throw new GlobalException(Status.USERPARAMERROR);
         TUser user = userBaseService.getById(userId);
         if(null == user) throw new GlobalException(Status.USERNOTFOUND);
-//        setUserAavtar(user);
-        return user;
+        String schoolName = schoolService.getSchoolNameByUserId(userId);
+        return ObjectUtils.toUserInfo(user, schoolName);
     }
 
     @Override
@@ -75,8 +78,8 @@ public class UserServiceImpl implements UserService {
                     .avatar(i.getAvatar())
                     .phone(i.getPhone())
                     .email(i.getEmail())
-                    .status(i.getStatus())
-                    .role(role.getCode())
+//                    .status(i.getStatus())
+//                    .role(role.getCode())
                     .build();
             userDTOList.add(userDTO);
         });
@@ -93,7 +96,7 @@ public class UserServiceImpl implements UserService {
                 .avatar(userDTO.getAvatar())
                 .phone(userDTO.getPhone())
                 .email(userDTO.getEmail())
-                .status(userDTO.getStatus())
+//                .status(userDTO.getStatus())
                 .build();
         boolean update = userBaseService.updateById(user);
         if(!update) throw new GlobalException(Status.USERINFOUPDATEERROR);
@@ -139,4 +142,10 @@ public class UserServiceImpl implements UserService {
             throw new GlobalException(Status.USERPASSWORDUPDATEERROR);
         }
     }
+
+    @Override
+    public void updateUserSchoolByUserId(Long userId, Long schoolId) {
+        schoolService.updateUserSchool(userId, schoolId);
+    }
+
 }

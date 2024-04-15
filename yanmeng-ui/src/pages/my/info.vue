@@ -15,7 +15,7 @@ const list = ref([
 const pre = ref([
 	{name: 'nickname', value: '姓名'},
 	{name: 'sex', value: '性别'},
-    {name: 'phone', value: '手机号'}
+    {name: 'phone', value: '手机号'},
 ]);
 const modelShow = ref(false)
 const modelContent = ref('确认退出？')
@@ -25,8 +25,6 @@ onShow(() => {
         .then((data) => {
             user.value = data as User;
         })
-	// if(user.value.sex === '0') user.value.sex = '女';
-	// else user.value.sex = '男';
 })
 
 const selectClick = (index: { name: string; }) => {
@@ -43,6 +41,12 @@ const selectClick = (index: { name: string; }) => {
         });
     }
 }
+const setSchool = () => {
+    uni.navigateTo({
+        url: '/pages/school/list?userId='+user.value.userId
+    })
+}
+
 const modelConfirm = () => {
     logout()
 }
@@ -54,6 +58,7 @@ const modelConfirm = () => {
     </view>
     <view class="u-flex-around u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30">
         <u-cell v-for="(item) in pre" :title="item.value" :value="user[item.name]" :isLink="true" arrow-direction="right"></u-cell>
+        <u-cell @click="setSchool" title="学校" :value="user.school" :isLink="true" arrow-direction="right"></u-cell>
     </view>
     <view class="u-flex u-flex-direction u-flex-around u-p-l-30 u-p-r-30 u-p-b-30">
         <up-button type="error" :plain="true" text="退出登录" @click="modelShow = true"></up-button>

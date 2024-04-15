@@ -1,8 +1,10 @@
 package com.yanmeng.common.utils;
 
 import com.yanmeng.common.domain.dto.Question;
+import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.common.domain.entity.TQuestion;
 import com.yanmeng.common.domain.entity.TQuestionOption;
+import com.yanmeng.common.domain.entity.TUser;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -27,6 +29,24 @@ public class ObjectUtils {
         return Question.Option.builder()
                 .content(tQuestionOption.getContent())
                 .isCorrect(tQuestionOption.getIsCorrect())
+                .build();
+    }
+
+    public static UserInfo toUserInfo(TUser tUser, String school){
+        UserInfo userInfo = toUserInfo(tUser);
+        userInfo.setSchool(school);
+        return userInfo;
+    }
+
+    public static UserInfo toUserInfo(TUser tUser){
+        return UserInfo.builder()
+                .userId(tUser.getId())
+                .username(tUser.getUsername())
+                .nickname(tUser.getNickname())
+                .avatar(tUser.getAvatar())
+                .sex(tUser.getSex())
+                .email(tUser.getEmail())
+                .phone(tUser.getPhone())
                 .build();
     }
 

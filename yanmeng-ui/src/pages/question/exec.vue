@@ -35,12 +35,10 @@ const select = (index : number) => {
         }
     })
     selectIndex.value = index;
-    // console.log(selectIndex.value, index)
     isSelect.value = true;
 }
 
 const next = () => {
-    // console.log(size.value)
     if(page.value < size.value){
         page.value++;
         init();
@@ -64,7 +62,6 @@ const init = () => {
 }
 
 onLoad((res) => {
-    console.log(res?.tagId);
     tagId.value = res?.tagId;
 })
 

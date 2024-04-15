@@ -35,7 +35,7 @@ public class ChatController {
     private final ChatService chatService;
 
     @GetMapping("/quiz")
-    public void getChatSocketMessage(@RequestParam("q") String q){
+    public Result<String> getChatSocketMessage(@RequestParam("q") String q){
         Long userId = (Long) request.getAttribute("userId");
         String reply = gptService.chat(q);
         WebSocket.sendMessage(""+userId, "START");
@@ -44,6 +44,7 @@ public class ChatController {
 //        WebSocket.sendMessage(""+userId, "在干嘛！");
 //        WebSocket.sendMessage(""+userId, "别回我！");
         WebSocket.sendMessage(""+userId, "END");
+        return Result.ok();
     }
 
     @GetMapping("/sse")

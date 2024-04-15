@@ -2,6 +2,7 @@ package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
+import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.common.domain.entity.TUser;
 
 import java.util.List;
@@ -15,7 +16,7 @@ import java.util.Map;
  */
 public interface UserService {
     void setUserAavtar(TUser user);
-    TUser getUserInfo(Long userId);
+    UserInfo getUserInfo(Long userId);
 
     TUser getUserInfoByUsername(String username);
 
@@ -32,4 +33,6 @@ public interface UserService {
     PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords);
 
     void updateUserPasswordByUserId(TUser user);
+
+    void updateUserSchoolByUserId(Long userId, Long schoolId);
 }

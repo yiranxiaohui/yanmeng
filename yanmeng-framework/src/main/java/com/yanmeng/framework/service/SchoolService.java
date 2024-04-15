@@ -1,0 +1,19 @@
+package com.yanmeng.framework.service;
+
+import com.yanmeng.common.domain.dto.School;
+import com.yanmeng.common.domain.entity.TSchool;
+
+import java.util.List;
+
+public interface SchoolService {
+
+    String getSchoolNameByUserId(Long userId);
+
+    List<School> getSchoolNameByKeyword(String keyword);
+
+    List<School> getSchoolList();
+
+    TSchool getSchoolBySchoolId(Long schoolId);
+
+    void updateUserSchool(Long userId, Long schoolId);
+}

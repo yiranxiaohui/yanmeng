@@ -28,3 +28,13 @@ export const getUserAvatar = (): Promise<any> => {
 		});
 	})
 }
+
+export const setUserSchoolBySchoolId = (schoolId: string) => {
+    return request({
+        url: '/user/school',
+        method: 'PUT',
+		data: {
+			'schoolId': schoolId
+		}
+    })
+}

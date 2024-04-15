@@ -10,6 +10,7 @@ const avatar = ref('');
 const message = ref('');
 const buttonShow = ref(false);
 const anchor = ref(0);
+
 onShow(() => {
     const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     avatar.value = authInfo.avatar;
@@ -31,12 +32,13 @@ const send = () => {
     });
     socketTask.onOpen(function (res) {
         sendMessage(message.value);
-        console.log("WebSocket连接已打开！");
+        // console.log("WebSocket连接已打开！");
     })
     socketTask.onMessage(function (res) {
         if(res.data === 'END'){
             anchor.value = data.value.length - 1;
             socketTask.close({});
+            message.value = '';
         }else if(res.data === 'START'){
             data.value[data.value.length - 1].reply = '';
         }else{

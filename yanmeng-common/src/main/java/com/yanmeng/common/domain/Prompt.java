@@ -1,7 +1,9 @@
 package com.yanmeng.common.domain;
 
+import lombok.Getter;
 import lombok.ToString;
 
+@Getter
 @ToString
 public enum Prompt {
 
@@ -26,7 +28,4 @@ public enum Prompt {
         this.prompt = prompt;
     }
 
-    public String getPrompt() {
-        return prompt;
-    }
 }

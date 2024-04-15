@@ -4,6 +4,7 @@ import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
+import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.common.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * DATETIME: 2023/12/1 20:35
@@ -25,9 +27,9 @@ public class UserController {
     private final UserService userService;
     private final HttpServletRequest request;
     @GetMapping("/info")
-    public Result<TUser> getUserInfo(){
+    public Result<UserInfo> getUserInfo(){
         Long userId = (Long) request.getAttribute("userId");
-        TUser userInfo = userService.getUserInfo(userId);
+        UserInfo userInfo = userService.getUserInfo(userId);
         return Result.ok(Status.USERINFOSEARCHSUCCESS.getMsg(), userInfo);
     }
 
@@ -53,6 +55,14 @@ public class UserController {
     @PatchMapping("/password")
     public Result<String> updateUserPassword(@RequestParam("userId") Long userId, @RequestParam("password") String password){
         userService.updateUserPasswordByUserId(TUser.builder().id(userId).password(password).build());
+        return Result.ok(Status.UPDATESUCCESS);
+    }
+
+    @PutMapping("/school")
+    public Result<String> updateUserSchool(@RequestBody Map<String, Long> map){
+        Long userId = (Long) request.getAttribute("userId");
+        Long schoolId = map.get("schoolId");
+        userService.updateUserSchoolByUserId(userId, schoolId);
         return Result.ok(Status.UPDATESUCCESS);
     }
 }

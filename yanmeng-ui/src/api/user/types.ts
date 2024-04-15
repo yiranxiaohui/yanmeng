@@ -7,4 +7,5 @@ export type User = {
     avatar: string;
     phone: string;
     email: string;
+    school: string;
 };
