@@ -73,7 +73,7 @@ onShow(() => {
   </view>
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
 page{
   background-color: #ededed;
 }

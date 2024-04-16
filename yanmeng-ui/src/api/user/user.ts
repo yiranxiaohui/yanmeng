@@ -1,31 +1,9 @@
-import { Server } from "@/config/server";
-import type { MyResult } from "@/types/request";
 import request from "@/utils/request";
 
-export const getUserInfo = () => {
-	return request({
+export const getUserInfo = async () => {
+	return await request({
 		url: '/user/info',
 		method: 'GET',
-	})
-}
-
-export const getUserAvatar = (): Promise<any> => {
-	return new Promise((resolve, reject) => {
-		uni.request({
-			header: {
-				'Authorization': 'Bearer ' + uni.getStorageSync('token')
-			},
-			url: Server + '/user/avatar',
-			method: 'GET',
-			success: (res) => {
-                const myResult: MyResult = res.data as MyResult;
-                resolve(myResult.data);
-			},
-			fail: (err) => {
-				console.error(err);
-				reject(err);
-			}
-		});
 	})
 }
 
@@ -37,4 +15,24 @@ export const setUserSchoolBySchoolId = (schoolId: string) => {
 			'schoolId': schoolId
 		}
     })
+}
+
+export const setUserSex = (sex: string) => {
+	return request({
+		url: '/user/sex',
+		method: 'PUT',
+		data: {
+			'sex': sex
+		}
+	})
+}
+
+export const setNickname = (nickname: string) => {
+	return request({
+		url: '/user/nickname',
+		method: 'PUT',
+		data: {
+			'nickname': nickname
+		}
+	})
 }

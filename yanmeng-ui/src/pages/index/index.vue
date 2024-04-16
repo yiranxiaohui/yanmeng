@@ -42,7 +42,7 @@ const listSwiper = ref([
 const keyword = ref('要看瀑布挂前川')
 const baseList = ref([
 	{ url: '/pages/rese/rese', name: 'photo', title: '招生信息' },
-	{ url: '/pages/rese/rese', name: 'lock', title: '院校信息' },
+	{ url: '/pages/school/index', name: 'lock', title: '院校信息' },
 	{ url: '/pages/rese/rese', name: 'file-text', title: '报名信息' },
 	{ url: '/pages/rese/rese', name: 'bookmark', title: '自习室' },
 	{ url: '/pages/question/index', name: 'edit-pen', title: '刷题' },

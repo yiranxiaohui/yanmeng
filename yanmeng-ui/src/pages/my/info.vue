@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { getUserInfo } from "@/api/user/user";
+import { getUserInfo, setUserSex } from "@/api/user/user";
 import type { User } from "@/api/user/types";
 import { onShow } from "@dcloudio/uni-app";
 import { uploadAvatar } from '@/api/upload/upload';
@@ -12,20 +12,28 @@ const list = ref([
     {name: '拍照'},
     {name: '从相册选择'},
 ])
+const sexList = ref([
+    {name: '男'},
+    {name: '女'}
+])
 const pre = ref([
 	{name: 'nickname', value: '姓名'},
-	{name: 'sex', value: '性别'},
-    {name: 'phone', value: '手机号'},
 ]);
 const modelShow = ref(false)
 const modelContent = ref('确认退出？')
+const sexShow = ref(false)
+
 onShow(() => {
-	console.log('info页面加载-->');
+    init()
+})
+
+const init = () => {
     getUserInfo()
         .then((data) => {
             user.value = data as User;
         })
-})
+    sexShow.value = false;
+}
 
 const selectClick = (index: { name: string; }) => {
     if(index.name === list.value[1].name){
@@ -47,8 +55,24 @@ const setSchool = () => {
     })
 }
 
+const showSex = () => {
+    sexShow.value = true;
+}
+const selectSex = (sex : {name: string}) => {
+    setUserSex(sex.name)
+        .then(() => {
+            init()
+        })
+}
+
 const modelConfirm = () => {
     logout()
+}
+
+const toEdit = (index : number) => {
+    uni.navigateTo({
+        url: '/pages/my/edit?index='+index
+    })
 }
 </script>
 
@@ -57,7 +81,9 @@ const modelConfirm = () => {
         <u-avatar :src="user.avatar" :size="80" @click="sheetShow=true"></u-avatar>
     </view>
     <view class="u-flex-around u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30">
-        <u-cell v-for="(item) in pre" :title="item.value" :value="user[item.name]" :isLink="true" arrow-direction="right"></u-cell>
+        <u-cell @click="toEdit(0)" title="昵称" :value="user.nickname" :isLink="true" arrow-direction="right"></u-cell>
+        <u-cell @click="toEdit(1)" title="手机号" :value="user.phone" :isLink="true" arrow-direction="right"></u-cell>
+        <u-cell @click="showSex" title="性别" :value="user.sex" :isLink="true" arrow-direction="right"></u-cell>
         <u-cell @click="setSchool" title="学校" :value="user.school" :isLink="true" arrow-direction="right"></u-cell>
     </view>
     <view class="u-flex u-flex-direction u-flex-around u-p-l-30 u-p-r-30 u-p-b-30">
@@ -75,9 +101,10 @@ const modelConfirm = () => {
             <view class="u-flex u-flex-around">{{ modelContent }}</view>
         </u-modal>
 	</view>
+    <up-action-sheet @select="selectSex" :actions="sexList" :show="sexShow" :closeOnClickOverlay="true" @close="sexShow = false"></up-action-sheet>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
 page{
   background-color: #ededed;
 }

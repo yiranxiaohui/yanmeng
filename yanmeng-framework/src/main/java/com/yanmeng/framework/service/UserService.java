@@ -35,4 +35,8 @@ public interface UserService {
     void updateUserPasswordByUserId(TUser user);
 
     void updateUserSchoolByUserId(Long userId, Long schoolId);
+
+    void updateUserSexByUserId(UserInfo userInfo);
+
+    void updateUserNickNameByUserId(UserInfo userInfo);
 }

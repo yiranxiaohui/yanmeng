@@ -113,6 +113,19 @@
 				"navigationBarTitleText": "学校列表",
 				"navigationStyle": "custom"
 			}
+		},
+		{
+			"path": "pages/my/edit",
+			"style": {
+				"navigationBarTitleText": "修改",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/school/index",
+			"style": {
+				"navigationBarTitleText": "院校信息"
+			}
 		}
 	],
 	"tabBar": {

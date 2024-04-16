@@ -65,4 +65,20 @@ public class UserController {
         userService.updateUserSchoolByUserId(userId, schoolId);
         return Result.ok(Status.UPDATESUCCESS);
     }
+
+    @PutMapping("/sex")
+    public Result<String> updateUserSex(@RequestBody UserInfo userInfo){
+        Long userId = (Long) request.getAttribute("userId");
+        userInfo.setUserId(userId);
+        userService.updateUserSexByUserId(userInfo);
+        return Result.ok(Status.UPDATESUCCESS);
+    }
+
+    @PutMapping("/nickname")
+    public Result<String> updateUserNickname(@RequestBody UserInfo userInfo){
+        Long userId = (Long) request.getAttribute("userId");
+        userInfo.setUserId(userId);
+        userService.updateUserNickNameByUserId(userInfo);
+        return Result.ok(Status.UPDATESUCCESS);
+    }
 }

@@ -144,8 +144,23 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public void updateUserSchoolByUserId(Long userId, Long schoolId) {
         schoolService.updateUserSchool(userId, schoolId);
+    }
+
+    @Override
+    @Transactional
+    public void updateUserSexByUserId(UserInfo userInfo) {
+        boolean update = userBaseService.updateById(ObjectUtils.toTUser(userInfo));
+        if(!update) throw new GlobalException(Status.UPDATEERROR);
+    }
+
+    @Override
+    @Transactional
+    public void updateUserNickNameByUserId(UserInfo userInfo) {
+        boolean update = userBaseService.updateById(ObjectUtils.toTUser(userInfo));
+        if(!update) throw new GlobalException(Status.UPDATEERROR);
     }
 
 }

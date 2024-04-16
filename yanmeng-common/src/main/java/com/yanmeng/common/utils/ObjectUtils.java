@@ -50,4 +50,16 @@ public class ObjectUtils {
                 .build();
     }
 
+    public static TUser toTUser(UserInfo userInfo){
+        return TUser.builder()
+                .id(userInfo.getUserId())
+                .avatar(userInfo.getAvatar())
+                .sex(userInfo.getSex())
+                .phone(userInfo.getPhone())
+                .email(userInfo.getEmail())
+                .nickname(userInfo.getNickname())
+                .username(userInfo.getUsername())
+                .build();
+    }
+
 }
