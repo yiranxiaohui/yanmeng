@@ -23,9 +23,15 @@ import java.util.List;
 public class QuestionController {
     private final QuestionService questionService;
 
+//    @GetMapping("/list")
+//    public Result<List<Question>> getQuestionList(@RequestParam("tagId") Long tagId){
+//        List<Question> questionList = questionService.getQuestionListByTagId(tagId);
+//        return Result.ok(Status.SUCCESS, questionList);
+//    }
+
     @GetMapping("/list")
-    public Result<List<Question>> getQuestionList(@RequestParam("tagId") Long tagId){
-        List<Question> questionList = questionService.getQuestionListByTagId(tagId);
+    public Result<List<Question>> getQuestionList(@RequestParam("subjectId") Long subjectId){
+        List<Question> questionList = questionService.getQuestionListBySubjectId(subjectId);
         return Result.ok(Status.SUCCESS, questionList);
     }
 

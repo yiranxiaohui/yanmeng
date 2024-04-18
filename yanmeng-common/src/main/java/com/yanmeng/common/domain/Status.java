@@ -37,7 +37,8 @@ public enum Status {
     TOKENBUILDERROR(520, "Token生成错误"),
     ARTICLEEDITERROR(530, "文章修改失败"),
     USERINFOUPDATEERROR(531, "用户信息修改失败"),
-    USERPASSWORDUPDATEERROR(532, "用户密码修改失败");
+    USERPASSWORDUPDATEERROR(532, "用户密码修改失败"),
+    SUBJECTNOTFOUND(5000, "你没有权限访问该题单");
 
 
     private final Integer code;

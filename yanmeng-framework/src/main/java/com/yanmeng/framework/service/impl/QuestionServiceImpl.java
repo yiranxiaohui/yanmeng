@@ -1,17 +1,13 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.base.service.QuestionBaseService;
-import com.yanmeng.common.base.service.QuestionOptionBaseService;
-import com.yanmeng.common.base.service.TagBaseService;
-import com.yanmeng.common.base.service.TagQuestionBaseService;
+import com.yanmeng.common.base.service.*;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Question;
-import com.yanmeng.common.domain.entity.TTag;
-import com.yanmeng.common.domain.entity.TTagQuestion;
+import com.yanmeng.common.domain.entity.*;
+import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.framework.service.QuestionService;
-import com.yanmeng.common.domain.entity.TQuestion;
-import com.yanmeng.common.domain.entity.TQuestionOption;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -30,6 +26,7 @@ public class QuestionServiceImpl implements QuestionService {
     private final QuestionOptionBaseService questionOptionBaseService;
     private final TagQuestionBaseService tagQuestionBaseService;
     private final TagBaseService tagBaseService;
+    private final SubjectQuestionBaseService subjectQuestionBaseService;
 
     @Override
     public List<Question> getQuestionList() {
@@ -64,5 +61,19 @@ public class QuestionServiceImpl implements QuestionService {
             return tTags;
         }
         return null;
+    }
+
+    @Override
+    public List<Question> getQuestionListBySubjectId(Long subjectId) {
+        List<Question> questionList = new ArrayList<>();
+        List<TSubjectQuestion> list = subjectQuestionBaseService.list(new QueryWrapper().eq("subject_id", subjectId));
+        List<Long> questionIdList = list.stream().map(TSubjectQuestion::getQuestionId).collect(Collectors.toList());
+        if(CollectionUtils.isEmpty(questionIdList)) throw new GlobalException(Status.SUBJECTNOTFOUND);
+        List<TQuestion> tQuestionList = questionBaseService.listByIds(questionIdList);
+        tQuestionList.forEach(i -> {
+            List<TQuestionOption> tQuestionOptionList = questionOptionBaseService.list(new QueryWrapper().eq("question_id", i.getId()));
+            questionList.add(ObjectUtils.toQuestion(i, tQuestionOptionList));
+        });
+        return questionList;
     }
 }

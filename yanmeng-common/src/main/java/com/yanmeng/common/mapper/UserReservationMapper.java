@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserReservation;
  * 用户预约记录表 映射层。
  *
  * @author admin
- * @since 2024-04-15
+ * @since 2024-04-16
  */
 public interface UserReservationMapper extends BaseMapper<TUserReservation> {
 

@@ -7,7 +7,7 @@ const loginData = ref({} as Login);
 const submit = () => {
     login(loginData.value)
         .then((data) => {
-            console.log(data);
+            // console.log(data);
             uni.setStorageSync('token', data as LoginResult);
             getAuthInfo()
                 .then((data) => {

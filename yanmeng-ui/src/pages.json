@@ -126,6 +126,18 @@
 			"style": {
 				"navigationBarTitleText": "院校信息"
 			}
+		},
+		{
+			"path": "pages/subject/list",
+			"style": {
+				"navigationBarTitleText": "题单列表"
+			}
+		},
+		{
+			"path": "pages/school/recommend",
+			"style": {
+				"navigationBarTitleText": "院校推荐"
+			}
 		}
 	],
 	"tabBar": {

@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TRolePerm;
  * 角色权限表 映射层。
  *
  * @author admin
- * @since 2024-04-15
+ * @since 2024-04-16
  */
 public interface RolePermMapper extends BaseMapper<TRolePerm> {
 

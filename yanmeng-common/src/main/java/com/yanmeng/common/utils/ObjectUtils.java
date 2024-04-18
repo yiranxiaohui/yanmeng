@@ -1,9 +1,11 @@
 package com.yanmeng.common.utils;
 
 import com.yanmeng.common.domain.dto.Question;
+import com.yanmeng.common.domain.dto.Subject;
 import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.common.domain.entity.TQuestion;
 import com.yanmeng.common.domain.entity.TQuestionOption;
+import com.yanmeng.common.domain.entity.TSubject;
 import com.yanmeng.common.domain.entity.TUser;
 import lombok.Data;
 
@@ -62,4 +64,10 @@ public class ObjectUtils {
                 .build();
     }
 
+    public static Subject toSubject(TSubject i) {
+        return Subject.builder()
+                .id(i.getId())
+                .name(i.getName())
+                .build();
+    }
 }

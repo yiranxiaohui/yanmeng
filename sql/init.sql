@@ -79,6 +79,8 @@ insert into t_perm values (null, 'school:list', '/school/list', 2, '0', '0', now
 insert into t_perm values (null, 'user:school', '/user/school', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:sex', '/user/sex', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:nickname', '/user/nickname', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'subject:list', '/subject/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'subject', '/subject', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -118,6 +120,8 @@ insert into t_role_perm values (null, 2, 26);
 insert into t_role_perm values (null, 2, 27);
 insert into t_role_perm values (null, 2, 28);
 insert into t_role_perm values (null, 2, 29);
+insert into t_role_perm values (null, 2, 30);
+insert into t_role_perm values (null, 2, 31);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -370,6 +374,20 @@ create table t_question (
 
 insert into t_question values (1, '世界上最大的洲是什么？', now(), now());
 insert into t_question values (2, '计算机编程语言Python的创始人是谁', now(), now());
+
+drop table if exists t_subject;
+create table t_subject (
+    id bigint not null primary key comment '题单ID',
+    name varchar(64) not null comment '题单名',
+    level int not null comment '级别',
+    parent_id bigint comment '父题单ID'
+) engine = InnoDB charset = utf8mb4 comment '题单表';
+
+drop table if exists t_subject_question;
+create table t_subject_question (
+    subject_id bigint not null comment '题单ID',
+    question_id bigint not null comment '问题ID'
+) engine = InnoDB charset = utf8mb4 comment '题单问题表';
 
 drop table if exists t_tag;
 create table t_tag (

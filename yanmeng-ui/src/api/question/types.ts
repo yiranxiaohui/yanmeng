@@ -19,3 +19,12 @@ export type Tag = {
     id: string,
     name: string
 }
+
+export type Subject = {
+    id: string,
+    name: string,
+    isShow: boolean,
+    child: Subject[]
+}
+
+// export type 

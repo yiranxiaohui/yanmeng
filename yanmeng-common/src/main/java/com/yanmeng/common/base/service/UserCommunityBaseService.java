@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserCommunity;
  * 用户社区表 服务层。
  *
  * @author admin
- * @since 2024-04-15
+ * @since 2024-04-16
  */
 public interface UserCommunityBaseService extends IService<TUserCommunity> {
 

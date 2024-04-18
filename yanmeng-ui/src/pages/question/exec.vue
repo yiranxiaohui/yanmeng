@@ -2,8 +2,9 @@
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { getQuestionList } from '@/api/question/question'
 import { ref } from 'vue';
-import type { Option, Question, ViewCss } from '@/api/question/types';
+import type { Option, Question, Subject, ViewCss } from '@/api/question/types';
 
+const isLoading = ref(true)
 const question = ref([] as Question[]);
 const page = ref(1)
 const optionText = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -13,11 +14,18 @@ const isSelect = ref(false)
 const selectIndex = ref(0)
 const size = ref(0)
 const tagId = ref('')
+const subjectId = ref('')
+
+onLoad((msg) => {
+    // console.log(msg);
+    subjectId.value = (msg as unknown as Subject)?.id;
+})
 
 onShow(() => {
-    getQuestionList(tagId.value).then((res) => {
+    getQuestionList(subjectId.value).then((res) => {
         question.value = res as Question[];
         size.value = question.value.length;
+        isLoading.value = false;
         init();
     })
 })
@@ -70,6 +78,7 @@ onLoad((res) => {
 
 <template>
     <view class="body">
+        <up-loading-page :loading="isLoading"></up-loading-page>
         <view class="head">
             <view>
                 <up-text :text="page + '/' + size "></up-text>
@@ -82,9 +91,9 @@ onLoad((res) => {
             </view>
             <view @click="select(index)" class="option" :style="style[index]" v-for="(item, index) in question.at(page - 1)?.optionList" :key="index">
                 <view class="left">
-                    <up-icon v-if="isSelect && item.isCorrect" v-show="item.isCorrect"  size="25" class="choice" labelPos="right" name="checkmark-circle-fill" :color="style.at(index)?.color"></up-icon>
-                    <up-icon v-else-if="isSelect && selectIndex === index" class="choice" size="25"  labelPos="right" name="close-circle-fill" :color="style.at(index)?.color"></up-icon>
-                    <up-text v-else class="choice" align="center" :text="optionText[index]" :color="style.at(index)?.color"></up-text>    
+                    <up-icon class="choice" v-if="isSelect && item.isCorrect" v-show="item.isCorrect"  size="20" labelPos="right" name="checkmark-circle-fill" :color="style.at(index)?.color"></up-icon>
+                    <up-icon class="choice" v-else-if="isSelect && selectIndex === index" size="20"  labelPos="right" name="close-circle-fill" :color="style.at(index)?.color"></up-icon>
+                    <up-text class="choice" v-else align="center" :text="optionText[index]" :color="style.at(index)?.color"></up-text>    
                 </view>
                 <up-text class="choice" type="info" align="center" text="|" :color="style.at(index)?.color"></up-text>
                 <up-text class="text" align="left" :text="item.content" :color="style.at(index)?.color"></up-text>
@@ -127,6 +136,12 @@ onLoad((res) => {
             border-radius: 10px;
             .left{
                 width: 10%;
+                align-items: center;
+                display: flex;
+                .choice {
+                    // align-items: center;
+                    // justify-content: center;
+                }
             }
             
             .text{

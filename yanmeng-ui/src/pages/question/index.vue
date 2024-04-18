@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { getQuestionTagList } from '@/api/question/question';
-import type { Tag, ViewCss } from '@/api/question/types';
+import { getQuestionTagList, getSubjectList } from '@/api/question/question';
+import type { Subject, Tag, ViewCss } from '@/api/question/types';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 
 const tagList = ref([] as Tag[])
 const tagId = ref('')
+const subjectId = ref('')
 const index = ref(0)
 const style = ref([] as ViewCss[])
+const subjectList = ref([] as Subject[])
 
-const toExec = () => {
+const toExec = (item : Subject) => {
     uni.navigateTo({
-        url: '/pages/question/exec?tagId=' + tagId.value
+        url: '/pages/subject/list?subjectId=' + item.id
     })
 }
 
@@ -32,6 +34,10 @@ onShow(() => {
             style.value[index.value].backgroundColor = '#1fc757';
             style.value[index.value].borderRadius = '10px';
         })
+    getSubjectList()
+        .then((res) => {
+            subjectList.value = res as Subject[];
+        })
 })
 
 const init = () => {
@@ -45,7 +51,7 @@ const init = () => {
 
 <template>
     <view class="body">
-        <view class="head">
+        <!-- <view class="head">
             <view class="scroll" scroll-x="true">
                 <view :style="style[index]" @click="select(index)" v-for="(item, index) in tagList">
                     <view class="text">
@@ -56,17 +62,22 @@ const init = () => {
             <view class="" style="background-color: #fafafa;">
                 <up-icon name="list-dot" size="30"></up-icon>
             </view>
-        </view>
+        </view> -->
         <view class="content">
-            <view class="exec" @click="toExec">
-                <up-text text="刷题" align="center"></up-text>
+            <view class="exec" @click="toExec(item)" v-for="(item, index) in subjectList">
+                <up-text class="text" :text="item.name" align="center"></up-text>
             </view>
         </view>
     </view>
 </template>
 
 <style scoped lang="scss">
+page{
+    background-color: rgba(23, 120, 145, 0.479);
+    height: 100%;
+}
 .body {
+    padding: 3%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -109,6 +120,11 @@ const init = () => {
             width: 100px;
             background-color: #2399c7;
             border-radius: 20px;
+            .text {
+                // justify-content: center;
+                // align-items: center;
+                padding: 10%;
+            }
         }
     }
 }

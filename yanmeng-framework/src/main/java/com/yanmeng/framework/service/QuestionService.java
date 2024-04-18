@@ -11,4 +11,6 @@ public interface QuestionService {
     List<Question> getQuestionListByTagId(Long tagId);
 
     List<TTag> getTagList();
+
+    List<Question> getQuestionListBySubjectId(Long subjectId);
 }
