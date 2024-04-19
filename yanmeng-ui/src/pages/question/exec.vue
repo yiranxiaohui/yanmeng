@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { onLoad, onShow } from '@dcloudio/uni-app';
-import { getQuestionList } from '@/api/question/question'
+import { getQuestionList, saveQuestionError } from '@/api/question/question'
 import { ref } from 'vue';
-import type { Option, Question, Subject, ViewCss } from '@/api/question/types';
+import type { Error, Option, Question, Subject, ViewCss } from '@/api/question/types';
 
 const isLoading = ref(true)
 const question = ref([] as Question[]);
@@ -34,7 +34,9 @@ const select = (index : number) => {
     if(isSelect.value) return;
     if(!optionData.value.at(index)?.isCorrect){
         style.value[index].backgroundColor = 'rgba(247, 167, 167, 0.39)'
-        style.value[index].color = 'red'
+        style.value[index].color = 'red';
+        console.log(question.value[page.value - 1].id, optionData.value[index].id)
+        saveQuestionError(question.value[page.value - 1].id, optionData.value[index].id)
     }
     optionData.value.forEach((i, index) => {
         if(i.isCorrect){
@@ -111,11 +113,13 @@ onLoad((res) => {
 </template>
 
 <style scoped lang="scss">
+page {
+    background-color: rgba(169, 219, 219, 0.178);
+    height: 100%;
+}
 .body{
     .head{
         margin-top: 2%;
-        // margin-left: 5%;
-        // margin-right: 5%;
     }
     .content{
         display: flex;
@@ -157,11 +161,13 @@ onLoad((res) => {
         .row{
             display: flex;
             flex-direction: row;
-            // padding-right: 2%;
+            justify-content: center;
+            // align-items: center;
             .icon{
                 width: 18%;
             }
             .button{
+                width: 30%;
                 margin-left: 3%;
                 margin-right: 8%;
             }

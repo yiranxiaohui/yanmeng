@@ -2,6 +2,7 @@ package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.Question;
 import com.yanmeng.common.domain.entity.TTag;
+import com.yanmeng.common.domain.entity.TUserQuestionError;
 
 import java.util.List;
 
@@ -13,4 +14,6 @@ public interface QuestionService {
     List<TTag> getTagList();
 
     List<Question> getQuestionListBySubjectId(Long subjectId);
+
+    void addError(TUserQuestionError error);
 }

@@ -138,6 +138,12 @@
 			"style": {
 				"navigationBarTitleText": "院校推荐"
 			}
+		},
+		{
+			"path": "pages/school/search",
+			"style": {
+				"navigationBarTitleText": "院校查询"
+			}
 		}
 	],
 	"tabBar": {

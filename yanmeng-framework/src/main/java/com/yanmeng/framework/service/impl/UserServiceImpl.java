@@ -163,4 +163,10 @@ public class UserServiceImpl implements UserService {
         if(!update) throw new GlobalException(Status.UPDATEERROR);
     }
 
+    @Override
+    public void updateUserPhoneByUserId(UserInfo userInfo) {
+        boolean update = userBaseService.updateById(ObjectUtils.toTUser(userInfo));
+        if(!update) throw new GlobalException(Status.UPDATEERROR);
+    }
+
 }

@@ -29,6 +29,7 @@ public class ObjectUtils {
 
     public static Question.Option toQuestionOption(TQuestionOption tQuestionOption){
         return Question.Option.builder()
+                .id(tQuestionOption.getId())
                 .content(tQuestionOption.getContent())
                 .isCorrect(tQuestionOption.getIsCorrect())
                 .build();

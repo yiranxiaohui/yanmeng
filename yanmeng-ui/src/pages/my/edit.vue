@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { setNickname } from '@/api/user/user';
+import { setNickname, setPhone } from '@/api/user/user';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 const data = ref([
-    {title: '设置昵称', hint: '请输入昵称'}
-    // {title: '设置昵称', hint: '请输入昵称'}
+    {title: '设置昵称', hint: '请输入昵称'},
+    {title: '设置手机号', hint: '请输入手机号'}
 ])
 const index = ref(0)
 const value = ref('')
@@ -28,6 +28,11 @@ const sava = () => {
     console.log(value.value)
     if(index.value == 0){
         setNickname(value.value)
+            .then(() => {
+                back()
+            })
+    }else if(index.value == 1){
+        setPhone(value.value)
             .then(() => {
                 back()
             })

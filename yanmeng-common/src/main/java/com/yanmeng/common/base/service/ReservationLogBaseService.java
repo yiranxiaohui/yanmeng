@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TReservationLog;
  * 预约记录表 服务层。
  *
  * @author admin
- * @since 2024-04-16
+ * @since 2024-04-19
  */
 public interface ReservationLogBaseService extends IService<TReservationLog> {
 

@@ -6418,10 +6418,10 @@ utils-merge@1.0.1:
   resolved "https://registry.npmmirror.com/utils-merge/-/utils-merge-1.0.1.tgz#9f95710f50a267947b2ccc124741c1028427e713"
   integrity sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==
 
-uview-plus@^3.1.41:
-  version "3.1.41"
-  resolved "https://registry.npmmirror.com/uview-plus/-/uview-plus-3.1.41.tgz#cac0ae2e62260ded60a8d2f1a969df87308d0888"
-  integrity sha512-xmbV8JK73GOKZXdpzj9Dm0VCE6cIc7nchyutF33SeixCXpRr4A5Y/QuDyFEg4Vzr/lgNVvml43Ayfq9Mm1a5AQ==
+uview-plus@3.2.11:
+  version "3.2.11"
+  resolved "https://registry.npmmirror.com/uview-plus/-/uview-plus-3.2.11.tgz#5066ee40c26d2f89ff4aa0cb61aa36dab842fa6b"
+  integrity sha512-oIHuqoYexK6dxMqbFGkaw6NZgUGsxt/P1M6ZWI7Otr5VuX79DgakT27Uvwhq0ZFz3g6IvlU0vBCdHsld/j3tAA==
   dependencies:
     clipboard "^2.0.11"
     dayjs "^1.11.3"

@@ -39,4 +39,6 @@ public interface UserService {
     void updateUserSexByUserId(UserInfo userInfo);
 
     void updateUserNickNameByUserId(UserInfo userInfo);
+
+    void updateUserPhoneByUserId(UserInfo userInfo);
 }

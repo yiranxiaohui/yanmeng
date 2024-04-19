@@ -38,7 +38,8 @@ public enum Status {
     ARTICLEEDITERROR(530, "文章修改失败"),
     USERINFOUPDATEERROR(531, "用户信息修改失败"),
     USERPASSWORDUPDATEERROR(532, "用户密码修改失败"),
-    SUBJECTNOTFOUND(5000, "你没有权限访问该题单");
+    SUBJECTNOTFOUND(5000, "你没有权限访问该题单"),
+    SAVEERROR(500, "保存错误");
 
 
     private final Integer code;

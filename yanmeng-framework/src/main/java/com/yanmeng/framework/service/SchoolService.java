@@ -16,4 +16,6 @@ public interface SchoolService {
     TSchool getSchoolBySchoolId(Long schoolId);
 
     void updateUserSchool(Long userId, Long schoolId);
+
+    List<School> getSchoolListByType();
 }

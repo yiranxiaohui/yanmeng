@@ -81,6 +81,8 @@ insert into t_perm values (null, 'user:sex', '/user/sex', 2, '0', '0', now(), 10
 insert into t_perm values (null, 'user:nickname', '/user/nickname', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'subject:list', '/subject/list', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'subject', '/subject', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:phone', '/user/phone', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'question:error:add', '/question/error/add', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -122,6 +124,8 @@ insert into t_role_perm values (null, 2, 28);
 insert into t_role_perm values (null, 2, 29);
 insert into t_role_perm values (null, 2, 30);
 insert into t_role_perm values (null, 2, 31);
+insert into t_role_perm values (null, 2, 32);
+insert into t_role_perm values (null, 2, 33);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -389,6 +393,14 @@ create table t_subject_question (
     question_id bigint not null comment '问题ID'
 ) engine = InnoDB charset = utf8mb4 comment '题单问题表';
 
+drop table if exists t_user_question_error;
+create table t_user_question_error (
+    user_id bigint not null comment '用户ID',
+    question_id bigint not null comment '题目ID',
+    option_id bigint not null comment '选项ID',
+    time datetime not null comment '日期时间'
+) engine = InnoDB charset = utf8mb4 comment '用户错题本';
+
 drop table if exists t_tag;
 create table t_tag (
     id bigint not null primary key comment '标签ID',
@@ -436,10 +448,27 @@ drop table if exists t_school;
 create table t_school (
     id bigint not null primary key comment '学校ID',
     name varchar(64) not null comment '学校名',
+    introduction text comment '介绍',
+    scholarship text comment '奖学金',
     level int default 0 comment '排序',
     type varchar(16) comment '类型',
-    alpha varchar(2) comment '首字母'
+    alpha varchar(2) comment '首字母',
+    province varchar(16) comment '所在地',
+    is_graduate_school boolean comment '是否是考研院校',
+    badge_url varchar(255) comment '校徽路径',
+    is_985 boolean comment '是否是985',
+    is_211 boolean comment '是否是211',
+    is_good boolean comment '是否是双一流'
 ) engine = InnoDB charset = utf8mb4 comment '学校表';
+
+# alter table t_school add column province varchar(255) comment '所在地';
+# alter table t_school add column badge_url varchar(255) comment '校徽路径';
+# alter table t_school add column is_985 boolean comment '是否是985';
+# alter table t_school add column is_211 boolean comment '是否是211';
+# alter table t_school add column is_good boolean comment '是否是双一流';
+# alter table t_school add column is_graduate_school boolean comment '是否是考研院校';
+# alter table t_school add column introduction text comment '介绍';
+# alter table t_school add column scholarship text comment '奖学金';
 
 drop table if exists t_user_school;
 create table t_user_school (

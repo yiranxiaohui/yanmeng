@@ -1,5 +1,8 @@
 package com.yanmeng.common.domain.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -17,6 +20,7 @@ public class Question implements Serializable {
     /**
      * 题目ID
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     /**
@@ -29,6 +33,12 @@ public class Question implements Serializable {
     @Data
     @Builder
     public static class Option {
+        /**
+         * 选项ID
+         */
+        @JsonSerialize(using = ToStringSerializer.class)
+        private Long id;
+
         /**
          * 选项内容
          */

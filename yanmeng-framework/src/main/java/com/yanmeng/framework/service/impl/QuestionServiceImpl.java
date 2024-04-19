@@ -8,11 +8,13 @@ import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.framework.service.QuestionService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -22,11 +24,13 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Slf4j
 public class QuestionServiceImpl implements QuestionService {
+    private final HttpServletRequest request;
     private final QuestionBaseService questionBaseService;
     private final QuestionOptionBaseService questionOptionBaseService;
     private final TagQuestionBaseService tagQuestionBaseService;
     private final TagBaseService tagBaseService;
     private final SubjectQuestionBaseService subjectQuestionBaseService;
+    private final UserQuestionErrorBaseService userQuestionErrorBaseService;
 
     @Override
     public List<Question> getQuestionList() {
@@ -75,5 +79,14 @@ public class QuestionServiceImpl implements QuestionService {
             questionList.add(ObjectUtils.toQuestion(i, tQuestionOptionList));
         });
         return questionList;
+    }
+
+    @Override
+    public void addError(TUserQuestionError error) {
+        Long userId = (Long) request.getAttribute("userId");
+        error.setUserId(userId);
+        error.setTime(LocalDateTime.now());
+        boolean save = userQuestionErrorBaseService.save(error);
+        if(!save) throw new GlobalException(Status.SAVEERROR);
     }
 }

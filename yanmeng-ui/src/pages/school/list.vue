@@ -49,7 +49,7 @@ const back = () => {
         <view class="head">
             <view class="navbar">
                 <up-icon @click="back" name="arrow-left" size="28"></up-icon>
-                <up-search @change="search()" placeholder="请输入关键字" v-model="keyword" :showAction="false"></up-search>
+                <up-search @search="search()" placeholder="请输入关键字" v-model="keyword" :showAction="false"></up-search>
             </view>
         </view>
         <view class="content">

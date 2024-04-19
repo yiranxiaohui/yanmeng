@@ -81,4 +81,12 @@ public class UserController {
         userService.updateUserNickNameByUserId(userInfo);
         return Result.ok(Status.UPDATESUCCESS);
     }
+
+    @PutMapping("/phone")
+    public Result<String> updateUserPhone(@RequestBody UserInfo userInfo){
+        Long userId = (Long) request.getAttribute("userId");
+        userInfo.setUserId(userId);
+        userService.updateUserPhoneByUserId(userInfo);
+        return Result.ok(Status.UPDATESUCCESS);
+    }
 }

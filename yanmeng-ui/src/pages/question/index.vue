@@ -73,7 +73,7 @@ const init = () => {
 
 <style scoped lang="scss">
 page{
-    background-color: rgba(23, 120, 145, 0.479);
+    background-color: rgba(193, 229, 238, 0.479);
     height: 100%;
 }
 .body {
@@ -118,7 +118,7 @@ page{
             align-items: center;
             height: 100px;
             width: 100px;
-            background-color: #2399c7;
+            background-color: #8edaf8a9;
             border-radius: 20px;
             .text {
                 // justify-content: center;

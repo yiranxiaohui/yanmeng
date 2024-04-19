@@ -1,14 +1,6 @@
 import request from "@/utils/request"
+import type { Error } from '@/api/question/types';
 
-// export const getQuestionList = (tagId: string) => {
-//     return request({
-//         url: '/question/list',
-//         method: 'GET',
-//         data: {
-//             'tagId': tagId
-//         }
-//     })
-// }
 
 export const getQuestionList = (subjectId: string) => {
     return request({
@@ -40,6 +32,17 @@ export const getSubjectBySubjectId = (subjectId: string) => {
         method: 'GET',
         data: {
             'subjectId': subjectId
+        }
+    })
+}
+
+export const saveQuestionError = (questionId : string, optionId : string) => {
+    return request({
+        url: '/question/error/add',
+        method: 'POST',
+        data: {
+            'questionId': questionId,
+            'optionId': optionId
         }
     })
 }

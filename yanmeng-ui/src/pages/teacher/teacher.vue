@@ -107,8 +107,8 @@ const send = () => {
 
 <style scoped lang="scss">
 page{
-    background-color: #fafafb;
-    height: 100%;
+	background-color: rgba(202, 201, 178, 0.281);
+	height: 100%;
 }
 .text {
     padding: 5px;

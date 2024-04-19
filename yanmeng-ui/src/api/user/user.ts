@@ -36,3 +36,13 @@ export const setNickname = (nickname: string) => {
 		}
 	})
 }
+
+export const setPhone = (phone: string) => {
+	return request({
+		url: '/user/phone',
+		method: 'PUT',
+		data: {
+			'phone': phone
+		}
+	})
+}

@@ -14,6 +14,11 @@ spring:
     api-docs:
       path: /api-docs
       default-language: zh-CN # 设置Springdoc-OpenAPI-UI的语言为中文
+  neo4j:
+    authentication:
+      password: yanemeng
+      username: neo4j
+    uri: bolt://120.25.125.227
 server:
   port: 8080
 safety:
@@ -76,3 +81,6 @@ minio:
 #    org:
 #      springframework:
 #        security: DEBUG
+#  spring.data.neo4j.uri= bolt://localhost:7687
+#  spring.data.neo4j.username=neo4j
+#  spring.data.neo4j.password=123456

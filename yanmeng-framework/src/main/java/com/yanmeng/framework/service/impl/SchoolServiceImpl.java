@@ -68,4 +68,9 @@ public class SchoolServiceImpl implements SchoolService {
         if(!update) throw new GlobalException(Status.UPDATEERROR);
     }
 
+    @Override
+    public List<School> getSchoolListByType() {
+        return null;
+    }
+
 }

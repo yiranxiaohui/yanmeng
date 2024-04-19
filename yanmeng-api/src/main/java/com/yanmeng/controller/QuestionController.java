@@ -4,14 +4,12 @@ import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Question;
 import com.yanmeng.common.domain.entity.TTag;
+import com.yanmeng.common.domain.entity.TUserQuestionError;
 import com.yanmeng.framework.service.QuestionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -45,5 +43,11 @@ public class QuestionController {
     public Result<List<TTag>> getTagList(){
         List<TTag> tagList = questionService.getTagList();
         return Result.ok(Status.SUCCESS, tagList);
+    }
+
+    @PostMapping("/error/add")
+    public Result<String> addError(@RequestBody TUserQuestionError error){
+        questionService.addError(error);
+        return Result.ok();
     }
 }

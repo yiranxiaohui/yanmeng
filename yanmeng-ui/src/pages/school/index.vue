@@ -5,7 +5,11 @@ const toSchool = () => {
         url: '/pages/school/recommend'
     })
 }
-
+const searchSchool = () => {
+    uni.navigateTo({
+        url: '/pages/school/search'
+    })
+}
 </script>
 
 <template>
@@ -27,7 +31,7 @@ const toSchool = () => {
             </view>
         </view>
         <view class="search">
-            <view class="row">
+            <view class="row" @click="searchSchool">
                 <i class="custom-icon custom-icon-xuexiao" style="font-size: 30px;"></i>
                 <up-text text="查院校"></up-text>
             </view>

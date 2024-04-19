@@ -1,10 +1,11 @@
 export type Question = {
-    id: number,
+    id: string,
     content: string,
     optionList: Array<Option>
 }
 
 export type Option = {
+    id: string,
     content: string,
     isCorrect: boolean
 }
@@ -27,4 +28,7 @@ export type Subject = {
     child: Subject[]
 }
 
-// export type 
+export type Error = {
+    questionId: string,
+    optionId: string
+}
