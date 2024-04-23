@@ -24,4 +24,6 @@ public interface SchoolService {
     Page<School> getSchoolListForPage(Integer page, Integer size, String keyword);
 
     School getSchoolInfo(Long id);
+
+    Page<School> getSchoolPage(Integer pageNumber, Integer pageSize);
 }

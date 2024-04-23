@@ -1,6 +1,4 @@
-import { Server } from "@/config/server";
-import type { Article, Community } from "@/types/data";
-import type { MyResult } from "@/types/request";
+import type { Article, Community } from "@/api/community/types";
 import request from "@/utils/request";
 
 export const getCommunityList = () : Promise<any> => {
@@ -40,49 +38,33 @@ export const getCommunityArticleList = (labelId : number) => {
     })
 }
 
-export const getArticleInfo = (articleId : number) : Promise<any> => {
-    return new Promise((resolve, reject) => {
-        uni.request({
-            header: {
-				'Authorization': 'Bearer ' + uni.getStorageSync('token')
-			},
-			url: Server + '/community/article/info',
-			method: 'GET',
-			data: {
-				'articleId': articleId
-			},
-			success: (res) => {
-                const myResult: MyResult = res.data as MyResult;
-                resolve(myResult);
-			},
-			fail: (err) => {
-				console.error(err);
-				reject(err);
-			}
-        });
-    })
+export const getArticleInfo = (articleId : number) => {
+	return request({
+		url: '/community/article/info',
+		method: 'GET',
+		data: {
+			'articleId': articleId
+		}
+	})
 }
 
-export const publishArticle = (community: Community, article: Article): Promise<any> => {
-    return new Promise((resolve, reject) => {
-		uni.request({
-			header: {
-				'Authorization': 'Bearer ' + uni.getStorageSync('token'),
-			},
-			url: Server + '/community/article/edit',
-			method: 'POST',
-			data: {
-				'community': community,
-				'article': article
-			},
-			success: (res) => {
-				const myResult: MyResult = res.data as MyResult;
-				resolve(myResult);
-			},
-			fail: (err) => {
-				console.error(err);
-				reject(err);
-			}
-		})
+export const publishArticle = (community: Community, article: Article) => {
+	return request({
+		url: '/community/article/edit',
+		method: 'POST',
+		data: {
+			'community': community,
+			'article': article
+		},
+	});
+}
+
+export const addCommunity = (community : Community) => {
+	return request({
+		url: '/community/add',
+		method: 'POST',
+		data: {
+			name: community.name
+		}
 	})
 }

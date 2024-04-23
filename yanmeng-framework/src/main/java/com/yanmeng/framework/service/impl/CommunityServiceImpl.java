@@ -7,8 +7,10 @@ import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
@@ -30,10 +32,12 @@ public class CommunityServiceImpl implements CommunityService {
     private final ArticleLabelBaseService articleLabelBaseService;
     private final ArticleBaseService articleBaseService;
     private final UserBaseService userBaseService;
+    private final HttpServletRequest request;
 
     @Override
     public List<CommunityDTO> getCommunityByUserId(Long userId) {
         List<TUserCommunity> userCommunityList =  userCommunityBaseService.list(new QueryWrapper().eq("user_id", userId));
+//        System.out.println("userCommunityList = " + userCommunityList);
         if(!CollectionUtils.isEmpty(userCommunityList)) {
             List<Long> list = userCommunityList.stream().map(TUserCommunity::getCommunityId).toList();
             List<TCommunity> communityBOList = communityBaseService.listByIds(list);
@@ -105,7 +109,41 @@ public class CommunityServiceImpl implements CommunityService {
 
     @Override
     public TCommunity getCommunityInfoById(Long communityId) {
-        TCommunity community = communityBaseService.getById(communityId);
-        return community;
+        return communityBaseService.getById(communityId);
+    }
+
+    @Override
+    @Transactional
+    public void saveCommunity(CommunityDTO communityDTO) {
+        Long userId = (Long) request.getAttribute("userId");
+        TCommunity tCommunity = toTCommunity(communityDTO, userId);
+        communityBaseService.save(tCommunity);
+        userCommunityBaseService.save(toTUserCommunity(userId, tCommunity.getCommunityId()));
+        communityLabelBaseService.save(toTCommunityLabel(tCommunity.getCommunityId()));
+    }
+
+    public TCommunity toTCommunity(CommunityDTO communityDTO, Long userId){
+        return TCommunity.builder()
+                .communityId(SnowflakeUtils.createId())
+                .image("/static/log.png")
+                .createBy(userId)
+                .name(communityDTO.getName())
+                .createTime(LocalDateTime.now())
+                .delFlag("0")
+                .build();
+    }
+
+    public TUserCommunity toTUserCommunity(Long userId, Long communityId){
+        return TUserCommunity.builder()
+                .userId(userId)
+                .communityId(communityId)
+                .build();
+    }
+
+    public TCommunityLabel toTCommunityLabel(Long communityId){
+        return TCommunityLabel.builder()
+                .communityId(communityId)
+                .labelId(100001L)
+                .build();
     }
 }

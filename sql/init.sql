@@ -86,6 +86,8 @@ insert into t_perm values (null, 'question:error:add', '/question/error/add', 2,
 insert into t_perm values (null, 'school:graduate:list', '/school/graduate/list', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'school:info', '/school/info', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'schools:bySpecialty', '/schools/bySpecialty', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'community:add', '/community/add', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'school:page', '/school/page', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -132,6 +134,8 @@ insert into t_role_perm values (null, 2, 33);
 insert into t_role_perm values (null, 2, 34);
 insert into t_role_perm values (null, 2, 35);
 insert into t_role_perm values (null, 2, 36);
+insert into t_role_perm values (null, 2, 37);
+insert into t_role_perm values (null, 2, 38);
 
 drop table if exists t_user_perm;
 create table t_user_perm (

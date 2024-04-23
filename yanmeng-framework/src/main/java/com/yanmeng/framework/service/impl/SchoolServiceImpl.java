@@ -35,8 +35,10 @@ public class SchoolServiceImpl implements SchoolService {
 
     @Override
     public List<School> getSchoolNameByKeyword(String keyword) {
+        QueryWrapper queryWrapper = new QueryWrapper();
+        if(StringUtils.hasLength(keyword)) queryWrapper.like("name", keyword);
         List<School> schoolList = new ArrayList<>();
-        List<TSchool> list = schoolBaseService.list(new QueryWrapper().like("name", keyword));
+        List<TSchool> list = schoolBaseService.list(queryWrapper);
         list.forEach(i -> {
             School school = new School(i);
             schoolList.add(school);
@@ -92,6 +94,12 @@ public class SchoolServiceImpl implements SchoolService {
     public School getSchoolInfo(Long id) {
         TSchool school = schoolBaseService.getById(id);
         return toSchool(school);
+    }
+
+    @Override
+    public Page<School> getSchoolPage(Integer pageNumber, Integer pageSize) {
+        Page<TSchool> list = schoolBaseService.page(Page.of(pageNumber, pageSize));
+        return toPage(list);
     }
 
     public Page<School> toPage(Page<TSchool> page) {

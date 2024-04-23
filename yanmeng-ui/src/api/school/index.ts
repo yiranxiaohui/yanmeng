@@ -1,4 +1,6 @@
+import type { Page } from "@/types"
 import request from "@/utils/request"
+import type { School } from "./type"
 
 export const searchSchoolByKeyword = (keyword: string) => {
     return request({
@@ -14,6 +16,17 @@ export const getSchoolList = () => {
     return request({
         url: '/school/list',
         method: 'GET',
+    })
+}
+
+export const getSchoolPageList = (page : Page<School>) => {
+    return request({
+        url: '/school/page',
+        method: 'GET',
+        data: {
+            'pageNumber': page.pageNumber,
+            'pageSize': page.pageSize
+        }
     })
 }
 

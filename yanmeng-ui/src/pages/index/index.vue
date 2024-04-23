@@ -9,14 +9,14 @@ const listSwiper = ref([
 ])
 const keyword = ref('')
 const baseList = ref([
-	{ url: '/pages/rese/rese', name: 'photo', title: '招生信息' },
+	{ url: '', name: 'photo', title: '招生信息' },
 	{ url: '/pages/school/index', name: 'lock', title: '院校信息' },
-	{ url: '/pages/rese/rese', name: 'file-text', title: '报名信息' },
+	{ url: '', name: 'file-text', title: '报名信息' },
 	{ url: '/pages/rese/rese', name: 'bookmark', title: '自习室' },
 	{ url: '/pages/question/index', name: 'edit-pen', title: '刷题' },
-	{ url: '/pages/rese/rese', name: 'bag', title: '商城' },
-	{ url: '/pages/rese/rese', name: 'server-man', title: '客服' },
-	{ url: '/pages/rese/rese', name: 'more-circle', title: '更多' },
+	{ url: '', name: 'bag', title: '商城' },
+	{ url: '', name: 'server-man', title: '客服' },
+	{ url: '', name: 'more-circle', title: '更多' },
 ])
 const courseList = ref([] as Course[])
 const click = (index : number) => {
@@ -75,7 +75,6 @@ onShow(() => {
 
 <style land="scss" scoped>
 page{
-	/* background-color: rgba(202, 201, 178, 0.281); */
 	background-color: #ededed;
 	height: 100%;
 }
@@ -85,9 +84,6 @@ page{
 .course {
 	margin: 3%;
 	border-radius: 10px;
-	/* border: 2px rgba(189, 181, 175, 0.452) solid; */
-	/* background-color: white; */
-	/* background-color: rgba(145, 165, 57, 0.329); */
 	.grid {
 		display: flex;
 		flex-wrap: wrap;

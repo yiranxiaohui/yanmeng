@@ -7,6 +7,7 @@ import com.yanmeng.common.domain.dto.School;
 import com.yanmeng.common.domain.entity.TSchool;
 import com.yanmeng.framework.service.SchoolService;
 import lombok.RequiredArgsConstructor;
+import org.checkerframework.framework.qual.RequiresQualifier;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,16 +26,19 @@ public class SchoolController {
 
     @GetMapping("/list")
     public Result<List<School>> getSchoolList(){
-//        List<School> schoolList = schoolService.getSchoolListByType();
         List<School> schoolList = schoolService.getSchoolList();
         return Result.ok(Status.SUCCESS, schoolList);
     }
 
+    @GetMapping("/page")
+    public Result<Page<School>> getSchoolPage(@RequestParam("pageNumber") Integer pageNumber, @RequestParam("pageSize") Integer pageSize){
+        Page<School> schoolPage = schoolService.getSchoolPage(pageNumber, pageSize);
+        return Result.ok(Status.SUCCESS, schoolPage);
+    }
+
     @GetMapping("/graduate/list")
     public Result<Page<School>> getGraduateSchoolList(@RequestParam("page") Integer page, @RequestParam("size") Integer size, @RequestParam("keyword") String keyword){
-//        List<School> schoolList = schoolService.getSchoolListByType(page, size, keyword);
         Page<School> schoolPage = schoolService.getSchoolListForPage(page, size, keyword);
-//        List<School> schoolList = schoolService.getSchoolList();
         return Result.ok(Status.SUCCESS, schoolPage);
     }
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { getGraduateSchoolList } from '@/api/school';
-import type { School, Page } from '@/api/school/type';
+import type { School } from '@/api/school/type';
+import type { Page } from '@/types/index';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
@@ -51,6 +52,7 @@ const nextPage = () => {
             if(res != null){
                 pages.value = res as Page<School>;
                 data.value = data.value.concat(pages.value.records);
+                loadStatus.value = false;
             }
         })
 }

@@ -1,16 +1,26 @@
 <script setup lang="ts">
+import { addCommunity } from '@/api/community/communitty';
+import type { Community } from '@/api/community/types';
 import { ref } from 'vue';
 
 const src = ref('/static/logo.png')
-const value = ref('')
+const name = ref('')
+const data = ref({
+    name: ''
+} as Community)
 
 const cancal = () => {
     uni.navigateBack()
     // uni.navigateTo({
-    //     url: '/pages/community/community'
+    //     url: '/pages/community/list'
     // });
 }
-
+const submit = () => {
+    addCommunity(data.value)
+        .then(() => {
+            cancal()
+        })
+}
 </script>
 
 <template>
@@ -20,7 +30,7 @@ const cancal = () => {
                 <up-text text="取消" type="info" @click="cancal()"></up-text>
             </up-col>
             <up-col class="u-p-t-10 u-p-b-10 u-p-r-20" span="3" textAlign="right">
-                <up-button class="button" type="success" text="下一步" size="small"></up-button>
+                <up-button @click="submit" class="button" type="success" text="下一步" size="small"></up-button>
             </up-col>
         </up-row>
         <view class="content">
@@ -31,7 +41,7 @@ const cancal = () => {
                 <up-input
                     placeholder="请输入社区名称"
                     border="surround"
-                    v-model="value"
+                    v-model="data.name"
                     inputAlign="center"
                 ></up-input>
             </view>

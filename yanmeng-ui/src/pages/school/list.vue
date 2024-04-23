@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { getSchoolList, searchSchoolByKeyword } from '@/api/school';
+import { getSchoolList, getSchoolPageList, searchSchoolByKeyword } from '@/api/school';
 import type { School } from '@/api/school/type';
 import { setUserSchoolBySchoolId } from '@/api/user/user';
+import type { Page } from '@/types';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
@@ -9,7 +10,10 @@ const keyword = ref('')
 const userId = ref('')
 const list = ref([] as School[])
 const loading = ref(true)
-
+const page = ref({
+    pageNumber: 1,
+    pageSize: 30
+} as Page<School>)
 const search = () => {
     searchSchoolByKeyword(keyword.value)
         .then((res) => {
@@ -26,20 +30,36 @@ const setSchool = (item : School) => {
 }
 
 onLoad((res) => {
-    // console.log(res)
     userId.value = (res as {userId: string})?.userId;
 })
 
 onShow(() => {
-    getSchoolList()
+    getSchoolPageList(page.value)
         .then((res) => {
-            list.value = res as School[];
+            page.value = res as Page<School>;
+            console.log(res)
+            list.value = page.value.records;
             loading.value = false;
         })
 })
 
 const back = () => {
     uni.navigateBack()
+}
+const nextPage = () => {
+    // loadStatus.value = true;
+    page.value.pageNumber++;
+    if(page.value.pageNumber > page.value.totalPage){
+        // loadStatus.value = false;
+        return;
+    }
+    getSchoolPageList(page.value)
+        .then((res) => {
+            page.value = res as Page<School>;
+            console.log(res)
+            list.value = list.value.concat(page.value.records);
+            loading.value = false;
+        })
 }
 </script>
 
@@ -53,11 +73,11 @@ const back = () => {
             </view>
         </view>
         <view class="content">
-            <scroll-view class="scroll" scroll-y="true">
-                <view @click="setSchool(item)" v-for="(item, index) in list">
+            <up-list @scrolltolower="nextPage()" style="height: 100%;">
+                <up-list-item  v-for="(item, index) in list" :key="index">
                     <up-cell @click="setSchool(item)" :title="item.name"></up-cell>
-                </view>
-            </scroll-view>
+                </up-list-item>
+            </up-list>
         </view>
     </view>
 </template>
@@ -81,12 +101,7 @@ page{
         }
     }
     .content {
-        height: 100%;
-        .scroll {
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
+        height: 91%;
     }
 }
 </style>

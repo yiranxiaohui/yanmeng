@@ -36,6 +36,12 @@ public class CommunityController {
         return Result.ok(Status.SUCCESS, list);
     }
 
+    @PostMapping("/add")
+    public Result<String> addCommunity(@RequestBody CommunityDTO communityDTO){
+        communityService.saveCommunity(communityDTO);
+        return Result.ok();
+    }
+
     @GetMapping("/info")
     public Result<TCommunity> getCommunityInfo(@RequestParam("communityId") Long communityId){
         TCommunity community = communityService.getCommunityInfoById(communityId);

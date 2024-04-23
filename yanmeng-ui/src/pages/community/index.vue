@@ -27,9 +27,9 @@ onLoad((option) =>{
 const back = () => {
     uni.navigateBack();
 }
-const selectLabelChange = (index: number) => {
-    selectLabel.value = index;
-    getCommunityArticleList(labelData.value[index].labelId)
+const selectLabelChange = (item : Label) => {
+    console.log(item)
+    getCommunityArticleList(item.labelId)
         .then((data) => {
             articleList.value = data as CommunityArticle[];
         })
@@ -57,16 +57,7 @@ const editNavTo = () => {
             </up-row>
         </view>
         <view>
-            <view class="scroll">
-                <view v-for="(item, key) in labelData" :key="key" @click="selectLabelChange(key)">
-                    <view class="view-text" v-if="key !== selectLabel">
-                        <text class="world">{{ item.name }}</text>
-                    </view>
-                    <view class="view-text-active" v-else>
-                        <text class="world-active">{{ item.name }}</text>
-                    </view>
-                </view>
-            </view>
+            <up-tabs :list="labelData" @click="selectLabelChange"></up-tabs>
         </view>
         <view class="list-view">
             <view v-for="(item, index) in articleList">
@@ -109,69 +100,39 @@ page{
         background-color: #fafafa;
         height: 60px;
     }
-    .scroll{
-        display: flex;
-        overflow-x: auto;
-        margin: 5px;
-
-        .view-text{
-            padding: 10px;
-            border-radius: 10px;
-            background-color: #fafafa;
-            .world{
-                font-size: 15px;
-                color: #333333;
-                white-space: nowrap;
-            }
-            
-        }
-        .view-text-active{
-            padding: 10px;
-            border-radius: 10px;
-            background-color: #333333;
-            .world-active{
-                font-size: 15px;
-                color: #ffffff;
-                white-space: nowrap;
-            }
-        }
-    }
-
     .list-view{
         height: 750px;
         overflow-y: auto; /* 根据需要显示垂直滚动条 */
-        // .list{
-            .article{
+        .article{
+            display: flex;
+            flex-direction: row;
+            padding: 10px;
+            .right{
                 display: flex;
-                flex-direction: row;
-                padding: 10px;
-                .right{
+                flex-direction: column;
+                flex-grow: 9;
+                .a-head{
                     display: flex;
-                    flex-direction: column;
-                    flex-grow: 9;
-                    .a-head{
+                    flex-direction: row;
+                    flex-basis: 100%;
+                    .info{
                         display: flex;
-                        flex-direction: row;
-                        flex-basis: 100%;
-                        .info{
-                            display: flex;
-                            flex-direction: column;
-                            flex-grow:9
-                        }
-                        .icon{
-                            justify-content: center;
-                            flex-grow: 1;
-                        }
+                        flex-direction: column;
+                        flex-grow:9
                     }
-                    .buttom{
-                        padding: 5px;
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: space-between;
+                    .icon{
+                        justify-content: center;
+                        flex-grow: 1;
                     }
                 }
+                .buttom{
+                    padding: 5px;
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                }
             }
-        // }
+        }
     }
     .fixed-button {
         position: fixed; /* 固定定位 */

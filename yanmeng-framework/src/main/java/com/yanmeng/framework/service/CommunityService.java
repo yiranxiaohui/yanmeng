@@ -24,4 +24,6 @@ public interface CommunityService {
     boolean articleEdit(TCommunity community, TArticle article);
 
     TCommunity getCommunityInfoById(Long communityId);
+
+    void saveCommunity(CommunityDTO communityDTO);
 }
