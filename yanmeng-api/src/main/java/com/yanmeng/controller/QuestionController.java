@@ -5,8 +5,10 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Question;
 import com.yanmeng.common.domain.entity.TTag;
 import com.yanmeng.common.domain.entity.TUserQuestionError;
+import com.yanmeng.framework.service.GPTService;
 import com.yanmeng.framework.service.QuestionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +21,9 @@ import java.util.List;
 @RequiredArgsConstructor
 @Tag(name = "题目模块")
 public class QuestionController {
+
+    @Resource
+    private GPTService gptService;
     private final QuestionService questionService;
 
 //    @GetMapping("/list")
@@ -47,7 +52,9 @@ public class QuestionController {
 
     @PostMapping("/error/add")
     public Result<String> addError(@RequestBody TUserQuestionError error){
+
         questionService.addError(error);
         return Result.ok();
     }
+
 }

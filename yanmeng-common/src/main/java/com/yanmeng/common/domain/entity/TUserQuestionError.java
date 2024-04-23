@@ -39,6 +39,11 @@ public class TUserQuestionError implements Serializable {
     /**
      * 日期时间
      */
+
     private LocalDateTime time;
 
+    /**
+     * 错误分析
+     */
+    private String errorAnalysis;
 }

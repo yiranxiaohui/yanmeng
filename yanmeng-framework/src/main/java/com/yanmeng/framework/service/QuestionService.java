@@ -15,5 +15,5 @@ public interface QuestionService {
 
     List<Question> getQuestionListBySubjectId(Long subjectId);
 
-    void addError(TUserQuestionError error);
+    String addError(TUserQuestionError error);
 }

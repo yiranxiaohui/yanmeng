@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class Captcha {
-    private String captchaKey;
-    private String captchaCode;
-    private String captchaBase64;
+    private String captchaKey;//验证码key
+    private String captchaCode;//验证码code
+    private String captchaBase64;//验证码base64
 }

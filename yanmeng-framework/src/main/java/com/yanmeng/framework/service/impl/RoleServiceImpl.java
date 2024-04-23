@@ -51,7 +51,7 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public void setRoleToUser(Long userId) {
-        TRole role = roleBaseService.getOne(new QueryWrapper().eq("role_name", "USER"));
+        TRole role = roleBaseService.getOne(new QueryWrapper().eq("code", "USER"));
         boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getId()).build());
         if(!save) throw new RuntimeException();
     }

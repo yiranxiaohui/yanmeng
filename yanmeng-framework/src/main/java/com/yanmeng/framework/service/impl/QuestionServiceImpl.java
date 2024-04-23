@@ -1,29 +1,45 @@
 package com.yanmeng.framework.service.impl;
 
+import cn.hutool.core.convert.ConvertException;
+import cn.hutool.http.HttpException;
+import cn.hutool.http.HttpRequest;
+import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.*;
+import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Question;
+import com.yanmeng.common.domain.dto.QuestionErrorDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.mapper.QuestionMapper;
 import com.yanmeng.common.utils.ObjectUtils;
+import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.QuestionService;
+import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class QuestionServiceImpl implements QuestionService {
+
+    @Autowired
+    private GPTConfig gptConfig;
+    @Resource
+    private QuestionMapper questionMapper;
+
     private final HttpServletRequest request;
     private final QuestionBaseService questionBaseService;
     private final QuestionOptionBaseService questionOptionBaseService;
@@ -31,6 +47,9 @@ public class QuestionServiceImpl implements QuestionService {
     private final TagBaseService tagBaseService;
     private final SubjectQuestionBaseService subjectQuestionBaseService;
     private final UserQuestionErrorBaseService userQuestionErrorBaseService;
+    private final String prompt = Prompt.ErrorAnalysisExpert.toString();
+
+    private final List<Map<String, String>> conversationHistory = new ArrayList<>();
 
     @Override
     public List<Question> getQuestionList() {
@@ -82,11 +101,49 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
-    public void addError(TUserQuestionError error) {
+    public String addError(TUserQuestionError error) {
+
+
         Long userId = (Long) request.getAttribute("userId");
         error.setUserId(userId);
         error.setTime(LocalDateTime.now());
+
+        QuestionErrorDTO questionError = questionMapper.getQuestionError(error.getQuestionId(), error.getOptionId(), error.getUserId());
+        String jsonStr = JSONUtil.toJsonStr(questionError);
+
+        String chatEndpoint = gptConfig.getChatEndpoint();
+        String apiKey = gptConfig.getApiKey();
+        Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("model", gptConfig.getMode());
+        conversationHistory.add(new HashMap<String, String>() {{
+            put("role", "user");
+            put("content",prompt+jsonStr);
+        }});
+        paramMap.put("messages", conversationHistory);
+        JSONObject message = null;
+        try {
+            String body = HttpRequest.post(chatEndpoint)
+                    .header("Authorization", apiKey)
+                    .header("Content-Type", "application/json")
+                    .body(JSONUtil.toJsonStr(paramMap))
+                    .execute()
+                    .body();
+            JSONObject jsonObject = JSONUtil.parseObj(body);
+            JSONArray choices = jsonObject.getJSONArray("choices");
+            JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);
+            message = result.getJSONObject("message");//获取返回的消息
+            log.info("错误分析:{}", message);
+        } catch (
+                HttpException | ConvertException e) {
+            return "出现了异常";
+        }
+        String str = message.getStr("content");//获取返回的消息内容
+        error.setErrorAnalysis(str);
         boolean save = userQuestionErrorBaseService.save(error);
+
         if(!save) throw new GlobalException(Status.SAVEERROR);
+
+        return str;
+
     }
 }

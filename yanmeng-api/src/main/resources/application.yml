@@ -61,9 +61,9 @@ safety:
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:
-  apiKey: sk-rOMU45VYNDCbiL8fn03twpodZrpsUsN37klH56UbzNzE4BmQ
-  mode: gpt-3.5-turbo-16k
-  chatEndpoint: https://api.openai-proxy.org/v1/chat/completions
+  apiKey: sk-n8eOIgTlC6xie7VO9793Da89BdF04bEc9b474b3a9500Db88
+  mode: gpt-3.5-turbo
+  chatEndpoint: https://api.xty.app/v1/chat/completions
   maxTokens: 2048
   temperature: 0.6
   maxChatNum: 15

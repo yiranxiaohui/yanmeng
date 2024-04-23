@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yanmeng.common.mapper.QuestionMapper">
+    <select id="getQuestionError" resultType="com.yanmeng.common.domain.dto.QuestionErrorDTO">
+        SELECT
+            t_question.content AS question,
+            wrong_option.content AS wrongOption,
+            correct_option.content AS correctOption
+        FROM
+            t_question
+                INNER JOIN
+            t_question_option AS wrong_option ON t_question.id = wrong_option.question_id
+                INNER JOIN
+            t_question_option AS correct_option ON t_question.id = correct_option.question_id AND correct_option.is_correct = 1
+        WHERE
+            t_question.id = #{questionId} AND
+            wrong_option.id = #{optionId}
+        LIMIT 1;
+    </select>
+</mapper>
