@@ -144,6 +144,12 @@
 			"style": {
 				"navigationBarTitleText": "院校查询"
 			}
+		},
+		{
+			"path": "pages/school/info",
+			"style": {
+				"navigationBarTitleText": "院校详情"
+			}
 		}
 	],
 	"tabBar": {

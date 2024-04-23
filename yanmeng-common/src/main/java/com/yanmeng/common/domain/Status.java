@@ -29,6 +29,8 @@ public enum Status {
     TOKENFAILURE(428, "Token已失效，请重新登录"),
 
     LOGINERROR(430, "登录异常！"),
+    AUTHERROR(430, "认证失败！"),
+    LONGUSERNOTFOUND(431, "对不起，您的用户不存在"),
     LOGINUSERISDELETED(431, "对不起，您的账号已被删除"),
     LOGINUSERISDEACTIVATED(432, "对不起，您的账号已被禁用"),
     CAPTCHAERROR(433, "验证码错误！"),

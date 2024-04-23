@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 菜单表 服务层实现。
  *
  * @author admin
- * @since 2024-04-19
+ * @since 2024-04-22
  */
 @Service
 public class MenuBaseServiceImpl extends ServiceImpl<MenuMapper, TMenu> implements MenuBaseService {

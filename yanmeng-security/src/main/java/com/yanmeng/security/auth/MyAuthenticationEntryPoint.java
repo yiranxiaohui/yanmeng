@@ -6,6 +6,8 @@ import com.yanmeng.common.domain.Status;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
@@ -20,10 +22,15 @@ import java.io.PrintWriter;
 @Component
 public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
     @Override
-    public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
+    public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException {
         response.setContentType("application/json;charset=utf-8");
         PrintWriter out = response.getWriter();
-        out.write(JSON.toJSONString(Result.ok(Status.LOGINERROR)));
+        System.out.println("authException = " + authException);
+        if(authException.getClass() == BadCredentialsException.class){
+            out.write(JSON.toJSONString(Result.ok(Status.PASSWORDERROR)));
+        } else if(authException.getClass() == InsufficientAuthenticationException.class){
+            out.write(JSON.toJSONString(Result.ok(Status.USERPERMDEFICIENCY)));
+        }
         out.flush();
         out.close();
     }

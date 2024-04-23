@@ -64,6 +64,10 @@ onShow(() => {
 </template>
 
 <style scoped lang="scss">
+page{
+    background-color: #ededed;
+    height: 100%;
+}
 .body{
     margin-left: 5%;
     margin-right: 5%;
@@ -111,6 +115,7 @@ onShow(() => {
     }
     margin-top: 5%;
     background-color: #fafafb;
+    // background-color: #ededed;
     width: 100%;
     height: 100px;
 }

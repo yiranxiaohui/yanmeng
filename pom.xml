@@ -26,8 +26,6 @@
         <springdoc.version>2.4.0</springdoc.version>
         <fastjson2.version>2.0.46</fastjson2.version>
         <jwt.version>4.4.0</jwt.version>
-<!--        <sms.version>2.0.24</sms.version>-->
-<!--        <uni.version>0.0.4</uni.version>-->
         <minio.version>8.5.7</minio.version>
         <httpclient.version>4.5.13</httpclient.version>
         <fastjson>1.2.62</fastjson>

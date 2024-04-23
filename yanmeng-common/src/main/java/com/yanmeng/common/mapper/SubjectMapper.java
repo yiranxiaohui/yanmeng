@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TSubject;
  * 题单表 映射层。
  *
  * @author admin
- * @since 2024-04-19
+ * @since 2024-04-22
  */
 public interface SubjectMapper extends BaseMapper<TSubject> {
 

@@ -23,6 +23,7 @@ public class LoginFailureHandler implements AuthenticationFailureHandler {
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) throws IOException, ServletException {
         response.setContentType("application/json;charset=utf-8");
         PrintWriter out = response.getWriter();
+        System.out.println("exception = " + exception);
         out.write(JSON.toJSONString(Result.ok(Status.LOGINERROR)));
         out.flush();
         out.close();

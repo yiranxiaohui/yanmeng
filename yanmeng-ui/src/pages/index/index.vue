@@ -75,7 +75,8 @@ onShow(() => {
 
 <style land="scss" scoped>
 page{
-	background-color: rgba(202, 201, 178, 0.281);
+	/* background-color: rgba(202, 201, 178, 0.281); */
+	background-color: #ededed;
 	height: 100%;
 }
 .search {
@@ -84,7 +85,9 @@ page{
 .course {
 	margin: 3%;
 	border-radius: 10px;
-	background-color: rgba(145, 165, 57, 0.329);
+	/* border: 2px rgba(189, 181, 175, 0.452) solid; */
+	/* background-color: white; */
+	/* background-color: rgba(145, 165, 57, 0.329); */
 	.grid {
 		display: flex;
 		flex-wrap: wrap;

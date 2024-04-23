@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserCourse;
  * 用户课程表 映射层。
  *
  * @author admin
- * @since 2024-04-19
+ * @since 2024-04-22
  */
 public interface UserCourseMapper extends BaseMapper<TUserCourse> {
 

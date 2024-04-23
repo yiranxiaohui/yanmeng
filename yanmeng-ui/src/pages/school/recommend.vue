@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { getGraduateSchoolList } from '@/api/school';
+import type { School } from '@/api/school/type';
+import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 const value = ref({
@@ -19,6 +22,7 @@ const options2 = ref([{
     label: '默认排序',
     value: 1
 }])
+
 </script>
 
 <template>
@@ -29,6 +33,29 @@ const options2 = ref([{
                 <u-dropdown-item v-model="value.value2" title="温度" :options="options2"></u-dropdown-item>
             </u-dropdown>
         </view>
+        <!-- <view>
+            <view class="u-page">
+                <up-list>
+                    <up-list-item
+                        v-for="(item, index) in listData"
+                        :key="index"
+                    >
+                        <up-cell
+                            :title="`列表长度-${index + 1}`"
+                        >
+                            <template #icon>
+                                <up-avatar
+                                    shape="square"
+                                    size="35"
+                                    :src="item.url"
+                                    customStyle="margin: -3px 5px -3px 0"
+                                ></up-avatar>
+                            </template>
+                        </up-cell>
+                    </up-list-item>
+                </up-list>
+            </view>
+        </view> -->
     </view>
 </template>
 

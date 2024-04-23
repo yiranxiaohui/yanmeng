@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service.impl;
 
+import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.SchoolBaseService;
 import com.yanmeng.common.base.service.UserSchoolBaseService;
@@ -11,7 +12,9 @@ import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.framework.service.SchoolService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,8 +72,62 @@ public class SchoolServiceImpl implements SchoolService {
     }
 
     @Override
-    public List<School> getSchoolListByType() {
-        return null;
+    public List<School> getSchoolListByType(Integer page, Integer size, String keyword) {
+        QueryWrapper queryWrapper = new QueryWrapper().eq("is_graduate_school", true);
+        if(StringUtils.hasLength(keyword)) queryWrapper.like("name", keyword);
+        Page<TSchool> paged = schoolBaseService.page(Page.of(page, size), queryWrapper);
+        List<TSchool> list = paged.getRecords();
+        return toSchoolList(list);
     }
 
+    @Override
+    public Page<School> getSchoolListForPage(Integer page, Integer size, String keyword) {
+        QueryWrapper queryWrapper = new QueryWrapper().eq("is_graduate_school", true);
+        if(StringUtils.hasLength(keyword)) queryWrapper.like("name", keyword);
+        Page<TSchool> paged = schoolBaseService.page(Page.of(page, size), queryWrapper);
+        return toPage(paged);
+    }
+
+    @Override
+    public School getSchoolInfo(Long id) {
+        TSchool school = schoolBaseService.getById(id);
+        return toSchool(school);
+    }
+
+    public Page<School> toPage(Page<TSchool> page) {
+        Page<School> schoolPage = new Page<>();
+        schoolPage.setRecords(toSchoolList(page.getRecords()));
+        schoolPage.setPageNumber(page.getPageNumber());
+        schoolPage.setPageSize(page.getPageSize());
+        schoolPage.setTotalPage(page.getTotalPage());
+        schoolPage.setTotalRow(page.getTotalRow());
+        return schoolPage;
+    }
+
+    public List<School> toSchoolList(List<TSchool> tSchoolList){
+        if(CollectionUtils.isEmpty(tSchoolList)) return null;
+        List<School> schoolList = new ArrayList<>();
+        tSchoolList.forEach(i -> {
+            schoolList.add(toSchool((i)));
+        });
+        return schoolList;
+    }
+
+    public School toSchool(TSchool tSchool){
+        if(ObjectUtils.isEmpty(tSchool)) return null;
+        return School.builder()
+                .id(tSchool.getId())
+                .name(tSchool.getName())
+                .type(tSchool.getType())
+                .level(tSchool.getLevel())
+                .alpha(tSchool.getAlpha())
+                .badgeUrl(tSchool.getBadgeUrl())
+                .province(tSchool.getProvince())
+                .is985(tSchool.getIs985())
+                .is211(tSchool.getIs211())
+                .isGood(tSchool.getIsGood())
+                .introduction(tSchool.getIntroduction())
+                .scholarship(tSchool.getScholarship())
+                .build();
+    }
 }

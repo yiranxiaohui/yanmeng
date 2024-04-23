@@ -83,6 +83,9 @@ insert into t_perm values (null, 'subject:list', '/subject/list', 2, '0', '0', n
 insert into t_perm values (null, 'subject', '/subject', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:phone', '/user/phone', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question:error:add', '/question/error/add', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'school:graduate:list', '/school/graduate/list', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'school:info', '/school/info', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'schools:bySpecialty', '/schools/bySpecialty', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -126,6 +129,9 @@ insert into t_role_perm values (null, 2, 30);
 insert into t_role_perm values (null, 2, 31);
 insert into t_role_perm values (null, 2, 32);
 insert into t_role_perm values (null, 2, 33);
+insert into t_role_perm values (null, 2, 34);
+insert into t_role_perm values (null, 2, 35);
+insert into t_role_perm values (null, 2, 36);
 
 drop table if exists t_user_perm;
 create table t_user_perm (

@@ -16,7 +16,7 @@ spring:
       default-language: zh-CN # 设置Springdoc-OpenAPI-UI的语言为中文
   neo4j:
     authentication:
-      password: yanemeng
+      password: yanmeng
       username: neo4j
     uri: bolt://120.25.125.227
 server:

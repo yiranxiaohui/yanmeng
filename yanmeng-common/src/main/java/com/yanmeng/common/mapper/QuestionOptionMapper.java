@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TQuestionOption;
  * 题目选项表 映射层。
  *
  * @author admin
- * @since 2024-04-19
+ * @since 2024-04-22
  */
 public interface QuestionOptionMapper extends BaseMapper<TQuestionOption> {
 

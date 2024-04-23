@@ -4,6 +4,7 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.framework.service.LoginUserService;
 import com.yanmeng.security.domain.model.LoginUser;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,6 +19,7 @@ import org.springframework.util.ObjectUtils;
  **/
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class UserDetailsServiceImpl implements UserDetailsService {
     private final LoginUserService loginUserService;
 
@@ -26,7 +28,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         LoginUser loginUser = loginUserService.getLoginUserByUsername(username);
         if(ObjectUtils.isEmpty(loginUser)){
             log.info("登录用户：{} 不存在。", username);
-            throw new GlobalException(Status.LOGINERROR);
+            throw new GlobalException(Status.LONGUSERNOTFOUND);
         } else if ("1".equals(loginUser.getTUser().getDelFlag())){
             log.info("登录用户：{} 已被删除。", username);
             throw new GlobalException(Status.LOGINUSERISDELETED);
@@ -36,10 +38,5 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         }
         loginUser.setLoginTime(System.currentTimeMillis());
         return loginUser;
-    }
-
-    @Autowired
-    public UserDetailsServiceImpl(LoginUserService loginUserService) {
-        this.loginUserService = loginUserService;
     }
 }

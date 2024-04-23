@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service;
 
+import com.mybatisflex.core.paginate.Page;
 import com.yanmeng.common.domain.dto.School;
 import com.yanmeng.common.domain.entity.TSchool;
 
@@ -17,5 +18,10 @@ public interface SchoolService {
 
     void updateUserSchool(Long userId, Long schoolId);
 
-    List<School> getSchoolListByType();
+//    List<School> getSchoolListByType();
+
+    List<School> getSchoolListByType(Integer page, Integer size, String keyword);
+    Page<School> getSchoolListForPage(Integer page, Integer size, String keyword);
+
+    School getSchoolInfo(Long id);
 }

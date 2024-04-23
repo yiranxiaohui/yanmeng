@@ -107,7 +107,8 @@ const send = () => {
 
 <style scoped lang="scss">
 page{
-	background-color: rgba(202, 201, 178, 0.281);
+	// background-color: rgba(202, 201, 178, 0.281);
+    background-color: #ededed;
 	height: 100%;
 }
 .text {
