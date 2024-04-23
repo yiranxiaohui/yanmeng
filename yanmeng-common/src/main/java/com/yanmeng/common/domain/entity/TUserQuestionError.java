@@ -25,7 +25,6 @@ public class TUserQuestionError implements Serializable {
      * 用户ID
      */
     private Long userId;
-
     /**
      * 题目ID
      */
@@ -35,13 +34,10 @@ public class TUserQuestionError implements Serializable {
      * 选项ID
      */
     private Long optionId;
-
     /**
      * 日期时间
      */
-
     private LocalDateTime time;
-
     /**
      * 错误分析
      */

@@ -24,6 +24,7 @@ public class QuestionController {
 
     @Resource
     private GPTService gptService;
+    @Resource
     private final QuestionService questionService;
 
 //    @GetMapping("/list")
@@ -52,9 +53,13 @@ public class QuestionController {
 
     @PostMapping("/error/add")
     public Result<String> addError(@RequestBody TUserQuestionError error){
-
         questionService.addError(error);
         return Result.ok();
     }
 
+    @PostMapping("/error/summary")
+    public Result<String> ReviewError(){
+        String s = questionService.reviewError();
+        return Result.ok(s);
+    }
 }

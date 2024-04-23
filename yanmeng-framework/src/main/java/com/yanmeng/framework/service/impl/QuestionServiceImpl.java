@@ -47,9 +47,11 @@ public class QuestionServiceImpl implements QuestionService {
     private final TagBaseService tagBaseService;
     private final SubjectQuestionBaseService subjectQuestionBaseService;
     private final UserQuestionErrorBaseService userQuestionErrorBaseService;
-    private final String prompt = Prompt.ErrorAnalysisExpert.toString();
+    private final String ErrorAnalysisExpert = Prompt.ErrorAnalysisExpert.getPrompt();
+    private final String ErrorAnalysisSummary = Prompt.ErrorAnalysisSummary.getPrompt();
 
     private final List<Map<String, String>> conversationHistory = new ArrayList<>();
+
 
     @Override
     public List<Question> getQuestionList() {
@@ -103,7 +105,6 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public String addError(TUserQuestionError error) {
 
-
         Long userId = (Long) request.getAttribute("userId");
         error.setUserId(userId);
         error.setTime(LocalDateTime.now());
@@ -111,19 +112,17 @@ public class QuestionServiceImpl implements QuestionService {
         QuestionErrorDTO questionError = questionMapper.getQuestionError(error.getQuestionId(), error.getOptionId(), error.getUserId());
         String jsonStr = JSONUtil.toJsonStr(questionError);
 
-        String chatEndpoint = gptConfig.getChatEndpoint();
-        String apiKey = gptConfig.getApiKey();
         Map<String, Object> paramMap = new HashMap<>();
-        paramMap.put("model", gptConfig.getMode());
+        paramMap.put("model","gpt-3.5-turbo");
         conversationHistory.add(new HashMap<String, String>() {{
             put("role", "user");
-            put("content",prompt+jsonStr);
+            put("content",ErrorAnalysisExpert+jsonStr);
         }});
         paramMap.put("messages", conversationHistory);
         JSONObject message = null;
         try {
-            String body = HttpRequest.post(chatEndpoint)
-                    .header("Authorization", apiKey)
+            String body = HttpRequest.post(gptConfig.getChatEndpoint())
+                    .header("Authorization", gptConfig.getApiKey())
                     .header("Content-Type", "application/json")
                     .body(JSONUtil.toJsonStr(paramMap))
                     .execute()
@@ -143,6 +142,46 @@ public class QuestionServiceImpl implements QuestionService {
 
         if(!save) throw new GlobalException(Status.SAVEERROR);
 
+        return str;
+
+    }
+
+    @Override
+    public String reviewError() {
+        Long userId = (Long) request.getAttribute("userId");
+        List<TUserQuestionError> list = userQuestionErrorBaseService.list(new QueryWrapper().eq("user_id", userId));
+        List<QuestionErrorDTO> questionErrorDTOList = new ArrayList<>();
+        list.forEach(i -> {
+            QuestionErrorDTO questionError = questionMapper.getQuestionError(i.getQuestionId(), i.getOptionId(), i.getUserId());
+            questionErrorDTOList.add(questionError);
+        });
+        String jsonStr = JSONUtil.toJsonStr(questionErrorDTOList);
+        Map<String, Object> paramMap = new HashMap<>();
+        paramMap.put("model",gptConfig.getMode());
+        conversationHistory.add(new HashMap<String, String>() {{
+            put("role", "user");
+            put("content",ErrorAnalysisSummary+jsonStr);
+        }});
+        paramMap.put("messages", conversationHistory);
+        JSONObject message = null;
+        try {
+            String body = HttpRequest.post(gptConfig.getChatEndpoint())
+                    .header("Authorization", gptConfig.getApiKey())
+                    .header("Content-Type", "application/json")
+                    .body(JSONUtil.toJsonStr(paramMap))
+                    .execute()
+                    .body();
+            JSONObject jsonObject = JSONUtil.parseObj(body);
+            JSONArray choices = jsonObject.getJSONArray("choices");
+            JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);
+            message = result.getJSONObject("message");//获取返回的消息
+            log.info("错误分析总结:{}", message);
+        } catch (
+                HttpException | ConvertException e) {
+            return "出现了异常";
+        }
+        String str = message.getStr("content");//获取返回的消息内容
+        questionMapper.reviewError(userId,"政治",str);
         return str;
 
     }
