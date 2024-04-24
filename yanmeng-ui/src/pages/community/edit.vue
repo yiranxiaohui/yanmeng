@@ -9,7 +9,6 @@ const community = ref({} as Community);
 
 onLoad((option) => {
     let Data = option as { 'articleId': number, 'communityId': number};
-    // console.log(Data.articleId, Data.communityId);
     community.value.communityId = Data.communityId;
     getCommunityInfo(Data.communityId)
         .then((data) => {
@@ -59,6 +58,7 @@ const back = () => {
                 border="none"
                 height="600"
                 maxlength="1000"
+				:adjustPosition="false"
                 count >
             </u-textarea>
         </view>

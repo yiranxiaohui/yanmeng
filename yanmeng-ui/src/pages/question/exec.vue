@@ -63,7 +63,7 @@ const next = () => {
 
 const init = () => {
     style.value = [];
-    optionData.value = question.value.at(page.value - 1)?.optionList as Option[];
+    optionData.value = question.value[page.value - 1]?.optionList as Option[];
     optionData.value.forEach(i => {
         style.value.push({backgroundColor: 'rgba(0, 0, 0, 0.020)'} as ViewCss)
     })
@@ -89,16 +89,16 @@ onLoad((res) => {
         </view>
         <view class="content">
             <view class="title">
-                <up-text :text="page+ '. ' + question.at(page - 1)?.content" size="17"></up-text>
+                <up-text :text="page+ '. ' + question[page - 1]?.content" size="17"></up-text>
             </view>
-            <view @click="select(index)" class="option" :style="style[index]" v-for="(item, index) in question.at(page - 1)?.optionList" :key="index">
+            <view @click="select(index)" class="option" :style="style[index]" v-for="(item, index) in question[page - 1]?.optionList" :key="index">
                 <view class="left">
-                    <up-icon class="choice" v-if="isSelect && item.isCorrect" v-show="item.isCorrect"  size="20" labelPos="right" name="checkmark-circle-fill" :color="style.at(index)?.color"></up-icon>
-                    <up-icon class="choice" v-else-if="isSelect && selectIndex === index" size="20"  labelPos="right" name="close-circle-fill" :color="style.at(index)?.color"></up-icon>
-                    <up-text class="choice" v-else align="center" :text="optionText[index]" :color="style.at(index)?.color"></up-text>    
+                    <up-icon class="choice" v-if="isSelect && item.isCorrect" v-show="item.isCorrect"  size="20" labelPos="right" name="checkmark-circle-fill" :color="style[index]?.color"></up-icon>
+                    <up-icon class="choice" v-else-if="isSelect && selectIndex === index" size="20"  labelPos="right" name="close-circle-fill" :color="style[index]?.color"></up-icon>
+                    <up-text class="choice" v-else align="center" :text="optionText[index]" :color="style[index]?.color"></up-text>    
                 </view>
-                <up-text class="choice" type="info" align="center" text="|" :color="style.at(index)?.color"></up-text>
-                <up-text class="text" align="left" :text="item.content" :color="style.at(index)?.color"></up-text>
+                <up-text class="choice" type="info" align="center" text="|" :color="style[index]?.color"></up-text>
+                <up-text class="text" align="left" :text="item.content" :color="style[index]?.color"></up-text>
             </view>
         </view>
         <view class="footer">

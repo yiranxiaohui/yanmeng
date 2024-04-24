@@ -8,7 +8,6 @@ const subjectId = ref('')
 const dataList = ref([] as Subject[])
 
 onLoad((msg) => {
-    console.log(msg)
     subjectId.value = (msg as {subjectId: string})?.subjectId;
 })
 onShow(() => {
@@ -17,12 +16,15 @@ onShow(() => {
 const init = () => {
     getSubjectBySubjectId(subjectId.value)
         .then((res) => {
-            // console.log(res)
             let subject = res as Subject[];
-            dataList.value = subject.at(0)?.child as unknown as Subject[];
+			// console.log('///')
+			// console.log(subject)
+            dataList.value = subject[0]?.child as unknown as Subject[];
+			// console.log('***')
             dataList.value.forEach(i => {
                 i.isShow = false;
             });
+			console.log('---')
             console.log(dataList.value)
         })
 }

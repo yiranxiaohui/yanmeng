@@ -11,6 +11,7 @@ import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,6 +49,8 @@ public class GPTServiceImpl implements GPTService {
                     .body(JSONUtil.toJsonStr(paramMap))
                     .execute()
                     .body();
+//            System.out.println("body = " + body);
+            if(StringUtils.hasLength(body)) return "出现错误！";
             JSONObject jsonObject = JSONUtil.parseObj(body);
             JSONArray choices = jsonObject.getJSONArray("choices");
             JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);
