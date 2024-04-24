@@ -2,12 +2,27 @@
 import { getAuthInfo, login } from "@/api/auth/auth";
 import type { AuthInfo, Login, LoginResult } from "@/api/auth/types";
 import { ref } from "vue";
-const loginData = ref({} as Login);
-
+const loginData = ref({
+    username: '',
+    password: ''
+} as Login);
+const rules = ref({
+    'username': {
+        type: 'string',
+        required: true,
+        message: '请填写姓名',
+        trigger: ['blur', 'change'],
+    },
+    'password': {
+        type: 'string',
+        required: true,
+        message: '请填写密码',
+        trigger: ['blur', 'change'],
+    }
+})
 const submit = () => {
     login(loginData.value)
         .then((data) => {
-            // console.log(data);
             uni.setStorageSync('token', data as LoginResult);
             getAuthInfo()
                 .then((data) => {
@@ -24,11 +39,33 @@ const register = () => {
         url: "/pages/my/register"
     })
 }
+
 </script>
 
 <template>
     <view class="body">
-        <u-row
+        <up-form :model="loginData" :rules="rules" ref="form1" class="form" labelWidth="80px" labelAlign="center">
+            <up-form-item label="用户名" prop="username" ref="item1">
+                <up-input
+                    placeholder="用户名"
+                    v-model="loginData.username"
+                    prefixIcon="/static/username.png"
+                    prefixIconStyle="font-size: 22px;color: #909399"
+                    shape="circle"
+                ></up-input>
+            </up-form-item>
+            <up-form-item label="密码" prop="password">
+                <up-input
+                    placeholder="密码"
+                    v-model="loginData.password"
+                    prefixIcon="/static/password.png"
+                    prefixIconStyle="font-size: 22px;color: #909399"
+                    shape="circle"
+                    :password="true"
+                ></up-input>
+            </up-form-item>
+        </up-form>
+        <!-- <u-row
             justify="center"
             customStyle="margin-bottom: 20px;margin-top: 60px;"
         >
@@ -56,7 +93,7 @@ const register = () => {
                     :password="true"
                 ></up-input>
             </u-col>
-        </u-row>
+        </u-row> -->
         <u-row
             justify="center"
             customStyle="margin-bottom: 20px"
@@ -75,6 +112,9 @@ const register = () => {
 
 <style lang="scss" scoped>
 .body{
+    .form {
+        padding: 5%;
+    }
     .bottom{
         display: flex;
         flex-direction: row;

@@ -9,6 +9,7 @@ import com.yanmeng.framework.service.CommunityService;
 import com.yanmeng.common.domain.entity.TArticle;
 import com.yanmeng.common.domain.entity.TCommunity;
 import com.yanmeng.common.domain.entity.TLabel;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +31,7 @@ public class CommunityController {
     private final CommunityService communityService;
 
     @GetMapping("/list")
+//    @Operation(tags = "获取社区列表")
     public Result<List<CommunityDTO>> getCommunityList(){
         Long userId = (Long) request.getAttribute("userId");
         List<CommunityDTO> list = communityService.getCommunityByUserId(userId);

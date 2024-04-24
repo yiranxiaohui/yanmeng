@@ -113,8 +113,6 @@ public class JwtUtils {
                 .verify(token);
         Map<String, Claim> claimMap = jwt.getClaims();
         Claims claims = JSON.parseObject(claimMap.get("data").asString(), Claims.class);
-//        BeanUtils.copyProperties(claimMap, claims);
-//        String s = JSON.parseObject(jwt.getPayload(), String.class);
         return claims;
     }
 

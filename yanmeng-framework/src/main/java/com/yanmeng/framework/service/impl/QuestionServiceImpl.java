@@ -35,8 +35,8 @@ import java.util.stream.Collectors;
 @Slf4j
 public class QuestionServiceImpl implements QuestionService {
 
-    @Autowired
-    private GPTConfig gptConfig;
+//    @Autowired
+    private final GPTConfig gptConfig;
     @Resource
     private QuestionMapper questionMapper;
 
@@ -183,6 +183,5 @@ public class QuestionServiceImpl implements QuestionService {
         String str = message.getStr("content");//获取返回的消息内容
         questionMapper.reviewError(userId,"政治",str);
         return str;
-
     }
 }
