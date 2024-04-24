@@ -9,7 +9,6 @@ create table t_user (
     avatar varchar(128) default '' comment '头像路径',
     phone varchar(32) comment '电话',
     email varchar(32) comment '邮箱',
-#     school
     status char(1) default '0' comment '账号状态（0正常、1停用）',
     del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
     last_login_ip varchar(128) default '' comment '最后登录IP',

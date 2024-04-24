@@ -80,4 +80,4 @@ const register = () => {
         flex-direction: row;
     }
 }
-</style>@/api/auth/types
+</style>
