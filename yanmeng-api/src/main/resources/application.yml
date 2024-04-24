@@ -20,7 +20,7 @@ spring:
       username: neo4j
     uri: bolt://120.25.125.227
 server:
-  port: 8080
+  port: 16888
 safety:
   token:
     # 令牌自定义标识

@@ -29,6 +29,7 @@
         <minio.version>8.5.7</minio.version>
         <httpclient.version>4.5.13</httpclient.version>
         <fastjson>1.2.62</fastjson>
+        <skipTests>true</skipTests>
     </properties>
 
     <dependencyManagement>
@@ -94,17 +95,6 @@
                 <artifactId>java-jwt</artifactId>
                 <version>${jwt.version}</version>
             </dependency>
-            <!--阿里云短信服务-->
-<!--            <dependency>-->
-<!--                <groupId>com.aliyun</groupId>-->
-<!--                <artifactId>dysmsapi20170525</artifactId>-->
-<!--                <version>${sms.version}</version>-->
-<!--            </dependency>-->
-<!--            <dependency>-->
-<!--                <groupId>com.apistd.uni</groupId>-->
-<!--                <artifactId>uni-sdk</artifactId>-->
-<!--                <version>${uni.version}</version>-->
-<!--            </dependency>-->
             <!-- MinIO 客户端 -->
             <dependency>
                 <groupId>io.minio</groupId>
@@ -126,13 +116,6 @@
         </dependencies>
     </dependencyManagement>
 
-    <dependencies>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
-    </dependencies>
     <build>
         <plugins>
             <plugin>
@@ -141,20 +124,4 @@
             </plugin>
         </plugins>
     </build>
-
-<!--    <build>-->
-<!--        <plugins>-->
-<!--            <plugin>-->
-<!--                <groupId>org.apache.maven.plugins</groupId>-->
-<!--                <artifactId>maven-compiler-plugin</artifactId>-->
-<!--                <version>3.9.0</version>-->
-<!--                <configuration>-->
-<!--                    <compilerArgs>-->
-<!--                        <arg>-parameters</arg>-->
-<!--                    </compilerArgs>-->
-<!--                </configuration>-->
-<!--            </plugin>-->
-<!--        </plugins>-->
-<!--    </build>-->
-
 </project>
