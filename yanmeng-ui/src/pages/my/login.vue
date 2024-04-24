@@ -94,14 +94,14 @@ const register = () => {
                 ></up-input>
             </u-col>
         </u-row> -->
-        <u-row
+        <up-row
             justify="center"
             customStyle="margin-bottom: 20px"
         >
-            <u-col span="3">
-                <u-button type="primary" text="登录" @click="submit()"></u-button>
-            </u-col>
-        </u-row>
+            <up-col span="3">
+                <up-button type="primary" text="登录" @click="submit()"></up-button>
+            </up-col>
+        </up-row>
         <view class="bottom">
             <up-text align="right" text="忘记密码"></up-text>
             <up-text align="center" text="|"></up-text>

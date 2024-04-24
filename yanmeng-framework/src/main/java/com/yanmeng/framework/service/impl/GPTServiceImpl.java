@@ -10,7 +10,6 @@ import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 

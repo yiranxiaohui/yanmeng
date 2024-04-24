@@ -22,7 +22,6 @@ import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
@@ -35,7 +34,6 @@ import java.util.stream.Collectors;
 @Slf4j
 public class QuestionServiceImpl implements QuestionService {
 
-//    @Autowired
     private final GPTConfig gptConfig;
     @Resource
     private QuestionMapper questionMapper;

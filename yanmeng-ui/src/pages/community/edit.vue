@@ -66,7 +66,7 @@ const back = () => {
 </template>
 
 <style lang="scss" scoped>
-page{
+#page {
     height: 100%;
 }
 .body{

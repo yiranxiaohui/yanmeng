@@ -112,8 +112,7 @@ public class JwtUtils {
                 .build()
                 .verify(token);
         Map<String, Claim> claimMap = jwt.getClaims();
-        Claims claims = JSON.parseObject(claimMap.get("data").asString(), Claims.class);
-        return claims;
+        return JSON.parseObject(claimMap.get("data").asString(), Claims.class);
     }
 
     /**
