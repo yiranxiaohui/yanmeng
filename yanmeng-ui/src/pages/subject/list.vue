@@ -53,7 +53,7 @@ const toExec = (i : Subject) => {
 </template>
 
 <style scoped lang="scss">
-page{
+#page {
     background-color: rgba(179, 221, 231, 0.479);
     height: 100%;
 }

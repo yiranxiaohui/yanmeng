@@ -9,6 +9,7 @@ import cn.hutool.json.JSONUtil;
 import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -19,14 +20,14 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class GPTServiceImpl implements GPTService {
 
-    @Autowired
     private GPTConfig gptConfig;
 
-    private List<Map<String, String>> conversationHistory = new ArrayList<>();
+    private final List<Map<String, String>> conversationHistory = new ArrayList<>();
     private int chat_flag=0;
-    private String prompt = Prompt.ENGLISH.toString();
+    private final String prompt = Prompt.ENGLISH.toString();
 
     public String chat(String txt) {
         String chatEndpoint = gptConfig.getChatEndpoint();
@@ -50,7 +51,7 @@ public class GPTServiceImpl implements GPTService {
                     .execute()
                     .body();
 //            System.out.println("body = " + body);
-            if(StringUtils.hasLength(body)) return "出现错误！";
+            if(!StringUtils.hasText(body)) return "出现错误！";
             JSONObject jsonObject = JSONUtil.parseObj(body);
             JSONArray choices = jsonObject.getJSONArray("choices");
             JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);

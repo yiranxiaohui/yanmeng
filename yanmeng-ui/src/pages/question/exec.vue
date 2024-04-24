@@ -2,7 +2,7 @@
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { getQuestionList, saveQuestionError } from '@/api/question/question'
 import { ref } from 'vue';
-import type { Error, Option, Question, Subject, ViewCss } from '@/api/question/types';
+import type { Option, Question, Subject, ViewCss } from '@/api/question/types';
 
 const isLoading = ref(true)
 const question = ref([] as Question[]);

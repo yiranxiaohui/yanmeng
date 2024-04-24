@@ -24,8 +24,8 @@ import java.util.concurrent.CopyOnWriteArraySet;
 public class WebSocket {
     private Session session;
 
-    private static CopyOnWriteArraySet<WebSocket> webSockets = new CopyOnWriteArraySet<>();
-    private static ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
+    private static final CopyOnWriteArraySet<WebSocket> webSockets = new CopyOnWriteArraySet<>();
+    private static final ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
 
     @OnOpen
     public void onOpen(@PathParam("userId") String userId, Session session){

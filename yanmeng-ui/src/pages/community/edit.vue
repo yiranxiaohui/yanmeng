@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getArticleInfo, getCommunityInfo, publishArticle } from '@/api/community/communitty';
-import type { Article, Community } from '@/types/data';
+import type { Article, Community } from '@/api/community/types';
 import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
@@ -21,7 +21,7 @@ onLoad((option) => {
             .then((res) => {
                 console.log(res);
             })
-    };
+    }
 })
 
 const publish = () => {
@@ -45,13 +45,13 @@ const back = () => {
 <template>
     <view class="body">
         <view class="head">
-            <u-text class="cancal" align="center" text="取消" @click="back();"></u-text>
-            <u-text class="name" align="center" :text="community.name"></u-text>
-            <u-text class="release" @click="publish()" align="center" text="发布"></u-text>
+            <up-text class="cancal" align="center" text="取消" @click="back();"></up-text>
+            <up-text class="name" align="center" :text="community.name"></up-text>
+            <up-text class="release" @click="publish()" align="center" text="发布"></up-text>
         </view>
-        <u-line></u-line>
+        <up-line></up-line>
         <view class="input">
-            <u-textarea 
+            <up-textarea
                 class="input"
                 v-model="inputValue"
                 placeholder="请输入内容"
@@ -60,7 +60,7 @@ const back = () => {
                 maxlength="1000"
 				:adjustPosition="false"
                 count >
-            </u-textarea>
+            </up-textarea>
         </view>
     </view>
 </template>

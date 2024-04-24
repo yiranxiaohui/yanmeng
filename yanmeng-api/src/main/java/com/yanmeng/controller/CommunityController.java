@@ -9,7 +9,6 @@ import com.yanmeng.framework.service.CommunityService;
 import com.yanmeng.common.domain.entity.TArticle;
 import com.yanmeng.common.domain.entity.TCommunity;
 import com.yanmeng.common.domain.entity.TLabel;
-import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
