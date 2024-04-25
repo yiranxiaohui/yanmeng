@@ -24,8 +24,8 @@ import java.util.concurrent.CopyOnWriteArraySet;
 public class WebSocket {
     private Session session;
 
-    private static final CopyOnWriteArraySet<WebSocket> webSockets = new CopyOnWriteArraySet<>();
-    private static final ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
+    private static CopyOnWriteArraySet<WebSocket> webSockets = new CopyOnWriteArraySet<>();
+    private static ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
 
     @OnOpen
     public void onOpen(@PathParam("userId") String userId, Session session){
@@ -33,6 +33,7 @@ public class WebSocket {
         webSockets.add(this);
         sessions.put(userId, session);
         log.info("【websocket消息】有新的连接，总数:{}", webSockets.size());
+        log.info("【websocket消息】有新的用户连接,{}", sessions.get(userId));
     }
 
     @OnClose
@@ -48,6 +49,7 @@ public class WebSocket {
     }
 
     public static void sendMessage(String userId, String message){
+        if(sessions.isEmpty()) return;
         Session session = sessions.get(userId);
         if(sessions.isEmpty()) return;
         try {

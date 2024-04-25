@@ -38,6 +38,7 @@ public class ChatController {
     public Result<String> getChatSocketMessage(@RequestParam("q") String q){
         Long userId = (Long) request.getAttribute("userId");
         String reply = gptService.chat(q);
+        System.out.println("userId = " + userId);
         WebSocket.sendMessage(""+userId, "START");
         WebSocket.sendMessage(""+userId, reply);
 //        WebSocket.sendMessage(""+userId, "你好啊，");
