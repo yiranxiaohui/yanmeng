@@ -32,7 +32,7 @@ onShow(() => {
 
 const select = (index : number) => {
     if(isSelect.value) return;
-    if(!optionData.value.at(index)?.isCorrect){
+    if(!optionData.value[index]?.isCorrect){
         style.value[index].backgroundColor = 'rgba(247, 167, 167, 0.39)'
         style.value[index].color = 'red';
         console.log(question.value[page.value - 1].id, optionData.value[index].id)

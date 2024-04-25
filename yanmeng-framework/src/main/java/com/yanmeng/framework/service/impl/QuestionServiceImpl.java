@@ -47,7 +47,6 @@ public class QuestionServiceImpl implements QuestionService {
     private final UserQuestionErrorBaseService userQuestionErrorBaseService;
     private final String ErrorAnalysisExpert = Prompt.ErrorAnalysisExpert.getPrompt();
     private final String ErrorAnalysisSummary = Prompt.ErrorAnalysisSummary.getPrompt();
-
     private final List<Map<String, String>> conversationHistory = new ArrayList<>();
 
 
@@ -137,9 +136,7 @@ public class QuestionServiceImpl implements QuestionService {
         String str = message.getStr("content");//获取返回的消息内容
         error.setErrorAnalysis(str);
         boolean save = userQuestionErrorBaseService.save(error);
-
         if(!save) throw new GlobalException(Status.SAVEERROR);
-
         return str;
 
     }
