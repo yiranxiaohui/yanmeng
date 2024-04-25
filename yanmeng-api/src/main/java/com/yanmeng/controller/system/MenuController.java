@@ -1,4 +1,4 @@
-package com.yanmeng.controller;
+package com.yanmeng.controller.system;
 
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class MenuController {
 
     @GetMapping("/list")
     @Operation(summary = "获取菜单列表")
-    public Result<List<Menu>> getMenuList(){
+    public Result<List<Menu>> getMenuList(@RequestParam(value = "keywords", required = false) String keywords){
         List<Menu> menuList = menuService.getMenuList();
         return Result.ok(Status.SUCCESS, menuList);
     }
