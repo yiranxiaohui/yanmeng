@@ -24,8 +24,8 @@ const init = () => {
             dataList.value.forEach(i => {
                 i.isShow = false;
             });
-			console.log('---')
-            console.log(dataList.value)
+			// console.log('---')
+            // console.log(dataList.value)
         })
 }
 const toExec = (i : Subject) => {

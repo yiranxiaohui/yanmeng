@@ -22,9 +22,7 @@ import java.util.List;
 @Tag(name = "题目模块")
 public class QuestionController {
 
-    @Resource
-    private GPTService gptService;
-    @Resource
+    private final GPTService gptService;
     private final QuestionService questionService;
 
 //    @GetMapping("/list")
@@ -53,8 +51,9 @@ public class QuestionController {
 
     @PostMapping("/error/add")
     public Result<String> addError(@RequestBody TUserQuestionError error){
-        questionService.addError(error);
-        return Result.ok();
+        String errorMsg = questionService.addError(error);
+//        System.out.println("errorMsg = " + errorMsg);
+        return Result.ok(Status.SAVESUCCESS, errorMsg);
     }
 
     @PostMapping("/error/summary")

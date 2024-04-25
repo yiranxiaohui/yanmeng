@@ -22,7 +22,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class GPTServiceImpl implements GPTService {
 
-    private GPTConfig gptConfig;
+    private final GPTConfig gptConfig;
 
     private final List<Map<String, String>> conversationHistory = new ArrayList<>();
     private int chat_flag=0;

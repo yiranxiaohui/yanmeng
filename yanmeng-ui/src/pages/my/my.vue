@@ -21,7 +21,7 @@ onShow(() => {
   // console.log("my页面加载-->")
   user.value = uni.getStorageSync('authInfo')
   // console.log(user)
-  if(user.value === undefined || user.value == null || user.value == ''){
+  if(Object.keys(user).length == 0){
     loginStatus.value = false
     // console.log("未登录")
   }else{
@@ -32,7 +32,7 @@ onShow(() => {
 </script>
 
 <template>
-  <view>
+  <view class="content">
     <view class="u-flex u-flex-y-center u-flex-around user-box u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30" @click="check()">
       <view class="u-m-r-10">
         <u-avatar :size="80" v-if="loginStatus" :src="user.avatar"></u-avatar>
@@ -49,47 +49,44 @@ onShow(() => {
         <u-icon name="arrow-right" color="#969799" size="28"></u-icon>
       </view>
     </view>
-
-    <view class="u-m-t-20">
-      <u-cell-group>
-        <u-cell icon="rmb-circle" title="课程"></u-cell>
-      </u-cell-group>
-    </view>
-
-    <view class="u-m-t-20">
-      <u-cell-group>
-        <u-cell icon="star" title="书架"></u-cell>
-        <u-cell icon="photo" title="云盘"></u-cell>
-        <u-cell icon="coupon" title="小组"></u-cell>
-        <u-cell icon="heart" title="笔记本"></u-cell>
-      </u-cell-group>
-    </view>
-
-    <view class="u-m-t-20">
-      <u-cell-group>
-        <u-cell icon="setting" title="设置"></u-cell>
-      </u-cell-group>
-    </view>
+	<view class="body">
+		<view class="u-m-t-20">
+		  <u-cell-group>
+		    <u-cell icon="rmb-circle" title="课程"></u-cell>
+		  </u-cell-group>
+		</view>
+		
+		<view class="u-m-t-20">
+		  <u-cell-group>
+		    <u-cell icon="star" title="书架"></u-cell>
+		    <u-cell icon="photo" title="云盘"></u-cell>
+		    <u-cell icon="coupon" title="小组"></u-cell>
+		    <u-cell icon="heart" title="笔记本"></u-cell>
+		  </u-cell-group>
+		</view>
+		
+		<view class="u-m-t-20">
+		  <u-cell-group>
+		    <u-cell icon="setting" title="设置"></u-cell>
+		  </u-cell-group>
+		</view>
+	</view>
   </view>
 </template>
 
 <style lang="scss" scoped>
-page{
-  background-color: #ededed;
-}
-
-.camera{
-  width: 54px;
-  height: 44px;
-
-  &:active{
-    background-color: #ededed;
-  }
-}
-.user-box{
-  background-color: #f8f8f8;
-}
-.u-cell-group {
-  background-color: #fff;
+// page{
+//   background-color: #ededed;
+// }
+.content {
+	background-color: #ededed;
+	height: 100%;
+	.user-box{
+		background-color: #f8f8f8;
+	}
+	.body {
+		padding: 5%;
+		background-color: white;
+	}
 }
 </style>

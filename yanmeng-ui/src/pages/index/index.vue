@@ -60,7 +60,7 @@ onShow(() => {
 			<u-toast ref="uToast" />
 		</view>
 		<u-divider text="分割线" :dot="true"></u-divider>
-		<!-- <view class="course">
+		<view class="course">
 			<view class="grid">
 				<view @click="toCourse(item)" class="item" v-for="(item, index) in courseList" :key="index">
 					<view class="view">
@@ -69,7 +69,7 @@ onShow(() => {
 					</view>
 				</view>
 			</view>
-		</view> -->
+		</view>
 	</view>
 </template>
 

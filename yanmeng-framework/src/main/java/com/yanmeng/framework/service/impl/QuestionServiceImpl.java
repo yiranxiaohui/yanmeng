@@ -129,7 +129,7 @@ public class QuestionServiceImpl implements QuestionService {
             JSONArray choices = jsonObject.getJSONArray("choices");
             JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);
             message = result.getJSONObject("message");//获取返回的消息
-            log.info("错误分析:{}", message);
+//            log.info("错误分析:{}", message);
         } catch (
                 HttpException | ConvertException e) {
             return "出现了异常";

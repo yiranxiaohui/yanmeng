@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -90,8 +91,10 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
+    @Transactional
     public boolean articleEdit(TCommunity community, TArticle article) {
         List<TLabel> labelList = getLabelListById(community.getCommunityId());
+        if(CollectionUtils.isEmpty(labelList)) return false;
         article.setLastTime(LocalDateTime.now());
         boolean t;
         if(null == article.getArticleId()){

@@ -18,6 +18,7 @@ public enum Status {
     SUCCESS(200, "获取成功！"),
     UPDATESUCCESS(200, "修改成功！"),
     UPDATEERROR(200, "修改失败！"),
+    SAVESUCCESS(200, "保存成功"),
     USERNOTFOUND(420, "用户不存在"),
     TOKENEXCEPTION(421, "未获取到有效Token，请检查Token"),
     USERALREADYFOUND(422, "用户已存在"),

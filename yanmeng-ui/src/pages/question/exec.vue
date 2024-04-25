@@ -15,7 +15,7 @@ const selectIndex = ref(0)
 const size = ref(0)
 const tagId = ref('')
 const subjectId = ref('')
-
+const errorMsg = ref('')
 onLoad((msg) => {
     // console.log(msg);
     subjectId.value = (msg as unknown as Subject)?.id;
@@ -37,6 +37,10 @@ const select = (index : number) => {
         style.value[index].color = 'red';
         console.log(question.value[page.value - 1].id, optionData.value[index].id)
         saveQuestionError(question.value[page.value - 1].id, optionData.value[index].id)
+            .then((res) => {
+                console.log(res)
+                errorMsg.value =  res as string;
+            })
     }
     optionData.value.forEach((i, index) => {
         if(i.isCorrect){
@@ -69,6 +73,7 @@ const init = () => {
     })
     isSelect.value = false;
     selectIndex.value = 0;
+    errorMsg.value = '';
 }
 
 onLoad((res) => {
@@ -99,6 +104,13 @@ onLoad((res) => {
                 </view>
                 <up-text class="choice" type="info" align="center" text="|" :color="style[index]?.color"></up-text>
                 <up-text class="text" align="left" :text="item.content" :color="style[index]?.color"></up-text>
+            </view>
+        </view>
+        <view class="alaysis" v-if="errorMsg != ''">
+            <up-text text="错误分析：" size="20"></up-text>
+            <up-line size=""></up-line>
+            <view class="text">
+                <up-text :text="errorMsg"></up-text>
             </view>
         </view>
         <view class="footer">
@@ -151,6 +163,12 @@ page {
             .text{
                 flex-grow: 10;
             }
+        }
+    }
+    .alaysis {
+        padding: 5%;
+        .text {
+            padding: 3%;
         }
     }
     .footer{
