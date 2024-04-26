@@ -106,14 +106,14 @@ public class QuestionServiceImpl implements QuestionService {
         error.setUserId(userId);
         error.setTime(LocalDateTime.now());
 
-        QuestionErrorDTO questionError = questionMapper.getQuestionError(error.getQuestionId(), error.getOptionId(), error.getUserId());
-        String jsonStr = JSONUtil.toJsonStr(questionError);
+//        QuestionErrorDTO questionError = questionMapper.getQuestionError(error.getQuestionId(), error.getOptionId(), error.getUserId());
+//        String jsonStr = JSONUtil.toJsonStr(questionError);
 
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("model","gpt-3.5-turbo");
         conversationHistory.add(new HashMap<String, String>() {{
             put("role", "user");
-            put("content",ErrorAnalysisExpert+jsonStr);
+//            put("content",ErrorAnalysisExpert+jsonStr);
         }});
         paramMap.put("messages", conversationHistory);
         JSONObject message = null;
@@ -147,8 +147,8 @@ public class QuestionServiceImpl implements QuestionService {
         List<TUserQuestionError> list = userQuestionErrorBaseService.list(new QueryWrapper().eq("user_id", userId));
         List<QuestionErrorDTO> questionErrorDTOList = new ArrayList<>();
         list.forEach(i -> {
-            QuestionErrorDTO questionError = questionMapper.getQuestionError(i.getQuestionId(), i.getOptionId(), i.getUserId());
-            questionErrorDTOList.add(questionError);
+//            QuestionErrorDTO questionError = questionMapper.getQuestionError(i.getQuestionId(), i.getOptionId(), i.getUserId());
+//            questionErrorDTOList.add(questionError);
         });
         String jsonStr = JSONUtil.toJsonStr(questionErrorDTOList);
         Map<String, Object> paramMap = new HashMap<>();
@@ -176,7 +176,7 @@ public class QuestionServiceImpl implements QuestionService {
             return "出现了异常";
         }
         String str = message.getStr("content");//获取返回的消息内容
-        questionMapper.reviewError(userId,"政治",str);
+//        questionMapper.reviewError(userId,"政治",str);
         return str;
     }
 }

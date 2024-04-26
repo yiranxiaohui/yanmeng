@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TTag;
  * 标签表 映射层。
  *
  * @author admin
- * @since 2024-04-22
+ * @since 2024-04-26
  */
 public interface TagMapper extends BaseMapper<TTag> {
 

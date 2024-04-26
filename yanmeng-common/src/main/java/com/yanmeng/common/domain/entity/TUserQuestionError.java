@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
  * 用户错题本 实体类。
  *
  * @author admin
- * @since 2024-04-22
+ * @since 2024-04-26
  */
 @Data
 @Builder
@@ -25,6 +25,7 @@ public class TUserQuestionError implements Serializable {
      * 用户ID
      */
     private Long userId;
+
     /**
      * 题目ID
      */
@@ -34,12 +35,12 @@ public class TUserQuestionError implements Serializable {
      * 选项ID
      */
     private Long optionId;
+
     /**
      * 日期时间
      */
     private LocalDateTime time;
-    /**
-     * 错误分析
-     */
+
     private String errorAnalysis;
+
 }

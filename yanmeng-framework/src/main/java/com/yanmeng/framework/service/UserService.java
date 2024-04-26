@@ -41,4 +41,6 @@ public interface UserService {
     void updateUserNickNameByUserId(UserInfo userInfo);
 
     void updateUserPhoneByUserId(UserInfo userInfo);
+
+    void deleteUserByUserId(Long userId);
 }

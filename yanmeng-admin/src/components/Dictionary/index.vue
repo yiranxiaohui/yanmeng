@@ -8,8 +8,8 @@
   >
     <el-option
       v-for="option in options"
-      :key="option.value"
-      :label="option.label"
+      :key="option.id"
+      :label="option.value"
       :value="option.value"
     />
   </el-select>
@@ -61,6 +61,7 @@ watch([options, () => props.modelValue], ([newOptions, newModelValue]) => {
 });
 
 function handleChange(val?: string | number | undefined) {
+  // console.log(val);
   emits("update:modelValue", val);
 }
 

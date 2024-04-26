@@ -8,7 +8,6 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.dto.UserInfo;
-import com.yanmeng.common.domain.entity.TSchool;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.common.utils.PasswordUtils;
@@ -167,6 +166,11 @@ public class UserServiceImpl implements UserService {
     public void updateUserPhoneByUserId(UserInfo userInfo) {
         boolean update = userBaseService.updateById(ObjectUtils.toTUser(userInfo));
         if(!update) throw new GlobalException(Status.UPDATEERROR);
+    }
+
+    @Override
+    public void deleteUserByUserId(Long userId) {
+
     }
 
 }

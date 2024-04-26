@@ -2,11 +2,6 @@
 <template>
   <div class="app-container">
     <el-row :gutter="20">
-      <!-- 部门树 -->
-      <!-- <el-col :lg="4" :xs="24" class="mb-[12px]">
-        <dept-tree v-model="queryParams.deptId" @node-click="handleQuery" />
-      </el-col> -->
-
       <!-- 用户列表 -->
       <el-col :lg="20" :xs="24">
         <div class="search-container">
@@ -215,8 +210,8 @@
           <el-input v-model="formData.nickname" placeholder="请输入用户昵称" />
         </el-form-item>
 
-        <el-form-item label="性别" prop="gender">
-          <dictionary v-model="formData.gender" type-code="gender" />
+        <el-form-item label="性别" prop="sex">
+          <dictionary v-model="formData.sex" type-code="sex" />
         </el-form-item>
 
         <el-form-item label="角色" prop="roleIds">
@@ -323,7 +318,6 @@ import {
   exportUser,
   importUser,
 } from "@/api/user";
-import { getDeptOptions } from "@/api/dept";
 import { getRoleOptions } from "@/api/role";
 
 import { UserForm, UserQuery, UserPageVO } from "@/api/user/types";
@@ -343,7 +337,6 @@ const queryParams = reactive<UserQuery>({
 const dateTimeRange = ref("");
 const total = ref(0); // 数据总数
 const pageData = ref<UserPageVO[]>(); // 用户分页数据
-const deptList = ref<OptionType[]>(); // 部门下拉数据源
 const roleList = ref<OptionType[]>(); // 角色下拉数据源
 
 watch(dateTimeRange, (newVal) => {
@@ -451,13 +444,6 @@ async function loadRoleOptions() {
   });
 }
 
-/** 加载部门下拉数据源 */
-async function loadDeptOptions() {
-  getDeptOptions().then((response) => {
-    deptList.value = response.data;
-  });
-}
-
 /**
  * 打开弹窗
  *
@@ -470,7 +456,6 @@ async function openDialog(type: string, id?: number) {
 
   if (dialog.type === "user-form") {
     // 用户表单弹窗
-    // await loadDeptOptions();
     await loadRoleOptions();
     if (id) {
       dialog.title = "修改用户";
@@ -484,7 +469,6 @@ async function openDialog(type: string, id?: number) {
     // 用户导入弹窗
     dialog.title = "导入用户";
     dialog.width = 600;
-    loadDeptOptions();
   }
 }
 

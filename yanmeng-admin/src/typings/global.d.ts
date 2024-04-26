@@ -75,6 +75,7 @@ declare global {
    * 组件数据源
    */
   interface OptionType {
+    id: string;
     /** 值 */
     value: string | number;
     /** 文本 */

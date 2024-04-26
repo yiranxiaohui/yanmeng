@@ -62,7 +62,7 @@ public class SqlCodegen {
         // 设置生成 mapperXml
         globalConfig.enableMapperXml()
                 .setOverwriteEnable(true);
-        globalConfig.setMapperXmlPath(sourceDir + "/src/main/resources/mapper");
+        globalConfig.setMapperXmlPath(sourceDir + "/src/main/resources/base/mapper");
         //设置生成 mapper
         globalConfig.enableMapper()
                 .setOverwriteEnable(true);

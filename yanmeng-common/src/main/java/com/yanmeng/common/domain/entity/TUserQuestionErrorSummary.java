@@ -1,45 +1,34 @@
 package com.yanmeng.common.domain.entity;
 
-
-import java.io.Serializable;
-import java.util.Date;
-
 import com.mybatisflex.annotation.Table;
+import java.io.Serializable;
+import java.sql.Timestamp;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ *  实体类。
+ *
+ * @author admin
+ * @since 2024-04-26
+ */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(value = "t_user_question_error_summary")
 public class TUserQuestionErrorSummary implements Serializable {
-    /**
-     * 用户ID
-     */
+
     private Integer userId;
 
-    /**
-     * 题目类型
-     */
     private String questionType;
 
-    /**
-     * 题目总结分析
-     */
+    private Timestamp createTime;
+
+    private Timestamp updateTime;
+
     private String questionSummary;
-
-    /**
-     * 创建时间
-     */
-    private Date createTime;
-
-    /**
-     * 更新时间
-     */
-    private Date updateTime;
-
 
 }

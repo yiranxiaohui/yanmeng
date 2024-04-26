@@ -74,9 +74,9 @@ export function updateUser(id: number, data: UserForm) {
  */
 export function updateUserPassword(id: number, password: string) {
   return request({
-    url: "/api/v1/users/" + id + "/password",
+    url: "/user/password",
     method: "patch",
-    params: { password: password },
+    params: { userId: id, password: password },
   });
 }
 
@@ -87,7 +87,7 @@ export function updateUserPassword(id: number, password: string) {
  */
 export function deleteUsers(ids: string) {
   return request({
-    url: "/api/v1/users/" + ids,
+    url: "/user/delete" + ids,
     method: "delete",
   });
 }

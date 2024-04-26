@@ -2,6 +2,7 @@ package com.yanmeng.security.filter;
 
 import com.yanmeng.common.domain.Claims;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.security.utils.PermUtils;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -20,8 +21,9 @@ public class PermissionFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, @NotNull HttpServletResponse response, @NotNull FilterChain filterChain) throws ServletException, IOException {
         Claims claims = (Claims) request.getAttribute("claims");
-        String replace = request.getRequestURI().substring(1).replace("/", ":");
-        if(!ObjectUtils.isEmpty(claims) && !claims.getPermissions().contains(replace)){
+        if(ObjectUtils.isEmpty(claims)){
+
+        }else if(!PermUtils.verify(request.getRequestURI(), claims.getPermissions())){
 //            log.error(request.getRequestURI());
             log.error("对于来自"+request.getLocalAddr()+request.getRequestURI()+"的请求,返回" + Status.USERPERMDEFICIENCY.getCode()+",错误信息为：" + Status.USERPERMDEFICIENCY.getMsg());
             throw new AccessDeniedException("Access Denied due to insufficient permissions");

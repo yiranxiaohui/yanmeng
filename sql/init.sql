@@ -91,6 +91,8 @@ insert into t_perm values (null, 'community:article:edit', '/community/article/e
 insert into t_perm values (null, 'menu:edit', '/menu/edit', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'chat', '/chat', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'auth:logout', '/auth/logout', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:dict:sex:options', '/system/dict/sex/options', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:user:delete', '/system/user/delete', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -143,6 +145,8 @@ insert into t_role_perm values (null, 2, 39);
 insert into t_role_perm values (null, 1, 40);
 insert into t_role_perm values (null, 1, 41);
 insert into t_role_perm values (null, 2, 42);
+insert into t_role_perm values (null, 1, 43);
+insert into t_role_perm values (null, 1, 44);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -493,3 +497,12 @@ create table t_user_school (
     school_id bigint not null comment '学校ID'
 ) engine = InnoDB charset = utf8mb4 comment '用户学校表';
 
+drop table if exists t_dict;
+create table t_dict (
+    id bigint not null primary key comment '字典ID',
+    label varchar(64) not null comment '字典名',
+    value varchar(64) not null comment '字典值'
+) engine = InnoDB charset = utf8mb4 comment '字典表';
+insert into t_dict values (1001, 'sex', '男');
+insert into t_dict values (1002, 'sex', '女');
+insert into t_dict values (1003, 'sex', '未知');

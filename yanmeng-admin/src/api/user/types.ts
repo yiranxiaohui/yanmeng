@@ -90,7 +90,7 @@ export interface UserForm {
   /**
    * 性别
    */
-  gender?: number;
+  sex?: number;
   /**
    * 用户ID
    */
