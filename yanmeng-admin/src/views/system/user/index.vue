@@ -133,8 +133,8 @@
 
             <el-table-column label="状态" align="center" prop="status">
               <template #default="scope">
-                <el-tag :type="scope.row.status == '0' ? 'success' : 'info'">{{
-                  scope.row.status == "0" ? "启用" : "禁用"
+                <el-tag :type="scope.row.status == true ? 'success' : 'info'">{{
+                  scope.row.status == true ? "启用" : "禁用"
                 }}</el-tag>
               </template>
             </el-table-column>
@@ -255,16 +255,6 @@
         :model="importData"
         label-width="100px"
       >
-        <el-form-item label="部门">
-          <el-tree-select
-            v-model="importData.deptId"
-            placeholder="请选择部门"
-            :data="deptList"
-            filterable
-            check-strictly
-          />
-        </el-form-item>
-
         <el-form-item label="Excel文件">
           <el-upload
             ref="uploadRef"
@@ -393,8 +383,9 @@ function handleQuery() {
   loading.value = true;
   getUserPage(queryParams)
     .then(({ data }) => {
-      pageData.value = data.list;
-      total.value = data.total;
+      const { records, pageNumber } = data as Page<UserPageVO[]>;
+      pageData.value = records;
+      total.value = pageNumber;
     })
     .finally(() => {
       loading.value = false;

@@ -17,6 +17,14 @@ declare global {
     total: number;
   }
 
+  interface Page<T> {
+    pageNumber: number;
+    pageSize: number;
+    records: T;
+    totalPage: number;
+    totalRow: number;
+  }
+
   /**
    * 页签对象
    */

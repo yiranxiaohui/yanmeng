@@ -19,9 +19,9 @@ export function getUserInfoApi(): AxiosPromise<UserInfo> {
  */
 export function getUserPage(
   queryParams: UserQuery
-): AxiosPromise<PageResult<UserPageVO[]>> {
+): AxiosPromise<Page<UserPageVO[]>> {
   return request({
-    url: "/user/page",
+    url: "/system/user/page",
     method: "get",
     params: queryParams,
   });
@@ -87,7 +87,7 @@ export function updateUserPassword(id: number, password: string) {
  */
 export function deleteUsers(ids: string) {
   return request({
-    url: "/user/delete" + ids,
+    url: "/system/user/delete/" + ids,
     method: "delete",
   });
 }

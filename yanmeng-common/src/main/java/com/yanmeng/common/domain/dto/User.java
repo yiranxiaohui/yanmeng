@@ -1,9 +1,13 @@
 package com.yanmeng.common.domain.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -13,7 +17,8 @@ public class User {
     /**
      * 用户ID
      */
-    private Long userId;
+    @JsonSerialize(using = ToStringSerializer.class)
+    private Long id;
 
     /**
      * 用户名
@@ -44,4 +49,14 @@ public class User {
      * 邮箱
      */
     private String email;
+
+    /**
+     * 账号状态（0正常、1停用）
+     */
+    private Boolean status;
+
+    /**
+     * 创建时间
+     */
+    private LocalDateTime createTime;
 }

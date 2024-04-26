@@ -49,7 +49,7 @@ public class TUser implements Serializable {
     private String nickname;
 
     /**
-     * 性别（0男、1女、2未知）
+     * 性别
      */
     private String sex;
 
@@ -71,12 +71,12 @@ public class TUser implements Serializable {
     /**
      * 账号状态（0正常、1停用）
      */
-    private String status;
+    private Boolean status;
 
     /**
      * 删除标志（0存在、1删除）
      */
-    private String delFlag;
+    private Boolean delFlag;
 
     /**
      * 最后登录IP

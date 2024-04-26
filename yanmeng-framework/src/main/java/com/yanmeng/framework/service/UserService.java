@@ -1,6 +1,8 @@
 package com.yanmeng.framework.service;
 
+import com.mybatisflex.core.paginate.Page;
 import com.yanmeng.common.domain.dto.PageList;
+import com.yanmeng.common.domain.dto.User;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.common.domain.entity.TUser;
@@ -28,7 +30,7 @@ public interface UserService {
 
     Map<String, String> getAvatarAndNicknameByUserId(Long userId);
 
-    PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize);
+    Page<User> getUserListOfPage(Integer pageNum, Integer pageSize);
 
     PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize, String keywords);
 

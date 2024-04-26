@@ -9,8 +9,8 @@ create table t_user (
     avatar varchar(128) default '' comment '头像路径',
     phone varchar(32) comment '电话',
     email varchar(32) comment '邮箱',
-    status char(1) default '0' comment '账号状态（0正常、1停用）',
-    del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
+    status boolean default true comment '账号状态（1启用、0停用）',
+    del_flag boolean default false comment '删除标志（0存在、1删除）',
     last_login_ip varchar(128) default '' comment '最后登录IP',
     last_login_time datetime comment '最后登录时间',
     create_time datetime comment '创建时间',
@@ -18,8 +18,8 @@ create table t_user (
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '用户表';
 
-insert into t_user values (45714692509696,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','小明','男','http://yanmeng.huinao.top:19000/yanmeng/avatar/45714692509696.jpg','18133428421','',0,0,'',now(), now(),  111, '小辉666');
-insert into t_user values (33493272689250304,'admin','1363ae0f4ab34aba9bb87622cf3cde3e$5bf02cd166d6989cf7b363e44b78c7b1','1363ae0f4ab34aba9bb87622cf3cde3e','管理员','男','','18133428421','',0,0,'',now(),'2024-03-03 22:20:28',111,'小辉666');
+insert into t_user values (45714692509696,'xiaoming','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','小明','男','http://yanmeng.huinao.top:19000/yanmeng/avatar/45714692509696.jpg','18133428421','', true , false,'',now(), now(),  111, '小辉666');
+insert into t_user values (33493272689250304,'admin','fcd92f52d5134f33bb60f6032255c5f8$aae7ed27d74de818a26d6e4f571fdbd3','fcd92f52d5134f33bb60f6032255c5f8','管理员','男','','18133428421','', true , false,'',now(),'2024-03-03 22:20:28',111,'小辉666');
 
 drop table if exists t_role;
 create table t_role (

@@ -6,6 +6,7 @@ import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.PageList;
+import com.yanmeng.common.domain.dto.User;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.common.exception.GlobalException;
@@ -117,10 +118,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public PageList<TUser> getUserListOfPage(Integer pageNum, Integer pageSize) {
-        Page<TUser> page = userBaseService.page(Page.of(pageNum, pageSize));
-        List<TUser> tUserList = page.getRecords();
-        return PageList.<TUser>builder().list(tUserList).total(page.getTotalRow()).build();
+    public Page<User> getUserListOfPage(Integer pageNum, Integer pageSize) {
+        Page<TUser> page = userBaseService.page(Page.of(pageNum, pageSize), new QueryWrapper().eq("del_flag", false));
+        return toPageUser(page);
     }
 
     @Override
@@ -169,8 +169,37 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional()
     public void deleteUserByUserId(Long userId) {
+        boolean update = userBaseService.updateById(TUser.builder().id(userId).delFlag(true).build());
+        if(!update) throw new GlobalException(Status.DELETEERROR);
+    }
 
+    public Page<User> toPageUser(Page<TUser> tUserPage){
+        if(tUserPage == null) return null;
+        Page<User> userPage = new Page<>(tUserPage.getPageNumber(), tUserPage.getPageSize(), tUserPage.getTotalRow());
+        List<TUser> records = tUserPage.getRecords();
+        if(records == null) return null;
+        List<User> userList = new ArrayList<>();
+        records.forEach(i -> {
+            userList.add(toUser(i));
+        });
+        userPage.setRecords(userList);
+        return userPage;
+    }
+
+    public User toUser(TUser tUser){
+        return User.builder()
+                .id(tUser.getId())
+                .username(tUser.getUsername())
+                .nickname(tUser.getNickname())
+                .sex(tUser.getSex())
+                .avatar(tUser.getAvatar())
+                .phone(tUser.getPhone())
+                .email(tUser.getEmail())
+                .status(tUser.getStatus())
+                .createTime(tUser.getCreateTime())
+                .build();
     }
 
 }
