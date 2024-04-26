@@ -9,6 +9,7 @@ import com.yanmeng.common.domain.entity.TUserRole;
 import com.yanmeng.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,6 +51,7 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
+    @Transactional
     public void setRoleToUser(Long userId) {
         TRole role = roleBaseService.getOne(new QueryWrapper().eq("code", "USER"));
         boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getId()).build());
