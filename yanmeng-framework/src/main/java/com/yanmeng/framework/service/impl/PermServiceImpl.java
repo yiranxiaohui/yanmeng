@@ -1,12 +1,12 @@
 package com.yanmeng.framework.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.PermBaseService;
 import com.yanmeng.common.base.service.RolePermBaseService;
 import com.yanmeng.common.base.service.UserPermBaseService;
-import com.yanmeng.common.domain.entity.TPerm;
-import com.yanmeng.common.domain.entity.TRolePerm;
-import com.yanmeng.common.domain.entity.TUserPerm;
+import com.yanmeng.common.domain.dto.QuestionErrorDTO;
+import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.framework.service.PermService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -56,4 +56,5 @@ public class PermServiceImpl implements PermService {
         List<TPerm> tPermList = permBaseService.listByIds(permIdList);
         return tPermList.stream().map(TPerm::getPermName).collect(Collectors.toSet());
     }
+
 }
