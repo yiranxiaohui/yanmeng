@@ -4,19 +4,20 @@ import type { Course } from '@/api/course/types'
 import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 const listSwiper = ref([
+  '/static/0.png',
 	'/static/1.jpg',
 	'/static/2.jpg',
 ])
 const keyword = ref('')
 const baseList = ref([
-	{ url: '', name: 'photo', title: '招生信息' },
-	{ url: '/pages/school/index', name: 'lock', title: '院校信息' },
-	{ url: '', name: 'file-text', title: '报名信息' },
-	{ url: '/pages/rese/rese', name: 'bookmark', title: '自习室' },
-	{ url: '/pages/question/index', name: 'edit-pen', title: '刷题' },
-	{ url: '', name: 'bag', title: '商城' },
-	{ url: '', name: 'server-man', title: '客服' },
-	{ url: '', name: 'more-circle', title: '更多' },
+  { url: '', iconSrc: '/static/home/admissions.png', title: '招生信息' },
+  { url: '/pages/school/index', iconSrc: '/static/home/college.png', title: '院校信息' },
+  { url: '', iconSrc: '/static/home/apply.png', title: '报名信息' },
+  { url: '/pages/rese/rese', iconSrc: '/static/home/study-room.png', title: '自习室' },
+  { url: '/pages/question/index', iconSrc: '/static/home/review-questions.png', title: '刷题' },
+  { url: '', iconSrc: '/static/home/mall.png', title: '商城' },
+  { url: '', iconSrc: '/static/home/senior.png', title: '1对1' },
+  { url: '', iconSrc: '/static/home/choose-school.png', title: 'AI择校' },
 ])
 const courseList = ref([] as Course[])
 const click = (index : number) => {
@@ -52,8 +53,8 @@ onShow(() => {
 			<u-grid :border="false" @click="click" col="4">
 				<u-grid-item class="u-p-b-30" v-for="(baseListItem,baseListIndex) in baseList"
 					:key="baseListIndex">
-					<u-icon :customStyle="{paddingTop:20+'rpx'}" class="grid-icon"
-						:name="baseListItem.name" :size="22"></u-icon>
+					<up-image :customStyle="{paddingTop:20+'rpx'}" class="grid-icon"
+						:src="baseListItem.iconSrc" width="25px" height="25px" :size="22"></up-image>
 					<text class="grid-text">{{baseListItem.title}}</text>
 				</u-grid-item>
 			</u-grid>
