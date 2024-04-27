@@ -35,4 +35,10 @@ public class MenuController {
         List<Route> routeList = menuService.getMenuRouteList();
         return Result.ok(Status.SUCCESS, routeList);
     }
+
+    @GetMapping("/options")
+    public Result<List<String>> getMenuOptions(){
+//        menuService
+        return null;
+    }
 }

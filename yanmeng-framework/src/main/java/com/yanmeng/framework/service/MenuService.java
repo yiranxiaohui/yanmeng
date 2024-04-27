@@ -9,4 +9,6 @@ public interface MenuService {
     List<Menu> getMenuList();
 
     List<Route> getMenuRouteList();
+
+
 }
