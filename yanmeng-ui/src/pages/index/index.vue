@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getCourseList } from '@/api/course/course'
+import { checkStatus } from '@/api/auth/index'
 import type { Course } from '@/api/course/types'
 import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
@@ -31,6 +32,7 @@ const toCourse = (item: Course) => {
 	})
 }
 onShow(() => {
+	checkStatus()
 	console.log('onShow')
 	// 获取课程列表
 	getCourseList()
