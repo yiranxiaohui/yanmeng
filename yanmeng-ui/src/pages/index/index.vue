@@ -6,8 +6,9 @@ import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
 const listSwiper = ref([
   '/static/0.png',
-	'/static/2.jpg',
-	'/static/2.jpg',
+	'/static/1.jpg',
+  '/static/2.jpg',
+  '/static/3.jpg',
 ])
 const keyword = ref('')
 const baseList = ref([
