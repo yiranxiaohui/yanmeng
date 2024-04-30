@@ -1,6 +1,8 @@
 package com.yanmeng.framework.service;
 
+import com.mybatisflex.core.paginate.Page;
 import com.yanmeng.common.domain.dto.RoleOption;
+import com.yanmeng.common.domain.entity.TRole;
 
 import java.util.List;
 import java.util.Set;
@@ -27,4 +29,6 @@ public interface RoleService {
     void setRoleToUser(Long userId);
 
     List<RoleOption> getRoleOptions();
+
+    Page<TRole> getRoleListPage(Integer pageNum, Integer pageSize);
 }

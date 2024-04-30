@@ -31,7 +31,7 @@ export function listMenus(queryParams: MenuQuery): AxiosPromise<MenuVO[]> {
  */
 export function getMenuOptions(): AxiosPromise<OptionType[]> {
   return request({
-    url: "/api/v1/menus/options",
+    url: "/system/menu/options",
     method: "get",
   });
 }
@@ -43,7 +43,7 @@ export function getMenuOptions(): AxiosPromise<OptionType[]> {
  */
 export function getMenuForm(id: number): AxiosPromise<MenuForm> {
   return request({
-    url: "/api/v1/menus/" + id + "/form",
+    url: "/system/menu/" + id + "/form",
     method: "get",
   });
 }
@@ -55,7 +55,7 @@ export function getMenuForm(id: number): AxiosPromise<MenuForm> {
  */
 export function addMenu(data: MenuForm) {
   return request({
-    url: "/api/v1/menus",
+    url: "/system/menu/save",
     method: "post",
     data: data,
   });
@@ -67,9 +67,9 @@ export function addMenu(data: MenuForm) {
  * @param id
  * @param data
  */
-export function updateMenu(id: string, data: MenuForm) {
+export function updateMenu(data: MenuForm) {
   return request({
-    url: "/api/v1/menus/" + id,
+    url: "/system/menu/update",
     method: "put",
     data: data,
   });

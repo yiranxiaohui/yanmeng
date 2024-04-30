@@ -22,10 +22,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 用户表 服务层实现。
@@ -175,6 +173,40 @@ public class UserServiceImpl implements UserService {
         if(!update) throw new GlobalException(Status.DELETEERROR);
     }
 
+    @Override
+    public User getUserById(Long id) {
+        TUser tUser = userBaseService.getById(id);
+        Set<String> roles = getRoleSet(id);
+        return toUser(tUser, roles);
+    }
+
+    @Override
+    @Transactional
+    public void updateUser(User user) {
+//        System.out.println("user = " + user);
+        TUser tUser = toTUser(user);
+        boolean update = userBaseService.updateById(tUser);
+        if(!CollectionUtils.isEmpty(user.getRoles())){
+            user.getRoles().forEach(i -> {
+                TRole tRole = roleBaseService.getOne(new QueryWrapper().eq("name", i));
+                if(!userRoleBaseService.exists(new QueryWrapper().eq("user_id", user.getId()).eq("role_id", tRole.getId()))){
+                    boolean save = userRoleBaseService.save(TUserRole.builder().userId(user.getId()).roleId(tRole.getId()).build());
+                    if(!save) throw new RuntimeException();
+                }
+            });
+        }
+        if(!update) throw new RuntimeException();
+    }
+
+    public Set<String> getRoleSet(Long userId){
+        List<TUserRole> userRoleList = userRoleBaseService.list(new QueryWrapper().eq("user_id", userId));
+        if(CollectionUtils.isEmpty(userRoleList)) return null;
+        Set<Long> roleIds = userRoleList.stream().map(TUserRole::getRoleId).collect(Collectors.toSet());
+        List<TRole> tRoles = roleBaseService.listByIds(roleIds);
+        if(CollectionUtils.isEmpty(tRoles)) return null;
+        return tRoles.stream().map(TRole::getName).collect(Collectors.toSet());
+    }
+
     public Page<User> toPageUser(Page<TUser> tUserPage){
         if(tUserPage == null) return null;
         Page<User> userPage = new Page<>(tUserPage.getPageNumber(), tUserPage.getPageSize(), tUserPage.getTotalRow());
@@ -186,6 +218,24 @@ public class UserServiceImpl implements UserService {
         });
         userPage.setRecords(userList);
         return userPage;
+    }
+
+    public TUser toTUser(User user){
+        return TUser.builder()
+                .id(user.getId())
+                .username(user.getUsername())
+                .nickname(user.getNickname())
+                .sex(user.getSex())
+                .phone(user.getPhone())
+                .email(user.getEmail())
+                .status(user.getStatus())
+                .build();
+    }
+
+    public User toUser(TUser tUser, Set<String> roles){
+        User user = toUser(tUser);
+        user.setRoles(roles);
+        return user;
     }
 
     public User toUser(TUser tUser){

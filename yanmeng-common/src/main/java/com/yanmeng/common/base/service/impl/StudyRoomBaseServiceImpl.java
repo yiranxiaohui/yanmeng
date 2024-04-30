@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 自习室表 服务层实现。
  *
  * @author admin
- * @since 2024-04-26
+ * @since 2024-04-30
  */
 @Service
 public class StudyRoomBaseServiceImpl extends ServiceImpl<StudyRoomMapper, TStudyRoom> implements StudyRoomBaseService {

@@ -93,6 +93,9 @@ insert into t_perm values (null, 'chat', '/chat', 2, '0', '0', now(), 1001, '小
 insert into t_perm values (null, 'auth:logout', '/auth/logout', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:dict:sex:options', '/system/dict/sex/options', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:user:delete', '/system/user/delete', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'popular', '/popular', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'schools:popular', '/schools/popular', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'system:menu', '/system/menu', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -147,6 +150,9 @@ insert into t_role_perm values (null, 1, 41);
 insert into t_role_perm values (null, 2, 42);
 insert into t_role_perm values (null, 1, 43);
 insert into t_role_perm values (null, 1, 44);
+insert into t_role_perm values (null, 2, 45);
+insert into t_role_perm values (null, 2, 46);
+insert into t_role_perm values (null, 1, 47);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -339,21 +345,23 @@ insert into t_community_article values (null, 1, 123456);
 
 drop table if exists t_menu;
 create table t_menu (
-    id bigint not null primary key comment '菜单ID',
+    id bigint(64) not null primary key comment '菜单ID',
     parent_id bigint comment '父菜单ID',
     name varchar(32) not null comment '菜单名称',
     type varchar(32) comment '菜单类型',
     path varchar(64) comment '菜单路径',
     component varchar(64) not null comment '组件路径',
     sort int comment '菜单次序',
-    hidden boolean comment '菜单是否隐藏',
+    visible boolean comment '菜单是否显示',
     icon varchar(255) not null comment '图标',
     redirect varchar(64) comment '跳转路径',
     perm varchar(64) comment '按钮权限标识'
 ) engine = InnoDB charset = utf8mb4 comment '菜单表';
 
-insert into t_menu values (1, 0, '系统管理', 'CATALOG', '/system', 'Layout', 1, false, 'system', '/system/user', null);
-insert into t_menu values (2, 1, '用户管理', 'Menu', 'user', 'system/user/index', 1, false, 'user', null, null);
+insert into t_menu values (1, 0, '系统管理', 'CATALOG', '/system', 'Layout', 1, true, 'system', '/system/user', null);
+insert into t_menu values (2, 1, '用户管理', 'MENU', 'user', 'system/user/index', 1, true, 'user', null, null);
+insert into t_menu values (3, 1, '菜单管理', 'MENU', 'menu', 'system/menu/index', 2, true, 'menu', null, null);
+
 
 drop table if exists t_menu_role;
 create table t_menu_role (

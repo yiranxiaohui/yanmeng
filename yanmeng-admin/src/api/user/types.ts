@@ -95,7 +95,7 @@ export interface UserForm {
    * 用户ID
    */
   id?: number;
-  mobile?: string;
+  phone?: string;
   /**
    * 昵称
    */
@@ -103,7 +103,7 @@ export interface UserForm {
   /**
    * 角色ID集合
    */
-  roleIds?: number[];
+  roles?: string[];
   /**
    * 用户状态(1:正常;0:禁用)
    */

@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Data
 @Builder
@@ -54,6 +55,11 @@ public class User {
      * 账号状态（0正常、1停用）
      */
     private Boolean status;
+
+    /**
+     * 角色集合
+     */
+    private Set<String> roles;
 
     /**
      * 创建时间
