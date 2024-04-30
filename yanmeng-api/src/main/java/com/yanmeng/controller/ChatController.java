@@ -76,14 +76,20 @@ public class ChatController {
         return gptService.clearChat();
     }
 
+    /**
+     * 报考助教
+     * @param chatRequestDTO
+     * @return
+     */
     @PostMapping("/database")
-    public ChatResponseDTO chat(@RequestBody ChatRequestDTO request) {
-        String sessionId = request.getSessionId(); // 前端应该传递会话ID
+    public ChatResponseDTO chat(@RequestBody ChatRequestDTO chatRequestDTO) {
+
+        String sessionId = chatRequestDTO.getSessionId(); // 前端应该传递会话ID
         if (sessionId == null || sessionId.isEmpty()) {
             sessionId = UUID.randomUUID().toString(); // 利用UUID生成新的会话ID
         }
 
-        ChatResponseDTO response = chatService.chatWithDatabase(sessionId, request.getContent());
+        ChatResponseDTO response = chatService.chatWithDatabase(sessionId, chatRequestDTO.getContent());
 
         return response;
     }

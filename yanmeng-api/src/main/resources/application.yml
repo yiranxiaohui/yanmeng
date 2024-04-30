@@ -70,7 +70,7 @@ chatgpt:
   isContinuous: true
   langchainUrl: http://www.openx.icu:8080
   langchainMode: openai-api #通义千问: Qwen-1_8B-Chat-Int4(本地)
-  knowledgeBaseName: National University Data
+  knowledgeBaseName: University
 minio:
   url: http://yanmeng.huinao.top:19000
   accessKey: yanmeng

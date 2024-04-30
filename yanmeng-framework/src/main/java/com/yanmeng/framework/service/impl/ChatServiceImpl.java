@@ -1,15 +1,15 @@
 package com.yanmeng.framework.service.impl;
 
 import com.alibaba.fastjson2.JSON;
-import com.yanmeng.common.domain.ChatRecord;
+import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.base.service.ChatRecordBaseService;
 import com.yanmeng.common.domain.dto.ChatResponseDTO;
-import com.yanmeng.common.domain.dto.HistoryItem;
-import com.yanmeng.common.mapper.ChatRecordMapper;
+import com.yanmeng.common.domain.entity.TChatRecord;
 import com.yanmeng.common.utils.HttpUtils;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.ChatService;
+import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.sql.Timestamp;
@@ -22,14 +22,19 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class ChatServiceImpl implements ChatService {
 
-    private final ChatRecordMapper chatRecordMapper;
+    @Resource
+    private ChatRecordBaseService chatRecordBaseService;
+    @Resource
     private final GPTConfig gptConfig;
 
     @Override
     public ChatResponseDTO chatWithDatabase(String sessionId, String content) {
-
-//        List<HistoryItem> historySum = chatRecordMapper.selectBySessionId(sessionId);
-        List<HistoryItem> historySum = new ArrayList<>();
+//      List<HistoryItem> historySum = chatRecordMapper.selectBySessionId(sessionId)
+        QueryWrapper qw = QueryWrapper.create();
+        qw.select("role","content")
+                .eq("session_id",sessionId)
+                .from("t_chat_record");
+        List<TChatRecord> historySum = chatRecordBaseService.list(qw);
         // 构建请求参数
         Map<String, Object> requestObj = new HashMap<>();
         requestObj.put("query", content);
@@ -38,7 +43,7 @@ public class ChatServiceImpl implements ChatService {
         requestObj.put("score_threshold", 0.6);
         // 假设HistoryItem类已经按照需要存在，有role和content字段
         List<Map<String, String>> history = new ArrayList<>();
-        for (HistoryItem historyItem : historySum) {
+        for (TChatRecord historyItem : historySum) {
             if (historyItem.getContent() != null && historyItem.getRole() != null) {
                 Map<String, String> itemMap = new HashMap<>();
                 // 这里假设role字段应该是"user"或"assistant"，而content包含实际内容
@@ -59,24 +64,24 @@ public class ChatServiceImpl implements ChatService {
         requestObj.put("max_tokens", gptConfig.getMaxTokens());
         requestObj.put("prompt_name", "default");
 
-        ChatRecord userRecord = new ChatRecord();
+        TChatRecord userRecord = new TChatRecord();
         userRecord.setSessionId(sessionId);
         userRecord.setRole("user");
         userRecord.setContent(content);
         userRecord.setTimestamp(new Timestamp(System.currentTimeMillis()));
-//        chatRecordMapper.insert(userRecord);
+        chatRecordBaseService.save(userRecord);
 
         // 调用API
         ChatResponseDTO response = HttpUtils.chatWithAssistant(gptConfig.getLangchainUrl()+"/chat/knowledge_base_chat", requestObj);
         response.setSessionId(sessionId);
 
         // 保存聊天记录
-        ChatRecord assistantRecord = new ChatRecord();
+        TChatRecord assistantRecord = new TChatRecord();
         assistantRecord.setSessionId(sessionId);
         assistantRecord.setRole("assistant");
         assistantRecord.setContent(response.getContent());
         assistantRecord.setTimestamp(new Timestamp(System.currentTimeMillis()));
-//        chatRecordMapper.insert(assistantRecord);
+        chatRecordBaseService.save(assistantRecord);
 
         return response;
     }
