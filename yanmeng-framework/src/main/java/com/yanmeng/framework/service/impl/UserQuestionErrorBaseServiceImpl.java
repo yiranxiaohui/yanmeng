@@ -1,9 +1,9 @@
-package com.yanmeng.common.base.service.impl;
+package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
+import com.yanmeng.framework.service.UserQuestionErrorBaseService;
 import com.yanmeng.common.domain.entity.TUserQuestionError;
 import com.yanmeng.common.mapper.UserQuestionErrorMapper;
-import com.yanmeng.common.base.service.UserQuestionErrorBaseService;
 import org.springframework.stereotype.Service;
 
 /**
