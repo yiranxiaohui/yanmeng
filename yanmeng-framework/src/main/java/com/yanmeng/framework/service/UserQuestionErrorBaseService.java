@@ -1,4 +1,4 @@
-package com.yanmeng.common.base.service;
+package com.yanmeng.framework.service;
 
 import com.mybatisflex.core.service.IService;
 import com.yanmeng.common.domain.entity.TUserQuestionError;
