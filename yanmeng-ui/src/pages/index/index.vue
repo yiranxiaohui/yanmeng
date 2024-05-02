@@ -18,7 +18,7 @@ const baseList = ref([
   { url: '/pages/rese/rese', iconSrc: '/static/home/study-room.png', title: '自习室' },
   { url: '/pages/question/index', iconSrc: '/static/home/review-questions.png', title: '刷题' },
   { url: '', iconSrc: '/static/home/mall.png', title: '商城' },
-  { url: '', iconSrc: '/static/home/senior.png', title: '1对1' },
+  { url: '/pages/teacher/apply', iconSrc: '/static/home/senior.png', title: '报考助教' },
   { url: '', iconSrc: '/static/home/choose-school.png', title: 'AI择校' },
 ])
 const courseList = ref([] as Course[])

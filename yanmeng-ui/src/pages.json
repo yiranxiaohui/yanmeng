@@ -150,6 +150,12 @@
 			"style": {
 				"navigationBarTitleText": "院校详情"
 			}
+		},
+		{
+			"path": "pages/teacher/apply",
+			"style": {
+				"navigationBarTitleText": "报考助教"
+			}
 		}
 	],
 	"tabBar": {
