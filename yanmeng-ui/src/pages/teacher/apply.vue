@@ -2,7 +2,7 @@
 import type { AuthInfo } from '@/api/auth/types';
 import { inquiry } from '@/api/chat';
 import type { Chat, Message } from '@/api/chat/types';
-import { onShow } from '@dcloudio/uni-app';
+import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 const quiz = ref('');
@@ -23,12 +23,12 @@ const submit = () => {
         })
     quiz.value = '';
 }
-onShow(() => {
+onLoad(() => {
     init();
 })
 const init = () => {
     authInfo.value = uni.getStorageSync('authInfo') as AuthInfo;
-
+    chat.value.push({quiz: '', reply: '我是研梦平台的报考助教，专注于提供针对性的考研咨询服务。'})
 }
 </script>
 
@@ -37,7 +37,7 @@ const init = () => {
         <view class="list">
             <up-list style="height: 100%;">
                 <up-list-item v-for="(item, index) in chat" :key="index">
-                    <view class="user">
+                    <view class="user" v-if="item.quiz != ''">
                         <up-text class="text" :text="item.quiz"></up-text>
                         <up-avatar class="avatar" :src="authInfo.avatar"></up-avatar>
                     </view>
