@@ -1,26 +1,34 @@
 <script setup lang="ts">
+import type { AuthInfo } from '@/api/auth/types';
 import { inquiry } from '@/api/chat';
 import type { Chat, Message } from '@/api/chat/types';
+import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 const quiz = ref('');
 const chat = ref([] as Chat[]);
 const session = ref('')
+const authInfo = ref({} as AuthInfo)
+const size = ref(0)
+
 
 const submit = () => {
-    const data = {
-        sessionId: session.value,
-        content: quiz.value
-    } as Message;
-    console.log(data)
-    inquiry(data)
+    chat.value.push({quiz: quiz.value, reply: '···'});
+    inquiry({sessionId: session.value, content: quiz.value})
         .then((res) => {
-            const msg = quiz.value;
             const {sessionId, content} = res as Message;
             session.value = sessionId;
-            chat.value.push({quiz: msg, reply: content});
-            console.log(chat.value)
+            chat.value[size.value].reply = content;
+            size.value++;
         })
+    quiz.value = '';
+}
+onShow(() => {
+    init();
+})
+const init = () => {
+    authInfo.value = uni.getStorageSync('authInfo') as AuthInfo;
+
 }
 </script>
 
@@ -29,8 +37,14 @@ const submit = () => {
         <view class="list">
             <up-list style="height: 100%;">
                 <up-list-item v-for="(item, index) in chat" :key="index">
-                    <up-avatar src="http://yanmeng.huinao.top:19000/yanmeng/avatar/teacher.png"></up-avatar>
-                    <up-text :text="item.reply"></up-text>
+                    <view class="user">
+                        <up-text class="text" :text="item.quiz"></up-text>
+                        <up-avatar class="avatar" :src="authInfo.avatar"></up-avatar>
+                    </view>
+                    <view class="row">
+                        <up-avatar class="avatar" src="http://yanmeng.huinao.top:19000/yanmeng/avatar/teacher.png"></up-avatar>
+                        <up-text class="text" :text="item.reply"></up-text>
+                    </view>
                 </up-list-item>
             </up-list>
         </view>
@@ -59,8 +73,42 @@ page {
     flex-direction: column;
     .list {
         height: 94%;
+        .row {
+            display: flex;
+            flex-direction: row;
+            padding: 3%;
+            .avatar {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                // padding-top: 5%;
+                // margin-right: 2%;
+            }
+            .text {
+                background-color: white;
+                border-radius: 10px;
+                padding: 3%;
+            }
+        }
+        .user {
+            display: flex;
+            flex-direction: row;
+            padding: 3%;
+            .avatar {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-left: 2%;
+            }
+            .text {
+                background-color: white;
+                border-radius: 10px;
+                padding: 3%;
+            }
+        }
     }
     .bottom {
+        background-color: #f0ebeb7e;
         height: 6%;
         display: flex;
         flex-direction: row;
