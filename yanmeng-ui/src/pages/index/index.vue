@@ -20,7 +20,9 @@ const baseList = ref([
   { url: '/pages/teacher/apply', iconSrc: '/static/home/senior.png', title: '1对1' },
   { url: '', iconSrc: '/static/home/choose-school.png', title: 'AI择校' },
 ])
-const courseList = ref([] as Course[])
+const courseList = ref([
+	{id:1, title: ''}
+] as Course[])
 const click = (index : number) => {
 	uni.navigateTo({
       url: baseList.value[index].url,
@@ -63,12 +65,24 @@ onShow(() => {
 		</view>
 		<u-divider text="分割线" :dot="true"></u-divider>
 		<view class="course">
-			<view class="grid">
+			<up-text style="padding-left: 3%;" text="推荐课程列表" size="16"></up-text>
+			<!-- <view class="grid">
 				<view @click="toCourse(item)" class="item" v-for="(item, index) in courseList" :key="index">
 					<view class="view">
 						<u-image :src="item.cover" width="80" height="80"></u-image>
 						<up-text :text="item.title" align="center" size="10" lines="2"></up-text>
 					</view>
+				</view>
+			</view> -->
+			<view class="item" v-for="(item, index) in courseList">
+				<view class="left">
+					<u-image :src="item.cover" width="80" height="100"></u-image>
+				</view>
+				<view>
+					<up-text class="text" :text="item.title" bold="true"></up-text>
+					<up-text class="text" :text="item.description" type="info" size="12"></up-text>
+					<up-text class="text" text="￥0" type="success"></up-text>
+					<up-text class="text" text="10人参加" type="info"></up-text>
 				</view>
 			</view>
 		</view>
@@ -86,22 +100,36 @@ onShow(() => {
 .course {
 	margin: 3%;
 	border-radius: 10px;
-	.grid {
+	.item {
+		border-radius: 10px;
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		.item {
-			margin: 3%;
-			width: 40%;
-			.view {
-				border-radius: 10px;
-				background-color: rgba(80, 170, 68, 0.329);
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				padding: 4%;
-			}
+		flex-direction: row;
+		margin: 3%;
+		padding: 2%;
+		background-color: #ededed5d;
+		.left {
+			padding-right: 1%;
+		}
+		.text {
+			padding: 1%;
 		}
 	}
+	// .grid {
+	// 	display: flex;
+	// 	flex-wrap: wrap;
+	// 	justify-content: center;
+	// 	.item {
+	// 		margin: 3%;
+	// 		width: 40%;
+	// 		.view {
+	// 			border-radius: 10px;
+	// 			background-color: rgba(80, 170, 68, 0.329);
+	// 			display: flex;
+	// 			flex-direction: column;
+	// 			align-items: center;
+	// 			padding: 4%;
+	// 		}
+	// 	}
+	// }
 }
 </style>

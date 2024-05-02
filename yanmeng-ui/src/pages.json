@@ -63,6 +63,12 @@
 			}
 		},
 		{
+			"path": "pages/teacher/apply",
+			"style": {
+				"navigationBarTitleText": "助教推荐"
+			}
+		},
+		{
 			"path": "pages/community/list",
 			"style": {
 				"navigationBarTitleText": "社区"
