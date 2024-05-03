@@ -98,13 +98,19 @@
 		{
 			"path": "pages/question/index",
 			"style": {
-				"navigationBarTitleText": "题单"
+				"navigationBarTitleText": "刷题"
+			}
+		},
+		{
+			"path": "pages/question/practise",
+			"style": {
+				"navigationBarTitleText": "同步练习"
 			}
 		},
 		{
 			"path": "pages/question/exec",
 			"style": {
-				"navigationBarTitleText": "刷题"
+				"navigationBarTitleText": "马克思主义原理"
 			}
 		},
 		{
