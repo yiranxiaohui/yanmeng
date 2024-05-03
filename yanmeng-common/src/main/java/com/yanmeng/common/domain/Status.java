@@ -45,8 +45,8 @@ public enum Status {
     USERPASSWORDUPDATEERROR(532, "用户密码修改失败"),
     SUBJECTNOTFOUND(5000, "你没有权限访问该题单"),
     SAVEERROR(500, "保存错误"),
-   SELECTERROR(555, "查询错误");
-
+    SELECTERROR(555, "查询错误"),
+    APIERROR(600, "API请求错误");
 
     private final Integer code;
     private final String msg;

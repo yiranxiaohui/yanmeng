@@ -1,22 +1,40 @@
 package com.yanmeng.framework.service.impl;
 
+import cn.hutool.core.convert.ConvertException;
+import cn.hutool.http.HttpException;
+import cn.hutool.http.HttpRequest;
+import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
+import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.SchoolBaseService;
 import com.yanmeng.common.base.service.UserSchoolBaseService;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.Reply;
 import com.yanmeng.common.domain.dto.School;
 import com.yanmeng.common.domain.entity.TSchool;
 import com.yanmeng.common.domain.entity.TUserSchool;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.framework.service.SchoolService;
 import lombok.RequiredArgsConstructor;
+import org.apache.http.HttpEntity;
+import org.apache.http.ParseException;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.http.util.EntityUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -100,6 +118,28 @@ public class SchoolServiceImpl implements SchoolService {
     public Page<School> getSchoolPage(Integer pageNumber, Integer pageSize) {
         Page<TSchool> list = schoolBaseService.page(Page.of(pageNumber, pageSize));
         return toPage(list);
+    }
+
+    @Override
+    public Reply predictedScore(String schoolName, String specialName) {
+        // 获得Http客户端(可以理解为:你得先有一个浏览器;注意:实际上HttpClient与浏览器是不一样的)
+        CloseableHttpClient httpClient = HttpClientBuilder.create().build();
+
+        String url = "http://www.openx.icu:1111/predict?"+
+                     "schoolName="+schoolName+"&"+
+                     "specialName="+specialName;
+
+        try {
+            String body = HttpRequest.post(url)
+                    .header("Content-Type", "application/json")
+                    .execute()
+                    .body();
+            System.out.println("body = " + body);
+            Reply reply = JSON.parseObject(body, Reply.class);
+            return reply;
+        } catch (HttpException | ConvertException e) {
+            return null;
+        }
     }
 
     public Page<School> toPage(Page<TSchool> page) {
