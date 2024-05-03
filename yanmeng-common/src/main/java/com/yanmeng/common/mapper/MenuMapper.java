@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TMenu;
  * 菜单表 映射层。
  *
  * @author admin
- * @since 2024-04-26
+ * @since 2024-04-30
  */
 public interface MenuMapper extends BaseMapper<TMenu> {
 

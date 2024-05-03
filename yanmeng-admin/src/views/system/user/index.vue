@@ -214,20 +214,20 @@
           <dictionary v-model="formData.sex" type-code="sex" />
         </el-form-item>
 
-        <el-form-item label="角色" prop="roleIds">
-          <el-select v-model="formData.roleIds" multiple placeholder="请选择">
+        <el-form-item label="角色" prop="roles">
+          <el-select v-model="formData.roles" multiple placeholder="请选择">
             <el-option
               v-for="item in roleList"
-              :key="item.value"
+              :key="item.id"
               :label="item.label"
-              :value="item.value"
+              :value="item.label"
             />
           </el-select>
         </el-form-item>
 
         <el-form-item label="手机号码" prop="mobile">
           <el-input
-            v-model="formData.mobile"
+            v-model="formData.phone"
             placeholder="请输入手机号码"
             maxlength="11"
           />
@@ -490,7 +490,8 @@ const handleSubmit = useThrottleFn(() => {
         const userId = formData.id;
         loading.value = true;
         if (userId) {
-          updateUser(userId, formData)
+          // console.log(formData);
+          updateUser(formData)
             .then(() => {
               ElMessage.success("修改用户成功");
               closeDialog();

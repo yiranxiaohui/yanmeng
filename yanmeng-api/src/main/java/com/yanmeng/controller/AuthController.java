@@ -33,7 +33,7 @@ public class AuthController {
     @PostMapping("/login")
     public Result<LoginResponseDTO> login(@RequestBody LoginRequestDTO login){
         LoginResponseDTO loginDTO = authService.login(login);
-        return Result.ok(Status.LOGINSUCCESS.getMsg(), loginDTO);
+        return Result.ok(Status.LOGINSUCCESS, loginDTO);
     }
 
     @PostMapping("/register")
