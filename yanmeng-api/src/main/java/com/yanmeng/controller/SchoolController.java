@@ -3,6 +3,8 @@ package com.yanmeng.controller;
 import com.mybatisflex.core.paginate.Page;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.ChatDTO;
+import com.yanmeng.common.domain.dto.Reply;
 import com.yanmeng.common.domain.dto.School;
 import com.yanmeng.common.domain.entity.TSchool;
 import com.yanmeng.framework.service.SchoolService;
@@ -46,5 +48,17 @@ public class SchoolController {
     public Result<School> getSchoolInfo(@RequestParam("id") Long id){
         School school = schoolService.getSchoolInfo(id);
         return Result.ok(Status.SUCCESS, school);
+    }
+
+    /**
+     * 预测分数
+     * @param schoolName, specialName
+     * @return
+     */
+    @PostMapping("/predict")
+    public Result<Reply> predictedScore(@RequestParam String schoolName, @RequestParam String specialName){
+        Reply reply = schoolService.predictedScore(schoolName,specialName);
+        if(reply == null) return Result.fail(Status.APIERROR);
+        return Result.ok(Status.SUCCESS, reply);
     }
 }

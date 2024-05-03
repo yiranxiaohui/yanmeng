@@ -1,6 +1,7 @@
 package com.yanmeng.framework.service;
 
 import com.mybatisflex.core.paginate.Page;
+import com.yanmeng.common.domain.dto.Reply;
 import com.yanmeng.common.domain.dto.School;
 import com.yanmeng.common.domain.entity.TSchool;
 
@@ -26,4 +27,6 @@ public interface SchoolService {
     School getSchoolInfo(Long id);
 
     Page<School> getSchoolPage(Integer pageNumber, Integer pageSize);
+
+    Reply predictedScore(String schoolName, String specialName);
 }
