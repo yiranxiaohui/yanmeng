@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserRole;
  * 用户角色表 映射层。
  *
  * @author admin
- * @since 2024-04-30
+ * @since 2024-04-26
  */
 public interface UserRoleMapper extends BaseMapper<TUserRole> {
 

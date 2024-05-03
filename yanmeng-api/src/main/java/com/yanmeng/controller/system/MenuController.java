@@ -3,13 +3,15 @@ package com.yanmeng.controller.system;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.Menu;
-import com.yanmeng.common.domain.dto.MenuOption;
 import com.yanmeng.common.domain.dto.Route;
 import com.yanmeng.framework.service.MenuService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -35,27 +37,8 @@ public class MenuController {
     }
 
     @GetMapping("/options")
-    public Result<List<MenuOption>> getMenuOptions(){
+    public Result<List<String>> getMenuOptions(){
 //        menuService
-        List<MenuOption> menuOptionList = menuService.getMenuOptionList();
-        return Result.ok(Status.SUCCESS, menuOptionList);
-    }
-
-    @GetMapping("/{id}/form")
-    public Result<Menu> getMenuForm(@PathVariable("id") Long id){
-        Menu menu = menuService.getMenuForm(id);
-        return Result.ok(Status.SUCCESS, menu);
-    }
-
-    @PutMapping("/update")
-    public Result<String> updateMenu(@RequestBody Menu menu){
-        menuService.updateMenu(menu);
-        return Result.ok(Status.UPDATESUCCESS);
-    }
-
-    @PostMapping("/save")
-    public Result<String> saveMenu(@RequestBody Menu menu){
-        menuService.saveMenu(menu);
-        return Result.ok(Status.SAVESUCCESS);
+        return null;
     }
 }

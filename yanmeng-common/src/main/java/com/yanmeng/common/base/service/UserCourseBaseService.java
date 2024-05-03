@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserCourse;
  * 用户课程表 服务层。
  *
  * @author admin
- * @since 2024-04-30
+ * @since 2024-04-26
  */
 public interface UserCourseBaseService extends IService<TUserCourse> {
 

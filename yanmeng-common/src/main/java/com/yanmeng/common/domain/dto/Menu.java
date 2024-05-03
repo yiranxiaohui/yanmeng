@@ -4,7 +4,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 
@@ -17,7 +16,6 @@ import java.util.List;
 @Schema(description = "菜单")
 public class Menu implements Serializable {
 
-    @Serial
     private final static long serialVersionUID = 1;
 
     @Schema(description = "菜单ID")
@@ -42,7 +40,7 @@ public class Menu implements Serializable {
     private Integer sort;
 
     @Schema(description = "菜单是否可见（1：显示，0：隐藏）")
-    private Boolean visible;
+    private Integer visible;
 
     @Schema(description = "图标")
     private String icon;

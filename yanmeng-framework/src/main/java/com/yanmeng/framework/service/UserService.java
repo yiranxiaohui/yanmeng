@@ -45,8 +45,4 @@ public interface UserService {
     void updateUserPhoneByUserId(UserInfo userInfo);
 
     void deleteUserByUserId(Long userId);
-
-    User getUserById(Long id);
-
-    void updateUser(User user);
 }

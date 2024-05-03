@@ -91,8 +91,7 @@
 
         <el-table-column label="状态" align="center" width="80">
           <template #default="scope">
-            <el-tag v-if="scope.row.visible" type="success">显示</el-tag>
-            <el-tag v-else type="info">隐藏</el-tag>
+            <el-tag type="success">显示</el-tag>
           </template>
         </el-table-column>
 
@@ -220,8 +219,8 @@
           label="显示状态"
         >
           <el-radio-group v-model="formData.visible">
-            <el-radio :label="true">显示</el-radio>
-            <el-radio :label="false">隐藏</el-radio>
+            <el-radio :label="1">显示</el-radio>
+            <el-radio :label="0">隐藏</el-radio>
           </el-radio-group>
         </el-form-item>
 
@@ -338,7 +337,7 @@ const menuOptions = ref<OptionType[]>([]);
 
 const formData = reactive<MenuForm>({
   parentId: 0,
-  visible: false,
+  visible: 1,
   sort: 1,
   type: MenuTypeEnum.MENU,
   alwaysShow: 0,
@@ -398,9 +397,7 @@ function onRowClick(row: MenuVO) {
 function openDialog(parentId?: number, menuId?: number) {
   getMenuOptions()
     .then(({ data }) => {
-      menuOptions.value = [
-        { id: "0", value: 0, label: "顶级菜单", children: data },
-      ];
+      menuOptions.value = [{ value: 0, label: "顶级菜单", children: data }];
     })
     .then(() => {
       dialog.visible = true;
@@ -434,7 +431,7 @@ function submitForm() {
     if (isValid) {
       const menuId = formData.id;
       if (menuId) {
-        updateMenu(formData).then(() => {
+        updateMenu(menuId, formData).then(() => {
           ElMessage.success("修改成功");
           closeDialog();
           handleQuery();
@@ -484,7 +481,7 @@ function resetForm() {
 
   formData.id = undefined;
   formData.parentId = 0;
-  formData.visible = true;
+  formData.visible = 1;
   formData.sort = 1;
   formData.perm = undefined;
   formData.component = undefined;

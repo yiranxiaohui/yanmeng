@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  *  服务层实现。
  *
  * @author admin
- * @since 2024-04-30
+ * @since 2024-04-26
  */
 @Service
 public class UserQuestionErrorSummaryBaseServiceImpl extends ServiceImpl<UserQuestionErrorSummaryMapper, TUserQuestionErrorSummary> implements UserQuestionErrorSummaryBaseService {

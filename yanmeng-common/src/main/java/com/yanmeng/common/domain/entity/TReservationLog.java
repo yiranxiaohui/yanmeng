@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
  * 预约记录表 实体类。
  *
  * @author admin
- * @since 2024-04-30
+ * @since 2024-04-26
  */
 @Data
 @Builder

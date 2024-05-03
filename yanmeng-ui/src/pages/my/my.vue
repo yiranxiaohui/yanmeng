@@ -2,7 +2,6 @@
 import {ref} from "vue";
 import { onShow } from "@dcloudio/uni-app";
 import type { AuthInfo } from "@/api/auth/types";
-import { login } from "@/api/auth/auth";
 
 const user = ref({} as AuthInfo)
 const loginStatus = ref(false)
@@ -21,10 +20,9 @@ const check = () => {
 onShow(() => {
   // console.log("my页面加载-->")
   user.value = uni.getStorageSync('authInfo')
-  // console.log(user.value)
-  if(Object.keys(user.value).length == 0){
+  // console.log(user)
+  if(Object.keys(user).length == 0){
     loginStatus.value = false
-    uni.navigateTo({url: '/pages/my/login'})
     // console.log("未登录")
   }else{
     loginStatus.value = true

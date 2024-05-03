@@ -1,6 +1,5 @@
 package com.yanmeng.framework.service.impl;
 
-import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.RoleBaseService;
 import com.yanmeng.common.base.service.UserRoleBaseService;
@@ -26,6 +25,7 @@ import java.util.stream.Collectors;
 public class RoleServiceImpl implements RoleService {
 
     private final UserRoleBaseService userRoleBaseService;
+
     private final RoleBaseService roleBaseService;
 
     @Override
@@ -66,11 +66,6 @@ public class RoleServiceImpl implements RoleService {
             roleOptionList.add(RoleOption.builder().label(i.getName()).value(i.getId()).build());
         });
         return roleOptionList;
-    }
-
-    @Override
-    public Page<TRole> getRoleListPage(Integer pageNum, Integer pageSize) {
-        return null;
     }
 
 

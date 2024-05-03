@@ -34,7 +34,7 @@ export function getUserPage(
  */
 export function getUserForm(userId: number): AxiosPromise<UserForm> {
   return request({
-    url: "/system/user/" + userId + "/form",
+    url: "/api/v1/users/" + userId + "/form",
     method: "get",
   });
 }
@@ -58,17 +58,9 @@ export function addUser(data: any) {
  * @param id
  * @param data
  */
-// export function updateUser(id: number, data: UserForm) {
-//   return request({
-//     url: "/system/user/" + id + "/update",
-//     method: "put",
-//     data: data,
-//   });
-// }
-
-export function updateUser(data: UserForm) {
+export function updateUser(id: number, data: UserForm) {
   return request({
-    url: "/system/user/update",
+    url: "/api/v1/users/" + id,
     method: "put",
     data: data,
   });

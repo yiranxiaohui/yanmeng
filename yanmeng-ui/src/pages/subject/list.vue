@@ -61,6 +61,9 @@ const toExec = (i : Subject) => {
     display: flex;
     padding: 3%;
     flex-direction: column;
+    // width: 100%;
+    // justify-content: left;
+    // width: auto;
     .item {
         padding: 3%;
         margin-top: 3%;

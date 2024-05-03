@@ -84,7 +84,7 @@ export interface MenuForm {
   /**
    * 菜单是否可见(1:是;0:否;)
    */
-  visible: boolean;
+  visible: number;
   icon?: string;
   /**
    * 排序

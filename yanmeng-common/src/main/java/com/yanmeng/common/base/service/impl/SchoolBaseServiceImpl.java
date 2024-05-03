@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 学校表 服务层实现。
  *
  * @author admin
- * @since 2024-04-30
+ * @since 2024-04-26
  */
 @Service
 public class SchoolBaseServiceImpl extends ServiceImpl<SchoolMapper, TSchool> implements SchoolBaseService {

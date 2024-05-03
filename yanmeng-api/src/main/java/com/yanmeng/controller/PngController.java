@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @Tag(name = "测试接口")
-public class PongController {
+public class PngController {
 
     @GetMapping("/ping")
     public Result<String> ping() {

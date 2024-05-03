@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 用户课程表 服务层实现。
  *
  * @author admin
- * @since 2024-04-30
+ * @since 2024-04-26
  */
 @Service
 public class UserCourseBaseServiceImpl extends ServiceImpl<UserCourseMapper, TUserCourse> implements UserCourseBaseService {
