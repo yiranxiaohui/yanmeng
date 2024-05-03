@@ -369,6 +369,7 @@ drop table if exists t_course;
 create table t_course (
     id bigint not null primary key comment '课程ID',
     title varchar(64) comment '课程标题',
+    picture varchar(255) comment '课程图片',
     description varchar(255) comment '课程简介',
     cover varchar(255) comment '视频封面地址',
     url varchar(255) comment '课程地址',
@@ -376,10 +377,10 @@ create table t_course (
     update_time datetime comment '最后更新时间'
 ) engine = InnoDB charset = utf8mb4 comment '课程表';
 
-insert into t_course values (1, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
-insert into t_course values (2, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
-insert into t_course values (3, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
-insert into t_course values (4, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (1, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (2, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (3, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+insert into t_course values (4, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
 
 drop table if exists t_user_course;
 create table t_user_course (
