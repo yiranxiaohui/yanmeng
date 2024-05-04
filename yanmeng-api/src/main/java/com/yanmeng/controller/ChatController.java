@@ -78,11 +78,12 @@ public class ChatController {
 
     /**
      * 报考助教
+     *
      * @param chatRequestDTO
      * @return
      */
     @PostMapping("/database")
-    public ChatResponseDTO chat(@RequestBody ChatRequestDTO chatRequestDTO) {
+    public Result<ChatResponseDTO> chat(@RequestBody ChatRequestDTO chatRequestDTO) {
 
         String sessionId = chatRequestDTO.getSessionId(); // 前端应该传递会话ID
         if (sessionId == null || sessionId.isEmpty()) {
@@ -91,6 +92,6 @@ public class ChatController {
 
         ChatResponseDTO response = chatService.chatWithDatabase(sessionId, chatRequestDTO.getContent());
 
-        return response;
+        return Result.ok(Status.SUCCESS.getMsg(), response);
     }
 }
