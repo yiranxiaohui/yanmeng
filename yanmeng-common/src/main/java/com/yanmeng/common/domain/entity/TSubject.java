@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
  * 题单表 实体类。
  *
  * @author admin
- * @since 2024-04-26
+ * @since 2024-05-04
  */
 @Data
 @Builder
@@ -41,5 +41,10 @@ public class TSubject implements Serializable {
      * 父题单ID
      */
     private Long parentId;
+
+    /**
+     * 图片
+     */
+    private String picture;
 
 }

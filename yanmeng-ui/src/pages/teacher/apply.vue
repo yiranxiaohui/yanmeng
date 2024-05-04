@@ -10,13 +10,14 @@ const quiz = ref('');
 const chat = ref([] as Chat[]);
 const session = ref('')
 const authInfo = ref({} as AuthInfo)
-const size = ref(0)
+const size = ref(1)
 
 
 const submit = () => {
     chat.value.push({quiz: quiz.value, reply: '···'});
     inquiry({sessionId: session.value, content: quiz.value})
         .then((res) => {
+            console.log(res);
             const {sessionId, content} = res as Message;
             session.value = sessionId;
             chat.value[size.value].reply = content;

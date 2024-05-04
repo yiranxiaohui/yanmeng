@@ -16,7 +16,14 @@ const check = () => {
         url: '/pages/my/login'
     })
 }
-
+const clear = () => {
+	uni.clearStorageSync();
+	uni.showToast({
+	    icon: 'none',
+	    duration: 2000,
+	    title: '清除成功',
+	})
+}
 onShow(() => {
   // console.log("my页面加载-->")
   user.value = uni.getStorageSync('authInfo')
@@ -68,6 +75,7 @@ onShow(() => {
 		<view class="u-m-t-20">
 		  <u-cell-group>
 		    <u-cell icon="setting" title="设置"></u-cell>
+			<u-cell @click="clear()" icon="setting" title="清楚缓存"></u-cell>
 		  </u-cell-group>
 		</view>
 	</view>

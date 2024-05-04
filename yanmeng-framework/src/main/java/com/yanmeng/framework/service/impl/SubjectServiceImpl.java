@@ -27,6 +27,7 @@ public class SubjectServiceImpl implements SubjectService {
             Subject subject = Subject.builder()
                     .id(i.getId())
                     .name(i.getName())
+                    .picture(i.getPicture())
                     .child(new ArrayList<>())
                     .build();
             if(i.getLevel() == 0) subjectList.add(subject);

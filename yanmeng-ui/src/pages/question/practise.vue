@@ -61,7 +61,7 @@ const keyword = ref('')
     <view class="content">
       <h3>考研题单</h3>
       <view class="exec" @click="toExec(item)" v-for="(item, index) in subjectList">
-        <img :src="`/static/questions/subject/${item.id}.png`" alt="Subject Image" class="subject-image"/>
+        <img :src="item.picture" alt="Subject Image" class="subject-image"/>
         <up-text class="text" :text="item.name" align="center" size="20"></up-text>
       </view>
     </view>

@@ -93,6 +93,7 @@ insert into t_perm values (null, 'chat', '/chat', 2, '0', '0', now(), 1001, '小
 insert into t_perm values (null, 'auth:logout', '/auth/logout', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:dict:sex:options', '/system/dict/sex/options', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'system:user:delete', '/system/user/delete', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'auth:logout', '/auth/logout', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -147,6 +148,7 @@ insert into t_role_perm values (null, 1, 41);
 insert into t_role_perm values (null, 2, 42);
 insert into t_role_perm values (null, 1, 43);
 insert into t_role_perm values (null, 1, 44);
+insert into t_role_perm values (null, 2, 45);
 
 drop table if exists t_user_perm;
 create table t_user_perm (

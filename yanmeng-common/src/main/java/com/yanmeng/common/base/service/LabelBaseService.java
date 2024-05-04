@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TLabel;
  * 标签表 服务层。
  *
  * @author admin
- * @since 2024-04-26
+ * @since 2024-05-04
  */
 public interface LabelBaseService extends IService<TLabel> {
 

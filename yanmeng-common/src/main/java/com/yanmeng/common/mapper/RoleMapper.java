@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TRole;
  * 角色表 映射层。
  *
  * @author admin
- * @since 2024-04-26
+ * @since 2024-05-04
  */
 public interface RoleMapper extends BaseMapper<TRole> {
 

@@ -28,6 +28,8 @@ public class Subject {
      */
     private String name;
 
+    private String picture;
+
     /**
      * 子题单
      */

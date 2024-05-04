@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TArticleLabel;
  * 文章标签表 映射层。
  *
  * @author admin
- * @since 2024-04-26
+ * @since 2024-05-04
  */
 public interface ArticleLabelMapper extends BaseMapper<TArticleLabel> {
 

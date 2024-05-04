@@ -45,6 +45,7 @@ safety:
   security:
     ignoreUrls:
       - /auth/login
+      - /auth/logout
       - /auth/captcha
       - /auth/register
       - /chat/sse

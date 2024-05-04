@@ -78,7 +78,6 @@ public class ChatController {
 
     /**
      * 报考助教
-     *
      * @param chatRequestDTO
      * @return
      */
@@ -92,6 +91,6 @@ public class ChatController {
 
         ChatResponseDTO response = chatService.chatWithDatabase(sessionId, chatRequestDTO.getContent());
 
-        return Result.ok(Status.SUCCESS.getMsg(), response);
+        return Result.ok(Status.SUCCESS, response);
     }
 }

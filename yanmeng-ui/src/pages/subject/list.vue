@@ -18,7 +18,7 @@ const init = () => {
         .then((res) => {
             let subject = res as Subject[];
 			// console.log('///')
-			// console.log(subject)
+			console.log(subject)
             dataList.value = subject[0]?.child as unknown as Subject[];
 			// console.log('***')
             dataList.value.forEach(i => {
