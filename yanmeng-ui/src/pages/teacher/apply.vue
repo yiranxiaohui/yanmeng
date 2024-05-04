@@ -2,8 +2,9 @@
 import type { AuthInfo } from '@/api/auth/types';
 import { inquiry } from '@/api/chat';
 import type { Chat, Message } from '@/api/chat/types';
-import { onLoad, onShow } from '@dcloudio/uni-app';
+import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
+import yIcon from '@/components/y-icon.vue'
 
 const quiz = ref('');
 const chat = ref([] as Chat[]);
