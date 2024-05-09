@@ -140,6 +140,18 @@
 			}
 		},
 		{
+			"path": "pages/school/forecast",
+			"style": {
+				"navigationBarTitleText": "分数预测"
+			}
+		},
+		{
+			"path": "pages/school/heat",
+			"style": {
+				"navigationBarTitleText": "考研热力图"
+			}
+		},
+		{
 			"path": "pages/subject/list",
 			"style": {
 				"navigationBarTitleText": "题单列表"

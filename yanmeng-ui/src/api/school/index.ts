@@ -52,3 +52,24 @@ export const getSchoolInfo = (id : number) => {
     })
 }
 
+export const predictedScore = (schoolName: string, specialName: string) => {
+    return request({
+        url: '/school/predict',
+        method: 'GET',
+        data: {
+            schoolName: schoolName,
+            specialName: specialName
+        }
+    })
+}
+
+export const getSchoolBadge = (schoolName: string) => {
+    return request({
+        url: '/school/badge',
+        method: 'GET',
+        data: {
+            schoolName: schoolName
+        }
+    })
+}
+

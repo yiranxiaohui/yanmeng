@@ -13,12 +13,12 @@ const keyword = ref('')
 const baseList = ref([
   { url: '', iconSrc: '/static/home/admissions.png', title: '招生信息' },
   { url: '/pages/school/index', iconSrc: '/static/home/college.png', title: '院校信息' },
-  { url: '', iconSrc: '/static/home/apply.png', title: '报名信息' },
+  { url: '/pages/school/heat', iconSrc: '/static/home/choose-school.png', title: '热力图' },
   { url: '/pages/rese/rese', iconSrc: '/static/home/study-room.png', title: '自习室' },
   { url: '/pages/question/index', iconSrc: '/static/home/review-questions.png', title: '刷题' },
   { url: '', iconSrc: '/static/home/mall.png', title: '商城' },
   { url: '/pages/teacher/apply', iconSrc: '/static/home/senior.png', title: '1对1' },
-  { url: '', iconSrc: '/static/home/choose-school.png', title: 'AI择校' },
+  { url: '/pages/school/forecast', iconSrc: '/static/home/apply.png', title: '分数预测' },
 ])
 const courseList = ref([
 	{id:1, title: ''}

@@ -29,4 +29,6 @@ public interface SchoolService {
     Page<School> getSchoolPage(Integer pageNumber, Integer pageSize);
 
     Reply predictedScore(String schoolName, String specialName);
+
+    String getSchoolBadge(String schoolName);
 }

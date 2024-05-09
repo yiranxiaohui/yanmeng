@@ -136,10 +136,18 @@ public class SchoolServiceImpl implements SchoolService {
                     .body();
             System.out.println("body = " + body);
             Reply reply = JSON.parseObject(body, Reply.class);
+            String format = String.format("%.1f", reply.getTotal());
+            reply.setTotal(Double.parseDouble(format));
             return reply;
         } catch (HttpException | ConvertException e) {
             return null;
         }
+    }
+
+    @Override
+    public String getSchoolBadge(String schoolName) {
+        TSchool school = schoolBaseService.getOne(new QueryWrapper().eq("name", schoolName));
+        return school.getBadgeUrl();
     }
 
     public Page<School> toPage(Page<TSchool> page) {

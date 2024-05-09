@@ -9,3 +9,7 @@ export type School = {
     introduction: string,
     scholarship: string
 }
+
+export type Score = {
+    total: number
+}
