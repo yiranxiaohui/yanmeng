@@ -219,6 +219,7 @@ async function loadDeptOptions() {
   getDeptOptions().then((response) => {
     deptOptions.value = [
       {
+        id: "1",
         value: 0,
         label: "顶级部门",
         children: response.data,

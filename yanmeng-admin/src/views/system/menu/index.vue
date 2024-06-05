@@ -397,7 +397,9 @@ function onRowClick(row: MenuVO) {
 function openDialog(parentId?: number, menuId?: number) {
   getMenuOptions()
     .then(({ data }) => {
-      menuOptions.value = [{ value: 0, label: "顶级菜单", children: data }];
+      menuOptions.value = [
+        { id: "1", value: 0, label: "顶级菜单", children: data },
+      ];
     })
     .then(() => {
       dialog.visible = true;

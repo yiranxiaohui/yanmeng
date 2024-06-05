@@ -34,6 +34,7 @@ onLoad((res) => {
 })
 
 onShow(() => {
+    init();
     getSchoolPageList(page.value)
         .then((res) => {
             page.value = res as Page<School>;
@@ -42,6 +43,10 @@ onShow(() => {
             loading.value = false;
         })
 })
+
+const init = () => {
+    page.value = {pageNumber: 1, pageSize: 10} as Page<School>
+}
 
 const back = () => {
     uni.navigateBack()

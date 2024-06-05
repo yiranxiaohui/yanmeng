@@ -1,11 +1,13 @@
 package com.yanmeng.common.domain;
 
+import lombok.Getter;
 import lombok.ToString;
 
 /**
  * DATETIME: 2023/12/1 20:40
  * USER: admin
  **/
+@Getter
 @ToString
 public enum Status {
     USERINFOSEARCHSUCCESS(200, "用户信息查找成功"),
@@ -55,11 +57,4 @@ public enum Status {
         this.msg = msg;
     }
 
-    public Integer getCode() {
-        return code;
-    }
-
-    public String getMsg() {
-        return msg;
-    }
 }
