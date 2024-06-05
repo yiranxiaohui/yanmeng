@@ -34,6 +34,7 @@ onShow(() => {
     init()
 })
 const init = () => {
+    pages.value = {pageNumber: 1, pageSize: 10} as Page<School>
     getGraduateSchoolList(pages.value.pageNumber, pages.value.pageSize, keyword.value)
         .then((res) => {
             pages.value = (res as Page<School>);
