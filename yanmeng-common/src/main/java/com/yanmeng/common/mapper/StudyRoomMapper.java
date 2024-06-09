@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TStudyRoom;
  * 自习室表 映射层。
  *
  * @author admin
- * @since 2024-05-04
+ * @since 2024-06-09
  */
 public interface StudyRoomMapper extends BaseMapper<TStudyRoom> {
 

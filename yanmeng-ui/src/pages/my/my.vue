@@ -2,9 +2,17 @@
 import {ref} from "vue";
 import { onShow } from "@dcloudio/uni-app";
 import type { AuthInfo } from "@/api/auth/types";
+import { checkLoginStatus, getAuthInfo } from "@/store/user ";
+import { checkVersion, updateVersion } from "@/store/app";
+import type { MyResult } from "@/utils/request";
+import type { Version } from "@/api/version/type";
 
 const user = ref({} as AuthInfo)
 const loginStatus = ref(false)
+const showVersion = ref(false)
+const progress = ref(0)
+const task = ref({} as UniApp.DownloadTask)
+const versionInfo = ref({} as Version)
 
 const check = () => {
   if(loginStatus.value)
@@ -24,17 +32,36 @@ const clear = () => {
 	    title: '清除成功',
 	})
 }
+
+const version = () => {
+	showVersion.value = true;
+	checkVersion().then((res) => {
+        console.log(res);
+		versionInfo.value = res as Version;
+	})
+}
+
+const update = () => {
+	task.value = updateVersion(versionInfo.value.version);
+	task.value.onProgressUpdate((res) => {
+		progress.value = res.progress;
+		// console.log('下载进度' + res.progress);
+		// if(res.progress > 50){
+			// task.value.abort();
+		// }
+	})
+}
+
+const cancel = () => {
+	showVersion.value = false;
+	task.value.abort();
+	progress.value = 0;
+	task.value = {} as UniApp.DownloadTask;
+}
+
 onShow(() => {
-  // console.log("my页面加载-->")
-  user.value = uni.getStorageSync('authInfo')
-  // console.log(user)
-  if(Object.keys(user).length == 0){
-    loginStatus.value = false
-    // console.log("未登录")
-  }else{
-    loginStatus.value = true
-    // console.log("已登录")
-  }
+  loginStatus.value = checkLoginStatus();
+  user.value = getAuthInfo();
 })
 </script>
 
@@ -75,26 +102,66 @@ onShow(() => {
 		<view class="u-m-t-20">
 		  <u-cell-group>
 		    <u-cell icon="setting" title="设置"></u-cell>
-			<u-cell @click="clear()" icon="setting" title="清楚缓存"></u-cell>
+			  <u-cell @click="clear()" icon="setting" title="清除缓存"></u-cell>
+			  <u-cell @click="version()" icon="setting" title="版本更新"></u-cell>
 		  </u-cell-group>
 		</view>
 	</view>
+	<up-popup mode="center" :round="10" :show="showVersion" @close="showVersion = false" @open="showVersion = true">
+		<view class="popup">
+			<view class="view">
+				<view>
+					<up-text text="版本" align="center"></up-text>
+					<up-text :text="versionInfo.version" align="center"></up-text>
+				</view>
+				<view>
+					<up-text text="更新内容" align="center"></up-text>
+					<up-text :text="versionInfo.content" align="center"></up-text>
+				</view>
+				<up-text text="下载进度" align="center"></up-text>
+				<up-line-progress :percentage="progress"></up-line-progress>
+				<view class="buttonView">
+					<up-button class="button" @click="cancel" type="primary" text="取消"></up-button>
+					<up-button class="button" @click="update" type="primary" text="更新"></up-button>
+				</view>
+			</view>
+		</view>
+	</up-popup>
   </view>
 </template>
 
 <style lang="scss" scoped>
-// page{
+page{
 //   background-color: #ededed;
-// }
+	height: 100%;
+	width: 100%;
+}
 .content {
 	background-color: #ededed;
 	height: 100%;
+	width: 100%;
 	.user-box{
 		background-color: #f8f8f8;
 	}
 	.body {
 		padding: 5%;
 		background-color: white;
+	}
+	.popup {
+		width: 70vw;
+		display: flex;
+		flex-direction: column;
+		.view {
+			margin: 10%;
+			.buttonView {
+				display: flex;
+				flex-direction: row;
+				padding-top: 10%;
+				.button {
+					margin: 5%;
+				}
+			}
+		}
 	}
 }
 </style>

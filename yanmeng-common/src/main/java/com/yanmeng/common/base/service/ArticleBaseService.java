@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TArticle;
  * 文章表 服务层。
  *
  * @author admin
- * @since 2024-05-04
+ * @since 2024-06-09
  */
 public interface ArticleBaseService extends IService<TArticle> {
 

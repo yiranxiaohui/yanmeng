@@ -19,6 +19,10 @@ spring:
       password: yanmeng
       username: neo4j
     uri: bolt://120.25.125.227
+  servlet:
+    multipart:
+      max-request-size: 100MB
+      max-file-size: 100MB
 server:
   port: 16888
 safety:

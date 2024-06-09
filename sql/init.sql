@@ -97,6 +97,7 @@ insert into t_perm values (null, 'auth:logout', '/auth/logout', 2, '0', '0', now
 insert into t_perm values (null, 'school:badge', '/school/badge', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'school:predict', '/school/predict', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'school:head', '/school/head', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'version', '/version', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -155,6 +156,7 @@ insert into t_role_perm values (null, 2, 45);
 insert into t_role_perm values (null, 2, 46);
 insert into t_role_perm values (null, 2, 50);
 insert into t_role_perm values (null, 2, 51);
+insert into t_role_perm values (null, 2, 52);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -515,3 +517,11 @@ create table t_dict (
 insert into t_dict values (1001, 'sex', '男');
 insert into t_dict values (1002, 'sex', '女');
 insert into t_dict values (1003, 'sex', '未知');
+
+
+create table t_app_version (
+    id bigint primary key comment '版本ID',
+    version varchar(64) not null comment '版本号',
+    content text not null comment '更新内容',
+    upload_time datetime comment '上传时间'
+) comment 'APP版本表';

@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserRecommendations;
  *  映射层。
  *
  * @author admin
- * @since 2024-05-04
+ * @since 2024-06-09
  */
 public interface UserRecommendationsMapper extends BaseMapper<TUserRecommendations> {
 
