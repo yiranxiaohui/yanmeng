@@ -67,10 +67,10 @@ safety:
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:
-  apiKey: sk-n8eOIgTlC6xie7VO9793Da89BdF04bEc9b474b3a9500Db88
-  mode: gpt-3.5-turbo-16k
-  chatEndpoint: https://api.xty.app/v1/chat/completions
-  maxTokens: 2048
+  apiKey: sk-ftzo4RMP98h7ZuQA15C6F94759C54922A8A23f7f151098A7
+  mode: gpt-4-turbo-2024-04-09
+  chatEndpoint: https://api.xiaoai.plus/v1/chat/completions
+  maxTokens: 4096
   temperature: 0.6
   maxChatNum: 15
   isContinuous: true

@@ -6,10 +6,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/ai")
@@ -18,14 +20,17 @@ import org.springframework.web.bind.annotation.RestController;
 @CrossOrigin
 @RequiredArgsConstructor
 public class GPTController {
+
     private final GPTService gptService;
 
-    @PostMapping("/chat")
-    public Result<String> chat(String userInput) {
-        return Result.ok(gptService.chat(userInput));
+    @PostMapping(value = "", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> chat(@RequestBody Map<String, String> request) {
+        String userInput = request.get("userInput");
+        return gptService.chat(userInput);
     }
+
     @PostMapping("/clear")
-    public String clearChat(){
+    public Mono<String> clearChat() {
         return gptService.clearChat();
     }
 }

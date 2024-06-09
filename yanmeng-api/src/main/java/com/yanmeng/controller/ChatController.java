@@ -12,10 +12,14 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
-
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import java.io.IOException;
+import java.time.Duration;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -37,7 +41,7 @@ public class ChatController {
     @GetMapping("/quiz")
     public Result<String> getChatSocketMessage(@RequestParam("q") String q){
         Long userId = (Long) request.getAttribute("userId");
-        String reply = gptService.chat(q);
+        String reply = String.valueOf(gptService.chat(q));
         System.out.println("userId = " + userId);
         WebSocket.sendMessage(""+userId, "START");
         WebSocket.sendMessage(""+userId, reply);
@@ -64,15 +68,26 @@ public class ChatController {
         return sseEmitter;
     }
 
-    @GetMapping("")
-    public Result<ChatDTO> getChatMessage(String q){
-        log.info(q);
-        String reply = gptService.chat(q);
-        return Result.ok(Status.SUCCESS.getMsg(), new ChatDTO(reply));
+    @PostMapping(value = "", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> chat(@RequestBody Map<String, String> request) {
+        String userInput = request.get("userInput");
+        return gptService.chat(userInput)
+                .flatMap(response -> Flux.create(sink -> {
+                    char[] chars = response.toCharArray();
+                    for (char c : chars) {
+                        sink.next(String.valueOf(c));
+                        try {
+                            Thread.sleep(100);  // 控制发送字符的间隔时间
+                        } catch (InterruptedException e) {
+                            sink.error(e);
+                        }
+                    }
+                    sink.complete();
+                }));
     }
 
     @PostMapping("/clear")
-    public String clearChat(){
+    public Mono<String> clearChat() {
         return gptService.clearChat();
     }
 
