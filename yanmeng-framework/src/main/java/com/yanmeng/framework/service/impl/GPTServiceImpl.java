@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
 import jakarta.annotation.Resource;
-import lombok.RequiredArgsConstructor;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -15,10 +15,11 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 
 @Service
 @Slf4j
@@ -26,29 +27,40 @@ public class GPTServiceImpl implements GPTService {
 
     @Resource
     private final GPTConfig gptConfig;
+    private final HttpServletRequest request;
 
-    private final List<Map<String, String>> conversationHistory = new ArrayList<>();
-    private int chat_flag=0;
+    private final Map<Long, List<Map<String, String>>> userConversations = new ConcurrentHashMap<>();
+    private final Map<Long, Integer> userChatFlags = new ConcurrentHashMap<>();
     private final String prompt = Prompt.ENGLISH.toString();
-
     private final WebClient webClient;
 
-    public GPTServiceImpl(GPTConfig gptConfig, WebClient.Builder webClientBuilder) {
+    public GPTServiceImpl(GPTConfig gptConfig, HttpServletRequest request, WebClient.Builder webClientBuilder) {
         this.gptConfig = gptConfig;
+        this.request = request;
         this.webClient = webClientBuilder.baseUrl(gptConfig.getChatEndpoint()).build();
     }
 
+    @Override
     public Flux<String> chat(String txt) {
+        Long userId = (Long) request.getAttribute("userId");
+//        Long userId = 53408055018262528L;
         String apiKey = gptConfig.getApiKey();
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("model", gptConfig.getMode());
 
+        userConversations.putIfAbsent(userId, new ArrayList<>());
+        userChatFlags.putIfAbsent(userId, 0);
+
         // 添加当前用户的消息到对话历史记录
+        List<Map<String, String>> conversationHistory = userConversations.get(userId);
+        int chatFlag = userChatFlags.get(userId);
+
         conversationHistory.add(new HashMap<String, String>() {{
             put("role", "user");
-            put("content", chat_flag == 0 ? prompt + txt : txt);
+            put("content", chatFlag == 0 ? prompt + txt : txt);
         }});
-        chat_flag = 1;
+
+        userChatFlags.put(userId, 1);
         paramMap.put("messages", conversationHistory);
 
         return webClient.post()
@@ -89,12 +101,12 @@ public class GPTServiceImpl implements GPTService {
     @Override
     public Mono<String> clearChat() {
         try {
-            conversationHistory.clear(); // 清空对话历史记录
-            chat_flag = 0;
+            Long userId = (Long) request.getAttribute("userId");
+            userConversations.remove(userId); // 清空特定用户的对话历史记录
+            userChatFlags.remove(userId);
             return Mono.just("对话已清空");
         } catch (Exception e) {
             return Mono.just("出现了异常");
         }
     }
-
 }
