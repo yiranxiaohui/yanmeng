@@ -4,6 +4,7 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.AppVersionBaseService;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.Version;
 import com.yanmeng.common.domain.entity.TAppVersion;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.MinioUtils;
@@ -25,10 +26,12 @@ public class VersionServiceImpl implements VersionService {
     private final MinioUtils minioUtils;
     private final MinioConfiguration minioConfig;
     @Override
-    public TAppVersion check(String currentVersion) {
+    public Version check(String currentVersion) {
         TAppVersion latestVersion = appVersionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false).limit(1));
-
-        return latestVersion;
+        Version version = toVersion(latestVersion);
+        boolean update = judgeIsLatest(currentVersion, latestVersion.getVersion());
+        version.setIsLatest(update);
+        return version;
     }
 
     @Override
@@ -45,5 +48,27 @@ public class VersionServiceImpl implements VersionService {
             TAppVersion tAppVersion = TAppVersion.builder().id(SnowflakeUtils.createId()).content(content).version(version).uploadTime(LocalDateTime.now()).build();
             appVersionBaseService.save(tAppVersion);
         }
+    }
+
+    public boolean judgeIsLatest(String currentVersion, String latestVersion){
+        if(org.springframework.util.StringUtils.hasText(currentVersion) && org.springframework.util.StringUtils.hasText(latestVersion)){
+            String[] current = currentVersion.split("\\.");
+            String[] latest = latestVersion.split("\\.");
+            for (int i = 0; i < latest.length && i < current.length; i++) {
+                if(current[i].compareTo(latest[i]) < 0){
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public Version toVersion(TAppVersion tAppVersion){
+        return Version.builder()
+                .version(tAppVersion.getVersion())
+                .content(tAppVersion.getContent())
+                .updateTime(tAppVersion.getUploadTime())
+                .build();
     }
 }

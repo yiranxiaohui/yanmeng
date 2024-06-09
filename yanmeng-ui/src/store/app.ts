@@ -1,4 +1,5 @@
 import { check } from "@/api/version";
+import type { Version } from "@/api/version/type";
 
 export const updateVersion = (version : string) => {
     // #ifdef APP-PLUS
@@ -24,7 +25,7 @@ export const updateVersion = (version : string) => {
         },
         complete: () => {},
         fail: (res) => {
-            uni.showToast({title: '您已是最新版，无需更新', duration: 2000});
+            uni.showToast({title: '您已是最新版', duration: 2000});
         }
     })
     // #endif
@@ -38,9 +39,13 @@ export const updateVersion = (version : string) => {
     return task;
 }
 
-export const checkVersion = () => {
+export const checkVersion = async () => {
     const systemInfo = uni.getSystemInfoSync()
     const version = systemInfo.appVersion
-    // uni.showToast({title: version, duration: 2000});
-    return check(version)
+    const res = await check(version) as Version;
+    console.log(res.isLatest);
+    if(res.isLatest){
+        uni.showToast({title: '您已经是最新版', duration: 2000});
+    }
+    return res;
 }

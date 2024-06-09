@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.UploadFileDTO;
+import com.yanmeng.common.domain.dto.Version;
 import com.yanmeng.common.domain.entity.TAppVersion;
 import com.yanmeng.framework.service.VersionService;
 import lombok.RequiredArgsConstructor;
@@ -16,8 +17,8 @@ public class VersionController {
     private final VersionService versionService;
 
     @GetMapping("/check")
-    public Result<TAppVersion> check(@RequestParam("currentVersion") String currentVersion){
-        TAppVersion check = versionService.check(currentVersion);
+    public Result<Version> check(@RequestParam("currentVersion") String currentVersion){
+        Version check = versionService.check(currentVersion);
         return Result.ok(Status.SUCCESS, check);
     }
 

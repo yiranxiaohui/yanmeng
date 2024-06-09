@@ -34,10 +34,13 @@ const clear = () => {
 }
 
 const version = () => {
-	showVersion.value = true;
-	checkVersion().then((res) => {
-        console.log(res);
-		versionInfo.value = res as Version;
+	const res = checkVersion();
+	res.then((res) => {
+		if(res.isLatest){
+			showVersion.value = false;
+		}else{
+			showVersion.value = true;
+		}
 	})
 }
 
@@ -54,7 +57,7 @@ const update = () => {
 
 const cancel = () => {
 	showVersion.value = false;
-	task.value.abort();
+	// task.value.abort();
 	progress.value = 0;
 	task.value = {} as UniApp.DownloadTask;
 }
@@ -101,7 +104,6 @@ onShow(() => {
 		
 		<view class="u-m-t-20">
 		  <u-cell-group>
-		    <u-cell icon="setting" title="设置"></u-cell>
 			  <u-cell @click="clear()" icon="setting" title="清除缓存"></u-cell>
 			  <u-cell @click="version()" icon="setting" title="版本更新"></u-cell>
 		  </u-cell-group>

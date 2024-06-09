@@ -2,5 +2,6 @@
 export type Version = {
     version: string,
     content: string,
-    uploadTime: string
+    updateTime: string,
+    isLatest: boolean
 }
