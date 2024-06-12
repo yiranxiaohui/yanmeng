@@ -1,6 +1,7 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.Question;
+import com.yanmeng.common.domain.dto.QuestionErrorDTO;
 import com.yanmeng.common.domain.entity.TTag;
 import com.yanmeng.common.domain.entity.TUserQuestionError;
 
@@ -18,4 +19,6 @@ public interface QuestionService {
     String addError(TUserQuestionError error);
 
     String reviewError();
+
+    List<QuestionErrorDTO> getErrorList();
 }

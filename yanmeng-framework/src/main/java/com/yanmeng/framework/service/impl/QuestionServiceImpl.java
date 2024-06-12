@@ -51,17 +51,6 @@ public class QuestionServiceImpl implements QuestionService {
 
 
     @Override
-    public List<Question> getQuestionList() {
-        List<Question> questionList = new ArrayList<>();
-        List<TQuestion> tQuestionList = questionBaseService.list();
-        tQuestionList.forEach(i -> {
-            List<TQuestionOption> tQuestionOptionList = questionOptionBaseService.list(new QueryWrapper().eq("question_id", i.getId()));
-            questionList.add(ObjectUtils.toQuestion(i, tQuestionOptionList));
-        });
-        return questionList;
-    }
-
-    @Override
     public List<Question> getQuestionListByTagId(Long tagId) {
         List<Question> questionList = new ArrayList<>();
         List<TTagQuestion> list = tagQuestionBaseService.list(new QueryWrapper().eq("tag_id", tagId));
@@ -98,24 +87,67 @@ public class QuestionServiceImpl implements QuestionService {
         });
         return questionList;
     }
+    @Override
+    public List<Question> getQuestionList() {
+        List<TQuestion> tQuestionList = questionBaseService.list();
+        return tQuestionList.stream()
+                .map(this::convertToQuestion)
+                .collect(Collectors.toList());
+    }
+
+    private Question convertToQuestion(TQuestion tQuestion) {
+        List<TQuestionOption> tQuestionOptionList = questionOptionBaseService.list(new QueryWrapper().eq("question_id", tQuestion.getId()));
+        return ObjectUtils.toQuestion(tQuestion, tQuestionOptionList);
+    }
 
     @Override
     public String addError(TUserQuestionError error) {
-
         Long userId = (Long) request.getAttribute("userId");
         error.setUserId(userId);
         error.setTime(LocalDateTime.now());
+        String jsonStr = JSONUtil.toJsonStr(error);
+        String response = sendGPTRequest(ErrorAnalysisExpert, jsonStr);
+        error.setErrorAnalysis(response);
+        boolean save = userQuestionErrorBaseService.save(error);
+        if (!save) {
+            throw new GlobalException(Status.SAVEERROR);
+        }
+        return response;
+    }
 
-//        QuestionErrorDTO questionError = userQuestionErrorBaseService.getQuestionError(error.getQuestionId(), error.getOptionId(), error.getUserId());
-//        String jsonStr = JSONUtil.toJsonStr(questionError);
+    /**
+     * 总结分析用户错题
+     * @return
+     */
+    @Override
+    public String reviewError() {
+        Long userId = (Long) request.getAttribute("userId");
+//        userId = 56000732842823680L;
+        List<TUserQuestionError> errorList = userQuestionErrorBaseService.list(new QueryWrapper().eq("user_id", userId));
+        List<QuestionErrorDTO> questionErrorDTOList = errorList.stream()
+                .map(this::convertToQuestionErrorDTO)
+                .collect(Collectors.toList());
 
+        String jsonStr = JSONUtil.toJsonStr(questionErrorDTOList);
+        return sendGPTRequest(ErrorAnalysisSummary, jsonStr);
+    }
+
+    /**
+     * 发送错题数据GPT请求
+     * @param prompt
+     * @param data
+     * @return
+     */
+    private String sendGPTRequest(String prompt, String data) {
         Map<String, Object> paramMap = new HashMap<>();
-        paramMap.put("model","gpt-3.5-turbo");
+        paramMap.put("model","gpt-3.5-turbo-16k");
         conversationHistory.add(new HashMap<String, String>() {{
             put("role", "user");
-//            put("content",ErrorAnalysisExpert+jsonStr);
+            put("content",prompt+data);
         }});
+        log.info("请求参数:{}", JSONUtil.toJsonStr(paramMap));
         paramMap.put("messages", conversationHistory);
+        log.info("请求参数:{}", JSONUtil.toJsonStr(paramMap));
         JSONObject message = null;
         try {
             String body = HttpRequest.post(gptConfig.getChatEndpoint())
@@ -127,56 +159,49 @@ public class QuestionServiceImpl implements QuestionService {
             JSONObject jsonObject = JSONUtil.parseObj(body);
             JSONArray choices = jsonObject.getJSONArray("choices");
             JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);
-            message = result.getJSONObject("message");//获取返回的消息
+            message = result.getJSONObject("message");
             log.info("错误分析:{}", message);
         } catch (
                 HttpException | ConvertException e) {
             return "出现了异常";
         }
-        String str = message.getStr("content");//获取返回的消息内容
-        error.setErrorAnalysis(str);
-        boolean save = userQuestionErrorBaseService.save(error);
-        if(!save) throw new GlobalException(Status.SAVEERROR);
-        return str;
-
+        return message.getStr("content");//获取返回的消息内容
     }
 
-    @Override
-    public String reviewError() {
-        Long userId = (Long) request.getAttribute("userId");
-        List<TUserQuestionError> list = userQuestionErrorBaseService.list(new QueryWrapper().eq("user_id", userId));
-        List<QuestionErrorDTO> questionErrorDTOList = new ArrayList<>();
-        list.forEach(i -> {
-//            QuestionErrorDTO questionError = userQuestionErrorBaseService.getQuestionError(i.getQuestionId(), i.getOptionId(), i.getUserId());
-//            questionErrorDTOList.add(questionError);
+    /**
+     * 转换错题数据
+     * @param error
+     * @return
+     */
+    private QuestionErrorDTO convertToQuestionErrorDTO(TUserQuestionError error) {
+        QuestionErrorDTO questionError = new QuestionErrorDTO();
+        TQuestion question = questionBaseService.getById(error.getQuestionId());
+        questionError.setQuestion(question.getContent());
+
+        List<TQuestionOption> options = questionOptionBaseService.list(new QueryWrapper().eq("question_id", error.getQuestionId()));
+        options.forEach(option -> {
+            if (option.getId().equals(error.getOptionId())) {
+                questionError.setWrongOption(option.getContent());
+            }
+            if (option.getIsCorrect()) {
+                questionError.setCorrectOption(option.getContent());
+            }
         });
-        String jsonStr = JSONUtil.toJsonStr(questionErrorDTOList);
-        Map<String, Object> paramMap = new HashMap<>();
-        paramMap.put("model",gptConfig.getMode());
-        conversationHistory.add(new HashMap<String, String>() {{
-            put("role", "user");
-            put("content",ErrorAnalysisSummary+jsonStr);
-        }});
-        paramMap.put("messages", conversationHistory);
-        JSONObject message = null;
-        try {
-            String body = HttpRequest.post(gptConfig.getChatEndpoint())
-                    .header("Authorization", gptConfig.getApiKey())
-                    .header("Content-Type", "application/json")
-                    .body(JSONUtil.toJsonStr(paramMap))
-                    .execute()
-                    .body();
-            JSONObject jsonObject = JSONUtil.parseObj(body);
-            JSONArray choices = jsonObject.getJSONArray("choices");
-            JSONObject result = choices.get(0, JSONObject.class, Boolean.TRUE);
-            message = result.getJSONObject("message");//获取返回的消息
-            log.info("错误分析总结:{}", message);
-        } catch (
-                HttpException | ConvertException e) {
-            return "出现了异常";
-        }
-        String str = message.getStr("content");//获取返回的消息内容
-//        questionBaseService.reviewError(userId,"政治",str);
-        return str;
+        return questionError;
+    }
+
+    /**
+     * 获取错题列表
+     * @return
+     */
+    @Override
+    public List<QuestionErrorDTO> getErrorList() {
+        Long userId = (Long) request.getAttribute("userId");
+//        userId = 56000732842823680L;
+        List<TUserQuestionError> errorList = userQuestionErrorBaseService.list(new QueryWrapper().eq("user_id", userId));
+        return errorList.stream()
+                .map(this::convertToQuestionErrorDTO)
+                .collect(Collectors.toList());
     }
 }
+
