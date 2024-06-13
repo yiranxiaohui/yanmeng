@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TCourses;
-import com.yanmeng.common.mapper.CoursesMapper;
+import com.yanmeng.common.base.mapper.CoursesMapper;
 import com.yanmeng.common.base.service.CoursesBaseService;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  *  服务层实现。
  *
  * @author admin
- * @since 2024-06-09
+ * @since 2024-06-13
  */
 @Service
 public class CoursesBaseServiceImpl extends ServiceImpl<CoursesMapper, TCourses> implements CoursesBaseService {

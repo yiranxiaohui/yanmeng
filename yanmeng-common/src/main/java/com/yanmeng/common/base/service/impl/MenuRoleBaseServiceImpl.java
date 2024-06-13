@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TMenuRole;
-import com.yanmeng.common.mapper.MenuRoleMapper;
+import com.yanmeng.common.base.mapper.MenuRoleMapper;
 import com.yanmeng.common.base.service.MenuRoleBaseService;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 菜单角色表 服务层实现。
  *
  * @author admin
- * @since 2024-06-09
+ * @since 2024-06-13
  */
 @Service
 public class MenuRoleBaseServiceImpl extends ServiceImpl<MenuRoleMapper, TMenuRole> implements MenuRoleBaseService {

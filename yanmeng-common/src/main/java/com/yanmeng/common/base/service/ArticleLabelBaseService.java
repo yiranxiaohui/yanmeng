@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TArticleLabel;
  * 文章标签表 服务层。
  *
  * @author admin
- * @since 2024-06-09
+ * @since 2024-06-13
  */
 public interface ArticleLabelBaseService extends IService<TArticleLabel> {
 

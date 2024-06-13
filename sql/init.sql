@@ -309,18 +309,19 @@ insert into t_article_label values (null, 1234567, 100005);
 drop table if exists t_label;
 create table t_label (
     label_id bigint not null primary key comment '标签ID',
+    type varchar(255) not null comment '标签类型',
     name varchar(255) not null comment '标签名'
 ) engine InnoDB default charset = utf8mb4 comment '标签表';
 
-insert into t_label values (100001, '最新');
-insert into t_label values (100002, '最热');
-insert into t_label values (100003, '推荐');
-insert into t_label values (100004, '蓝星计划');
-insert into t_label values (100005, '只看星主');
-insert into t_label values (100006, '问答');
-insert into t_label values (100007, '打卡');
-insert into t_label values (100008, '文件');
-insert into t_label values (100009, '图片');
+insert into t_label values (100001, 'Community', '最新');
+insert into t_label values (100002, 'Community', '最热');
+insert into t_label values (100003, 'Community', '推荐');
+insert into t_label values (100004, 'Community', '蓝星计划');
+insert into t_label values (100005, 'Community', '只看星主');
+insert into t_label values (100006, 'Community', '问答');
+insert into t_label values (100007, 'Community', '打卡');
+insert into t_label values (100008, 'Community', '文件');
+insert into t_label values (100009, 'Community', '图片');
 
 drop table if exists t_user_article;
 create table t_user_article (

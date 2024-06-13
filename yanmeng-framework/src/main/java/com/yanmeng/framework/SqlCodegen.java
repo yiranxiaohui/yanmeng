@@ -66,6 +66,7 @@ public class SqlCodegen {
         //设置生成 mapper
         globalConfig.enableMapper()
                 .setOverwriteEnable(true);
+        globalConfig.setMapperPackage(globalConfig.getBasePackage() + ".base.mapper");
 
         return globalConfig;
     }

@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
  * 标签表 实体类。
  *
  * @author admin
- * @since 2024-06-09
+ * @since 2024-06-13
  */
 @Data
 @Builder
@@ -26,6 +26,11 @@ public class TLabel implements Serializable {
      */
     @Id
     private Long labelId;
+
+    /**
+     * 标签类型
+     */
+    private String type;
 
     /**
      * 标签名

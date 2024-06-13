@@ -129,8 +129,10 @@ public class CommunityServiceImpl implements CommunityService {
         Long userId = (Long) request.getAttribute("userId");
         TCommunity tCommunity = toTCommunity(communityDTO, userId);
         communityBaseService.save(tCommunity);
+
         userCommunityBaseService.save(toTUserCommunity(userId, tCommunity.getCommunityId()));
         communityLabelBaseService.save(toTCommunityLabel(tCommunity.getCommunityId()));
+
     }
 
     public CommunityDTO toCommunityDTO(TCommunity tCommunity){

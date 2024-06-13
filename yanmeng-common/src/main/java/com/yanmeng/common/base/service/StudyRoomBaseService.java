@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TStudyRoom;
  * 自习室表 服务层。
  *
  * @author admin
- * @since 2024-06-09
+ * @since 2024-06-13
  */
 public interface StudyRoomBaseService extends IService<TStudyRoom> {
 

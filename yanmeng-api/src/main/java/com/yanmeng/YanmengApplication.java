@@ -7,7 +7,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @SpringBootApplication()
-@MapperScan("com.yanmeng.common.mapper")
+@MapperScan("com.yanmeng.common.base.mapper")
 @EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 @EnableTransactionManagement
 public class YanmengApplication {

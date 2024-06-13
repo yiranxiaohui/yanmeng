@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TReservationLog;
-import com.yanmeng.common.mapper.ReservationLogMapper;
+import com.yanmeng.common.base.mapper.ReservationLogMapper;
 import com.yanmeng.common.base.service.ReservationLogBaseService;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 预约记录表 服务层实现。
  *
  * @author admin
- * @since 2024-06-09
+ * @since 2024-06-13
  */
 @Service
 public class ReservationLogBaseServiceImpl extends ServiceImpl<ReservationLogMapper, TReservationLog> implements ReservationLogBaseService {
