@@ -9,6 +9,7 @@ import com.yanmeng.framework.service.GPTService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
@@ -43,7 +44,6 @@ public class GPTServiceImpl implements GPTService {
     @Override
     public Flux<String> chat(String txt) {
         Long userId = (Long) request.getAttribute("userId");
-//        Long userId = 53408055018262528L;
         String apiKey = gptConfig.getApiKey();
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("model", gptConfig.getMode());
@@ -67,12 +67,13 @@ public class GPTServiceImpl implements GPTService {
                 .header("Authorization", apiKey)
                 .header("Content-Type", "application/json")
                 .bodyValue(paramMap)
+                .accept(MediaType.APPLICATION_NDJSON)
                 .retrieve()
                 .bodyToFlux(String.class)
                 .doOnNext(response -> {
                     log.info("Received response: {}", response);
                 })
-                .map(response -> {
+                .flatMap(response -> {
                     try {
                         JSONObject jsonObject = JSONUtil.parseObj(response);
                         JSONArray choices = jsonObject.getJSONArray("choices");
@@ -86,10 +87,11 @@ public class GPTServiceImpl implements GPTService {
                         }});
                         String content = message.getStr("content");
                         log.info(content);
-                        return content;
+
+                        return Flux.fromStream(content.chars().mapToObj(c -> String.valueOf((char) c)));  // 将内容按字符拆分成Flux
                     } catch (Exception e) {
                         log.error("Error parsing response", e);
-                        return "解析响应时出现错误";
+                        return Flux.just("解析响应时出现错误");
                     }
                 })
                 .onErrorResume(WebClientResponseException.class, e -> {
