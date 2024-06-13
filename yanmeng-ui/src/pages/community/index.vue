@@ -2,33 +2,24 @@
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import type { Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
-import { getCommunityArticleList, getCommunityLabelList } from '@/api/community/communitty';
+import { getCommunityArticleList, getCommunityLabelList } from '@/api/community';
 
 const searchValue = ref('');
 const labelData = ref([] as Label[]);
 const articleList = ref([] as CommunityArticle[]);
-const communityId = ref(0);
+const communityId = ref('');
 
 onLoad((option) =>{
     let communityData = option as Community;
-    communityId.value = communityData.communityId;
-    getCommunityLabelList(communityData.communityId)
-        .then((data) => {
-            labelData.value = data as Label[];
-            if(labelData.value.length > 0){
-                getCommunityArticleList(labelData.value[0].labelId)
-                    .then((data) => {
-                        articleList.value = data as CommunityArticle[];
-                    })
-            }
-        })
+    console.log(communityData.id)
+    communityId.value = communityData.id;
 })
 onShow(() => {
     getCommunityLabelList(communityId.value)
         .then((data) => {
             labelData.value = data as Label[];
             if(labelData.value.length > 0){
-                getCommunityArticleList(labelData.value[0].labelId)
+                getCommunityArticleList(labelData.value[0].id)
                     .then((data) => {
                         articleList.value = data as CommunityArticle[];
                     })
@@ -38,9 +29,8 @@ onShow(() => {
 const back = () => {
     uni.navigateBack();
 }
-const selectLabelChange = (item : Label) => {
-    console.log(item)
-    getCommunityArticleList(item.labelId)
+const selectLabelChange = (index: number, item : Label) => {
+    getCommunityArticleList(item.id)
         .then((data) => {
             articleList.value = data as CommunityArticle[];
         })
@@ -107,7 +97,7 @@ page{
     flex-direction: column;
     height: 100%;
     .head{
-        margin-top: 9%;
+        margin-top: var(--status-bar-height);
         background-color: #fafafa;
         height: 60px;
     }
@@ -158,4 +148,4 @@ page{
     }
     
 }
-</style>
+</style>@/api/community/community

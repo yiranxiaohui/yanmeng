@@ -241,35 +241,35 @@ insert into t_user_community values (null, 45714692509696, 3);
 
 drop table if exists t_community;
 create table t_community (
-    community_id bigint not null primary key comment '社区ID',
+    id bigint not null primary key comment '社区ID',
     name varchar(255) not null comment '社区名',
     image varchar(255) comment '社区图片地址',
-    del_flag char(1) default '0' comment '删除标志（0存在、1删除）',
+    del_flag boolean default 0 comment '删除标志（0存在、1删除）',
     create_time datetime comment '创建时间',
-    create_by bigint(64) comment '创建者ID',
+#     create_by bigint(64) comment '创建者ID',
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '社区表';
 
-insert into t_community values (1, '高数一考研地', '/static/log.png', '0', now(), 1000, '好');
-insert into t_community values (2, '英语一考研地', '/static/log.png', '0', now(), 1000, '好');
-insert into t_community values (3, '政治一考研地', '/static/log.png', '0', now(), 1000, '好');
+insert into t_community values (1, '高数一考研地', '/static/log.png', '0', now(), '好');
+insert into t_community values (2, '英语一考研地', '/static/log.png', '0', now(), '好');
+insert into t_community values (3, '政治一考研地', '/static/log.png', '0', now(), '好');
 
 drop table if exists t_community_label;
 create table t_community_label (
-    id int not null auto_increment primary key comment 'ID',
+    id bigint not null primary key comment 'ID',
     community_id bigint not null comment '社区ID',
     label_id bigint not null comment '标签ID'
 ) engine InnoDB default charset = utf8mb4 comment '社区标签表';
 
-insert into t_community_label values (null, 1, 100001);
-insert into t_community_label values (null, 1, 100002);
-insert into t_community_label values (null, 1, 100003);
-insert into t_community_label values (null, 1, 100004);
-insert into t_community_label values (null, 1, 100005);
-insert into t_community_label values (null, 1, 100006);
-insert into t_community_label values (null, 1, 100007);
-insert into t_community_label values (null, 1, 100008);
-insert into t_community_label values (null, 1, 100009);
+insert into t_community_label values (1000, 1, 100001);
+insert into t_community_label values (1001, 1, 100002);
+insert into t_community_label values (1002, 1, 100003);
+insert into t_community_label values (1003, 1, 100004);
+insert into t_community_label values (1004, 1, 100005);
+insert into t_community_label values (1005, 1, 100006);
+insert into t_community_label values (1006, 1, 100007);
+insert into t_community_label values (1007, 1, 100008);
+insert into t_community_label values (1008, 1, 100009);
 
 drop table if exists t_article;
 create table t_article (
@@ -285,6 +285,11 @@ insert into t_article values (123456, 45714692509696, '世界，你好1！', 'Fl
 insert into t_article values (1234567, 45714692509696, '世界，你好2！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 insert into t_article values (1234568, 45714692509696, '世界，你好3！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 insert into t_article values (1234569, 45714692509696, '世界，你好4！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
+
+create table t_article_like (
+    id bigint not null primary key comment 'ID',
+
+);
 
 drop table if exists t_article_label;
 create table t_article_label (
@@ -308,20 +313,21 @@ insert into t_article_label values (null, 1234567, 100005);
 
 drop table if exists t_label;
 create table t_label (
-    label_id bigint not null primary key comment '标签ID',
+    id bigint not null primary key comment '标签ID',
     type varchar(255) not null comment '标签类型',
+    is_default boolean default false not null comment '是否默认有',
     name varchar(255) not null comment '标签名'
 ) engine InnoDB default charset = utf8mb4 comment '标签表';
 
-insert into t_label values (100001, 'Community', '最新');
-insert into t_label values (100002, 'Community', '最热');
-insert into t_label values (100003, 'Community', '推荐');
-insert into t_label values (100004, 'Community', '蓝星计划');
-insert into t_label values (100005, 'Community', '只看星主');
-insert into t_label values (100006, 'Community', '问答');
-insert into t_label values (100007, 'Community', '打卡');
-insert into t_label values (100008, 'Community', '文件');
-insert into t_label values (100009, 'Community', '图片');
+insert into t_label  values (100001, 'Community', true, '最新');
+insert into t_label  values (100002, 'Community', true, '最热');
+insert into t_label  values (100003, 'Community', true, '推荐');
+insert into t_label  values (100004, 'Community', true, '蓝星计划');
+insert into t_label  values (100005, 'Community', true, '只看星主');
+insert into t_label values (100006, 'Community', true, '问答');
+insert into t_label  values (100007, 'Community', true, '打卡');
+insert into t_label  values (100008, 'Community', true, '文件');
+insert into t_label  values (100009, 'Community', true, '图片');
 
 drop table if exists t_user_article;
 create table t_user_article (

@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TQuestionOption;
-import com.yanmeng.common.base.mapper.QuestionOptionMapper;
+import com.yanmeng.common.base.mapper.QuestionOptionBaseMapper;
 import com.yanmeng.common.base.service.QuestionOptionBaseService;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +13,6 @@ import org.springframework.stereotype.Service;
  * @since 2024-06-13
  */
 @Service
-public class QuestionOptionBaseServiceImpl extends ServiceImpl<QuestionOptionMapper, TQuestionOption> implements QuestionOptionBaseService {
+public class QuestionOptionBaseServiceImpl extends ServiceImpl<QuestionOptionBaseMapper, TQuestionOption> implements QuestionOptionBaseService {
 
 }

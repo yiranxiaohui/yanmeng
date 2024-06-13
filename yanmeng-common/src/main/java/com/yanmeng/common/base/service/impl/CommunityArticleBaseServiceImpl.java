@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TCommunityArticle;
-import com.yanmeng.common.base.mapper.CommunityArticleMapper;
+import com.yanmeng.common.base.mapper.CommunityArticleBaseMapper;
 import com.yanmeng.common.base.service.CommunityArticleBaseService;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +13,6 @@ import org.springframework.stereotype.Service;
  * @since 2024-06-13
  */
 @Service
-public class CommunityArticleBaseServiceImpl extends ServiceImpl<CommunityArticleMapper, TCommunityArticle> implements CommunityArticleBaseService {
+public class CommunityArticleBaseServiceImpl extends ServiceImpl<CommunityArticleBaseMapper, TCommunityArticle> implements CommunityArticleBaseService {
 
 }

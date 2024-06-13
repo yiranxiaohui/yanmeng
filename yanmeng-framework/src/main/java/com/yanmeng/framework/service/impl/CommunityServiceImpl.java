@@ -2,10 +2,13 @@ package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.*;
+import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.mapstruct.mapper.CommunityMapper;
+import com.yanmeng.common.utils.MinioUtils;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;
@@ -37,26 +40,38 @@ public class CommunityServiceImpl implements CommunityService {
     private final ArticleBaseService articleBaseService;
     private final UserBaseService userBaseService;
     private final HttpServletRequest request;
+    private final MinioConfiguration minioConfig;
 
+    /**
+     * 获取指定用户下的社区列表
+     * @param userId 用户ID
+     * @return 社区列表
+     */
     @Override
     public List<CommunityDTO> getCommunityByUserId(Long userId) {
+        // 获取用户社区列表
         List<TUserCommunity> userCommunityList =  userCommunityBaseService.list(new QueryWrapper().eq("user_id", userId));
         if(!CollectionUtils.isEmpty(userCommunityList)) {
+            // 社区ID列表
             List<Long> list = userCommunityList.stream().map(TUserCommunity::getCommunityId).toList();
-            List<TCommunity> communityBOList = communityBaseService.listByIds(list);
+            if(CollectionUtils.isEmpty(list)) return null;
+            // 通过社区ID获取社区信息
+            List<TCommunity> tCommunityList = communityBaseService.listByIds(list);
             List<CommunityDTO> communityList = new ArrayList<>();
-            for(TCommunity community : communityBOList){
-                CommunityDTO communityDTO = new CommunityDTO();
-                communityDTO.setName(community.getName());
-                communityDTO.setImage(community.getImage());
-                communityDTO.setCommunityId(community.getCommunityId());
-                communityList.add(communityDTO);
+            for(TCommunity tCommunity : tCommunityList){
+                // 进行映射转换
+                communityList.add(CommunityMapper.INSTANCE.toCommunityDTO(tCommunity));
             }
             return communityList;
         }
         return null;
     }
 
+    /**
+     * 通过社区ID获取标签列表
+     * @param communityId 社区ID
+     * @return 标签列表
+     */
     @Override
     public List<TLabel> getLabelListById(Long communityId) {
         List<TCommunityLabel> comunityLabelList = communityLabelBaseService.list(new QueryWrapper().eq("community_id", communityId));
@@ -96,7 +111,7 @@ public class CommunityServiceImpl implements CommunityService {
     @Override
     @Transactional
     public boolean articleEdit(TCommunity community, TArticle article) {
-        List<TLabel> labelList = getLabelListById(community.getCommunityId());
+        List<TLabel> labelList = getLabelListById(community.getId());
         if(CollectionUtils.isEmpty(labelList)) return false;
         article.setLastTime(LocalDateTime.now());
         boolean t;
@@ -105,7 +120,7 @@ public class CommunityServiceImpl implements CommunityService {
             article.setCreateTime(LocalDateTime.now());
             article.setTheme("null");
             t = articleBaseService.save(article);
-            boolean save = articleLabelBaseService.save(new TArticleLabel(null, article.getArticleId(), labelList.get(0).getLabelId()));
+            boolean save = articleLabelBaseService.save(new TArticleLabel(null, article.getArticleId(), labelList.get(0).getId()));
             t = (t && save);
         }else {
             t = articleBaseService.updateById(article);
@@ -119,39 +134,30 @@ public class CommunityServiceImpl implements CommunityService {
         if(ObjectUtils.isEmpty(tCommunity)){
             throw new GlobalException(Status.SELECTERROR);
         }
-        CommunityDTO communityDTO = toCommunityDTO(tCommunity);
-        return communityDTO;
+        return CommunityMapper.INSTANCE.toCommunityDTO(tCommunity);
     }
 
     @Override
     @Transactional
     public void saveCommunity(CommunityDTO communityDTO) {
         Long userId = (Long) request.getAttribute("userId");
-        TCommunity tCommunity = toTCommunity(communityDTO, userId);
+        TCommunity tCommunity = CommunityMapper.INSTANCE.toTCommunity(communityDTO);
+        tCommunity.setId(SnowflakeUtils.createId());
+        tCommunity.setImage(minioConfig.getUrl() + "/community/default.png");
+        tCommunity.setDelFlag(false);
+        tCommunity.setCreateTime(LocalDateTime.now());
         communityBaseService.save(tCommunity);
+        // 保存用户社区关联
+        userCommunityBaseService.save(toTUserCommunity(userId, tCommunity.getId()));
 
-        userCommunityBaseService.save(toTUserCommunity(userId, tCommunity.getCommunityId()));
-        communityLabelBaseService.save(toTCommunityLabel(tCommunity.getCommunityId()));
-
-    }
-
-    public CommunityDTO toCommunityDTO(TCommunity tCommunity){
-        return CommunityDTO.builder()
-                .communityId(tCommunity.getCommunityId())
-                .name(tCommunity.getName())
-                .image(tCommunity.getImage())
-                .build();
-    }
-
-    public TCommunity toTCommunity(CommunityDTO communityDTO, Long userId){
-        return TCommunity.builder()
-                .communityId(SnowflakeUtils.createId())
-                .image("/static/log.png")
-                .createBy(userId)
-                .name(communityDTO.getName())
-                .createTime(LocalDateTime.now())
-                .delFlag("0")
-                .build();
+        List<TLabel> labelList = labelBaseService.list(new QueryWrapper().eq("type", "Community"));
+        if(!CollectionUtils.isEmpty(labelList)){
+            for(TLabel tLabel : labelList){
+                TCommunityLabel tCommunityLabel = new TCommunityLabel(SnowflakeUtils.createId(), tCommunity.getId(), tLabel.getId());
+                // 保存社区标签
+                communityLabelBaseService.save(tCommunityLabel);
+            }
+        }
     }
 
     public TUserCommunity toTUserCommunity(Long userId, Long communityId){
@@ -164,7 +170,11 @@ public class CommunityServiceImpl implements CommunityService {
     public TCommunityLabel toTCommunityLabel(Long communityId){
         return TCommunityLabel.builder()
                 .communityId(communityId)
-                .labelId(100001L)
                 .build();
+    }
+
+    public List<TCommunityLabel> toCommunityLabelList(Long communityId) {
+        List<TCommunityLabel> tCommunityLabelList = new ArrayList<>();
+        return new ArrayList<>();
     }
 }

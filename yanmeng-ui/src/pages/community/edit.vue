@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getArticleInfo, getCommunityInfo, publishArticle } from '@/api/community/communitty';
+import { getArticleInfo, getCommunityInfo, publishArticle } from '@/api/community';
 import type { Article, Community } from '@/api/community/types';
 import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
@@ -11,7 +11,7 @@ const community = ref({
 
 onLoad((option) => {
     let Data = option as { 'articleId': number, 'communityId': number};
-    community.value.communityId = Data.communityId;
+    community.value.id = Data.communityId;
     getCommunityInfo(Data.communityId)
         .then((data) => {
             community.value = data as Community;
@@ -96,4 +96,4 @@ const back = () => {
         height:80%;
     }
 }
-</style>
+</style>@/api/community/community@/api/community

@@ -65,7 +65,8 @@ public class SqlCodegen {
         globalConfig.setMapperXmlPath(sourceDir + "/src/main/resources/base/mapper");
         //设置生成 mapper
         globalConfig.enableMapper()
-                .setOverwriteEnable(true);
+                .setOverwriteEnable(true)
+                        .setClassSuffix("BaseMapper");
         globalConfig.setMapperPackage(globalConfig.getBasePackage() + ".base.mapper");
 
         return globalConfig;

@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @SpringBootApplication()
 @MapperScan("com.yanmeng.common.base.mapper")
+//@MapperScan("com.yanmeng.common.mapstruct.mapper")
 @EnableMethodSecurity(securedEnabled = true, jsr250Enabled = true)
 @EnableTransactionManagement
 public class YanmengApplication {

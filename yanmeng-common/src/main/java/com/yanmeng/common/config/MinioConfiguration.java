@@ -1,10 +1,12 @@
 package com.yanmeng.common.config;
 
 import io.minio.MinioClient;
+import jakarta.annotation.PostConstruct;
 import lombok.Data;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.util.StringUtils;
 
 @Data
 @Configuration
@@ -34,13 +36,24 @@ public class MinioConfiguration {
     @Value("${minio.bucketName}")
     private String bucketName;
 
+    private String url;
+
+    @PostConstruct
+    public void setUrl(){
+        if(StringUtils.hasText(endpoint) && StringUtils.hasText(bucketName)){
+            this.url = endpoint + "/" + bucketName;
+        }else{
+            this.url = "";
+        }
+    }
+
+
     @Bean
     public MinioClient minioClient() {
-        MinioClient minioClient = MinioClient.builder()
+        return MinioClient.builder()
                 .endpoint(endpoint)
                 .credentials(accessKey, secretKey)
                 .build();
-        return minioClient;
     }
 
 }

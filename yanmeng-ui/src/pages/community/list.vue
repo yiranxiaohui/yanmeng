@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { onShow } from '@dcloudio/uni-app';
-import { getCommunityList } from '@/api/community/communitty';
+import { getCommunityList } from '@/api/community';
 import type { Community } from '@/api/community/types';
 import type { AuthInfo } from '@/api/auth/types';
 
@@ -19,7 +19,7 @@ const createCommunity = () => {
 
 const toCommunity = (communityId : number) => {
     uni.navigateTo({
-        url: 'index?communityId=' + communityId
+        url: 'index?id=' + communityId
     });
 }
 
@@ -37,7 +37,7 @@ onShow(() => {
         <u-search class="search"
                 placeholder="日照香炉生紫烟" v-model="keyword"></u-search>
         <view class="list">
-            <view class="content" v-for="item in comData" @click="toCommunity(item.communityId)">
+            <view class="content" v-for="item in comData" @click="toCommunity(item.id)">
                 <image class="image" :src="imageSrc" mode="aspectFill"></image>
                 <view class="text">
                     <up-text :text="item.name"></up-text>
@@ -124,4 +124,4 @@ page{
     padding-bottom: 10px;
 }
 
-</style>
+</style>@/api/community/community@/api/community

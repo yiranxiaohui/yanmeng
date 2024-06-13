@@ -26,7 +26,7 @@ public class TCommunity implements Serializable {
      * 社区ID
      */
     @Id
-    private Long communityId;
+    private Long id;
 
     /**
      * 社区名
@@ -41,17 +41,12 @@ public class TCommunity implements Serializable {
     /**
      * 删除标志（0存在、1删除）
      */
-    private String delFlag;
+    private Boolean delFlag;
 
     /**
      * 创建时间
      */
     private LocalDateTime createTime;
-
-    /**
-     * 创建者ID
-     */
-    private Long createBy;
 
     /**
      * 备注

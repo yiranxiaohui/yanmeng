@@ -14,11 +14,9 @@ import com.yanmeng.common.domain.dto.Question;
 import com.yanmeng.common.domain.dto.QuestionErrorDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
-import com.yanmeng.common.mapper.QuestionMapper;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.QuestionService;
-import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,9 +33,6 @@ import java.util.stream.Collectors;
 public class QuestionServiceImpl implements QuestionService {
 
     private final GPTConfig gptConfig;
-    @Resource
-    private QuestionMapper questionMapper;
-
     private final HttpServletRequest request;
     private final QuestionBaseService questionBaseService;
     private final QuestionOptionBaseService questionOptionBaseService;

@@ -25,7 +25,7 @@ public class CommunityDTO implements Serializable {
      */
     @Id
     @JsonSerialize(using = ToStringSerializer.class)
-    private Long communityId;
+    private Long id;
 
     /**
      * 社区名

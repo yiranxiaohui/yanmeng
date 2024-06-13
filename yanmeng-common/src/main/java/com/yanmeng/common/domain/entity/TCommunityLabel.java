@@ -1,7 +1,6 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
-import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 import lombok.AllArgsConstructor;
@@ -25,8 +24,8 @@ public class TCommunityLabel implements Serializable {
     /**
      * ID
      */
-    @Id(keyType = KeyType.Auto)
-    private Integer id;
+    @Id
+    private Long id;
 
     /**
      * 社区ID

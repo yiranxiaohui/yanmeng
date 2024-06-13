@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TSchool;
-import com.yanmeng.common.base.mapper.SchoolMapper;
+import com.yanmeng.common.base.mapper.SchoolBaseMapper;
 import com.yanmeng.common.base.service.SchoolBaseService;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +13,6 @@ import org.springframework.stereotype.Service;
  * @since 2024-06-13
  */
 @Service
-public class SchoolBaseServiceImpl extends ServiceImpl<SchoolMapper, TSchool> implements SchoolBaseService {
+public class SchoolBaseServiceImpl extends ServiceImpl<SchoolBaseMapper, TSchool> implements SchoolBaseService {
 
 }

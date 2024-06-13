@@ -25,12 +25,17 @@ public class TLabel implements Serializable {
      * 标签ID
      */
     @Id
-    private Long labelId;
+    private Long id;
 
     /**
      * 标签类型
      */
     private String type;
+
+    /**
+     * 是否默认有
+     */
+    private Boolean isDefault;
 
     /**
      * 标签名

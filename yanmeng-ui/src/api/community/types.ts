@@ -1,13 +1,13 @@
 import type { User } from "../user/types";
 
 export type Community = {
-    communityId: number;
+    id: string;
     image: string;
     name: string;
 }
 
 export type Label = {
-    labelId: number;
+    id: string;
     name: string;
 }
 

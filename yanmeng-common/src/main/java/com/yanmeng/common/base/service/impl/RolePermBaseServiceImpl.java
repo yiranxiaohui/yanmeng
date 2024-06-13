@@ -2,7 +2,7 @@ package com.yanmeng.common.base.service.impl;
 
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.yanmeng.common.domain.entity.TRolePerm;
-import com.yanmeng.common.base.mapper.RolePermMapper;
+import com.yanmeng.common.base.mapper.RolePermBaseMapper;
 import com.yanmeng.common.base.service.RolePermBaseService;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +13,6 @@ import org.springframework.stereotype.Service;
  * @since 2024-06-13
  */
 @Service
-public class RolePermBaseServiceImpl extends ServiceImpl<RolePermMapper, TRolePerm> implements RolePermBaseService {
+public class RolePermBaseServiceImpl extends ServiceImpl<RolePermBaseMapper, TRolePerm> implements RolePermBaseService {
 
 }
