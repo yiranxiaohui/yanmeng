@@ -5,6 +5,10 @@ import type { Chat } from '@/api/chat/types';
 import { ip } from '@/config/server';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
+import yIcon from '@/components/y-icon.vue'
+import { send } from '@/store/teacher';
+
+
 const data = ref([] as Chat[]);
 const avatar = ref('');
 const message = ref('');
@@ -20,8 +24,12 @@ const change = () => {
         buttonShow.value = false;
     }else buttonShow.value = true;
 }
-const send = () => {
-    data.value.push({quiz: message.value, reply: '......'});
+const submit = () => {
+    const reply = ref('......')
+    data.value.push({quiz: message.value, reply: reply.value});
+    // send(message.value, reply).then((res) => {
+    //     console.log();
+    // })
     const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     var socketTask = uni.connectSocket({
         url: 'ws://'+ip+'/chat/websocket/' + authInfo.userId,
@@ -55,22 +63,24 @@ const send = () => {
 <template>
     <view class="content">
         <view class="position">
-            <up-row>
-                <up-col span="10.5">
+            <view class="row">
+                <view class="button-left">
+                    <y-icon name="yuyin-sen" :size="32" color="#fff"></y-icon>
+                </view>
+                <view class="input">
                     <up-input
                         placeholder="请输入内容"
                         border="surround"
                         v-model="message"
                         @change="change"
                     ></up-input>
-                </up-col>
-                <up-col span="1.5" v-if="buttonShow">
-                    <u-button id="event-source" type="primary" text="发送" @click="send()"></u-button>
-                </up-col>
-                <up-col span="1.5" v-else="!buttonShow" textAlign="center">
-                    <u-icon name="plus-circle" size="32"></u-icon>
-                </up-col>
-            </up-row>
+                </view>
+                <view class="button-right">
+                    <y-icon name="biaoqing-sen" :size="32" color="#fff"></y-icon>
+                    <u-button v-if="buttonShow" type="primary" text="发送" @click="submit()"></u-button>
+                    <y-icon v-else name="tianjia-sen" :size="30" color="#fff"></y-icon>
+                </view>
+            </view>
         </view>
         <scroll-view scroll-y="true" class="list">
             <view class="u-p-t-20 u-p-l-10" v-for="(item, index) in data" :key="index">
@@ -108,7 +118,6 @@ const send = () => {
 <style scoped lang="scss">
 page{
 	// background-color: rgba(202, 201, 178, 0.281);
-    background-color: #ededed;
 	height: 100%;
 }
 .text {
@@ -122,11 +131,41 @@ page{
     flex-wrap: wrap;
 }
 .content {
+    background-color: #dddddd56;
     height: 100%;
     display: flex;
     flex-direction: column-reverse; // 垂直方向排列
     .position {
         width: 100%;
+        // height: 10%;
+        .row {
+            background-color: #fff;
+            padding: 1%;
+            display: flex;
+            flex-direction: row;
+            .input {
+                width: 92%;
+                background-color: #ededed3f;
+            }
+            .button-left {
+                background-color: #fff;
+                margin-left: 1%;
+                margin-right: 1%;
+                width: 10%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .button-right {
+                background-color: #fff;
+                margin-left: 2%;
+                margin-right: 2%;
+                width: 25%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
     }
     .list {
         display: flex;

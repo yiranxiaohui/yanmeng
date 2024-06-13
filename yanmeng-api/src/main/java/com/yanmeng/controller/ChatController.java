@@ -15,12 +15,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+import reactor.core.Disposable;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 /**
  * DATETIME: 2024/1/25 15:40
@@ -39,16 +41,36 @@ public class ChatController {
     private final ChatService chatService;
 
     @GetMapping("/quiz")
-    public Result<String> getChatSocketMessage(@RequestParam("q") String q){
+    public Result<String> getChatSocketMessage(@RequestParam("q") String q) throws InterruptedException {
         Long userId = (Long) request.getAttribute("userId");
-        String reply = String.valueOf(gptService.chat(q));
-        System.out.println("userId = " + userId);
         WebSocket.sendMessage(""+userId, "START");
-        WebSocket.sendMessage(""+userId, reply);
-//        WebSocket.sendMessage(""+userId, "你好啊，");
-//        WebSocket.sendMessage(""+userId, "在干嘛！");
-//        WebSocket.sendMessage(""+userId, "别回我！");
-        WebSocket.sendMessage(""+userId, "END");
+        Flux<String> chat = gptService.chat(q).flatMap(response -> Flux.create(sink -> {
+            char[] chars = response.toCharArray();
+            for (char c : chars) {
+                sink.next(String.valueOf(c));
+                try {
+                    Thread.sleep(100);  // 控制发送字符的间隔时间
+                } catch (InterruptedException e) {
+                    sink.error(e);
+                }
+            }
+            sink.complete();
+        }));
+        Object lock = new Object();
+        synchronized (lock) {
+            chat.subscribe(message -> {
+                System.out.println("message = " + message);
+                WebSocket.sendMessage(""+userId, message);
+            },(error) -> {
+                log.error("出现错误{}", error.toString());
+            },() -> {
+                WebSocket.sendMessage(""+userId, "END");
+                synchronized(lock){
+                    lock.notify();
+                }
+            });
+            lock.wait();
+        }
         return Result.ok();
     }
 

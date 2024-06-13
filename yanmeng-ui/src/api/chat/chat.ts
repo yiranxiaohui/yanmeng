@@ -32,3 +32,13 @@ export const sendMessage = (question: string) => {
 		}
 	})
 }
+
+export const getReply = (question: string) => {
+	return request({
+		url: '/ai',
+		method: 'POST',
+		data: {
+			userInput: question
+		}
+	})
+}

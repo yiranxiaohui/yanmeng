@@ -1,5 +1,8 @@
 package com.yanmeng.common.domain.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.StringSerializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.mybatisflex.annotation.Id;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,6 +24,7 @@ public class CommunityDTO implements Serializable {
      * 社区ID
      */
     @Id
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long communityId;
 
     /**

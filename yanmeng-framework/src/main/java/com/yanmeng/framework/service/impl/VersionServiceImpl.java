@@ -12,6 +12,7 @@ import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.service.VersionService;
 import io.minio.ObjectWriteResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
@@ -20,6 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalDateTime;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class VersionServiceImpl implements VersionService {
     private final AppVersionBaseService appVersionBaseService;
@@ -29,8 +31,10 @@ public class VersionServiceImpl implements VersionService {
     public Version check(String currentVersion) {
         TAppVersion latestVersion = appVersionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false).limit(1));
         Version version = toVersion(latestVersion);
+        log.info("当前版本：{}，最新版本：{}", currentVersion, latestVersion);
         boolean update = judgeIsLatest(currentVersion, latestVersion.getVersion());
         version.setIsLatest(update);
+        log.info("是否是最新版：{}", update);
         return version;
     }
 
@@ -51,11 +55,14 @@ public class VersionServiceImpl implements VersionService {
     }
 
     public boolean judgeIsLatest(String currentVersion, String latestVersion){
+//        currentVersion = "1.0.6";
+//        latestVersion = "1.0.7";
         if(org.springframework.util.StringUtils.hasText(currentVersion) && org.springframework.util.StringUtils.hasText(latestVersion)){
             String[] current = currentVersion.split("\\.");
             String[] latest = latestVersion.split("\\.");
             for (int i = 0; i < latest.length && i < current.length; i++) {
-                if(current[i].compareTo(latest[i]) < 0){
+                if(latest[i].compareTo(current[i]) > 0){
+//                    System.out.println("i = " + latest[i].compareTo(current[i]));
                     return false;
                 }
             }

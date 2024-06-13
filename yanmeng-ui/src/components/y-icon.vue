@@ -1,12 +1,13 @@
 <script setup lang="ts">
 const props = defineProps<{
     name: string,
-    size: number
+    size: number,
+    color: string
 }>()
 </script>
 
 <template>
-    <view class="content">
+    <view class="content" :style="{background: color}">
         <i :class="'custom-icon custom-icon-'+props.name" :style="{fontSize: props.size+'px'}"></i>
     </view>
 </template>

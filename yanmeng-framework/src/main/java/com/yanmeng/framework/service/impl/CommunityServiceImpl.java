@@ -2,8 +2,10 @@ package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.*;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.common.domain.entity.*;
+import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;
@@ -16,6 +18,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -38,7 +41,6 @@ public class CommunityServiceImpl implements CommunityService {
     @Override
     public List<CommunityDTO> getCommunityByUserId(Long userId) {
         List<TUserCommunity> userCommunityList =  userCommunityBaseService.list(new QueryWrapper().eq("user_id", userId));
-//        System.out.println("userCommunityList = " + userCommunityList);
         if(!CollectionUtils.isEmpty(userCommunityList)) {
             List<Long> list = userCommunityList.stream().map(TUserCommunity::getCommunityId).toList();
             List<TCommunity> communityBOList = communityBaseService.listByIds(list);
@@ -81,6 +83,7 @@ public class CommunityServiceImpl implements CommunityService {
         for (int i = 0; i < articleList.size(); i++){
             articleDTOList.add(new UserArticleDTO(userList.get(i), articleList.get(i)));
         }
+        Collections.reverse(articleDTOList);
         return articleDTOList;
     }
 
@@ -111,8 +114,13 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public TCommunity getCommunityInfoById(Long communityId) {
-        return communityBaseService.getById(communityId);
+    public CommunityDTO getCommunityInfoById(Long communityId) {
+        TCommunity tCommunity = communityBaseService.getById(communityId);
+        if(ObjectUtils.isEmpty(tCommunity)){
+            throw new GlobalException(Status.SELECTERROR);
+        }
+        CommunityDTO communityDTO = toCommunityDTO(tCommunity);
+        return communityDTO;
     }
 
     @Override
@@ -123,6 +131,14 @@ public class CommunityServiceImpl implements CommunityService {
         communityBaseService.save(tCommunity);
         userCommunityBaseService.save(toTUserCommunity(userId, tCommunity.getCommunityId()));
         communityLabelBaseService.save(toTCommunityLabel(tCommunity.getCommunityId()));
+    }
+
+    public CommunityDTO toCommunityDTO(TCommunity tCommunity){
+        return CommunityDTO.builder()
+                .communityId(tCommunity.getCommunityId())
+                .name(tCommunity.getName())
+                .image(tCommunity.getImage())
+                .build();
     }
 
     public TCommunity toTCommunity(CommunityDTO communityDTO, Long userId){

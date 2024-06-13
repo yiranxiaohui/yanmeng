@@ -45,8 +45,8 @@ public class CommunityController {
     }
 
     @GetMapping("/info")
-    public Result<TCommunity> getCommunityInfo(@RequestParam("communityId") Long communityId){
-        TCommunity community = communityService.getCommunityInfoById(communityId);
+    public Result<CommunityDTO> getCommunityInfo(@RequestParam("communityId") Long communityId){
+        CommunityDTO community = communityService.getCommunityInfoById(communityId);
         return Result.ok(Status.SUCCESS, community);
     }
 

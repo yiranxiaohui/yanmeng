@@ -6,6 +6,7 @@ import com.yanmeng.common.domain.Status;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.core.AuthenticationException;
@@ -20,12 +21,13 @@ import java.io.PrintWriter;
  * USER: admin
  **/
 @Component
+@Slf4j
 public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException {
         response.setContentType("application/json;charset=utf-8");
         PrintWriter out = response.getWriter();
-        System.out.println("authException = " + authException);
+        log.error("{}",authException.toString());
         if(authException.getClass() == BadCredentialsException.class){
             out.write(JSON.toJSONString(Result.ok(Status.PASSWORDERROR)));
         } else if(authException.getClass() == InsufficientAuthenticationException.class){

@@ -5,7 +5,9 @@ import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
 const article = ref({} as Article);
-const community = ref({} as Community);
+const community = ref({
+    name: ''
+} as Community);
 
 onLoad((option) => {
     let Data = option as { 'articleId': number, 'communityId': number};
@@ -13,13 +15,13 @@ onLoad((option) => {
     getCommunityInfo(Data.communityId)
         .then((data) => {
             community.value = data as Community;
+            // console.log(data);
         })
-
     if(Data.articleId != -1){
         // 获取文章详情
         getArticleInfo(Data.articleId)
             .then((res) => {
-                console.log(res);
+                // console.log(res);
             })
     }
 })
@@ -29,7 +31,7 @@ const publish = () => {
     article.value.content = inputValue.value;
     publishArticle(community.value, article.value)
         .then((res) => {
-            console.log(res);
+            back()
         })
 }
 

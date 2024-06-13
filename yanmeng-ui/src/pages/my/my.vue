@@ -4,7 +4,6 @@ import { onShow } from "@dcloudio/uni-app";
 import type { AuthInfo } from "@/api/auth/types";
 import { checkLoginStatus, getAuthInfo } from "@/store/user ";
 import { checkVersion, updateVersion } from "@/store/app";
-import type { MyResult } from "@/utils/request";
 import type { Version } from "@/api/version/type";
 
 const user = ref({} as AuthInfo)
@@ -35,8 +34,10 @@ const clear = () => {
 
 const version = () => {
 	const res = checkVersion();
-	res.then((res) => {
-		if(res.isLatest){
+	res.then((data) => {
+		versionInfo.value = data;
+		// 如果是最新版，则关闭下载窗口
+		if(data.isLatest){
 			showVersion.value = false;
 		}else{
 			showVersion.value = true;
@@ -48,16 +49,14 @@ const update = () => {
 	task.value = updateVersion(versionInfo.value.version);
 	task.value.onProgressUpdate((res) => {
 		progress.value = res.progress;
-		// console.log('下载进度' + res.progress);
-		// if(res.progress > 50){
-			// task.value.abort();
-		// }
 	})
 }
 
 const cancel = () => {
 	showVersion.value = false;
-	// task.value.abort();
+	if(task.value != null || task.value != undefined){
+		task.value.abort();
+	}
 	progress.value = 0;
 	task.value = {} as UniApp.DownloadTask;
 }

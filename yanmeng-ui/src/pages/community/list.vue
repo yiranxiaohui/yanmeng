@@ -43,7 +43,7 @@ onShow(() => {
                     <up-text :text="item.name"></up-text>
                     <view class="textAvatar">
                         <up-text :text="authInfo.nickname"></up-text>
-                        <up-avatar :src="authInfo.avatar" size="24"></up-avatar>
+                        <up-avatar :src="authInfo.avatar" :size="24"></up-avatar>
                     </view>
                 </view>
             </view>

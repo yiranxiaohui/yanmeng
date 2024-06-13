@@ -69,7 +69,9 @@ public class GPTServiceImpl implements GPTService {
                 .bodyValue(paramMap)
                 .retrieve()
                 .bodyToFlux(String.class)
-                .doOnNext(response -> log.info("Received response: {}", response))
+                .doOnNext(response -> {
+                    log.info("Received response: {}", response);
+                })
                 .map(response -> {
                     try {
                         JSONObject jsonObject = JSONUtil.parseObj(response);
@@ -82,7 +84,9 @@ public class GPTServiceImpl implements GPTService {
                             put("role", "system");
                             put("content", message.getStr("content"));
                         }});
-                        return message.getStr("content");
+                        String content = message.getStr("content");
+                        log.info(content);
+                        return content;
                     } catch (Exception e) {
                         log.error("Error parsing response", e);
                         return "解析响应时出现错误";

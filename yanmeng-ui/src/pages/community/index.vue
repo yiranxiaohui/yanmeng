@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { onLoad } from '@dcloudio/uni-app';
+import { onLoad, onShow } from '@dcloudio/uni-app';
 import type { Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
 import { getCommunityArticleList, getCommunityLabelList } from '@/api/community/communitty';
 
 const searchValue = ref('');
 const labelData = ref([] as Label[]);
-const selectLabel = ref(0);
 const articleList = ref([] as CommunityArticle[]);
 const communityId = ref(0);
 
@@ -14,6 +13,18 @@ onLoad((option) =>{
     let communityData = option as Community;
     communityId.value = communityData.communityId;
     getCommunityLabelList(communityData.communityId)
+        .then((data) => {
+            labelData.value = data as Label[];
+            if(labelData.value.length > 0){
+                getCommunityArticleList(labelData.value[0].labelId)
+                    .then((data) => {
+                        articleList.value = data as CommunityArticle[];
+                    })
+            }
+        })
+})
+onShow(() => {
+    getCommunityLabelList(communityId.value)
         .then((data) => {
             labelData.value = data as Label[];
             if(labelData.value.length > 0){
