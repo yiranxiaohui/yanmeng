@@ -70,7 +70,7 @@ public class GPTServiceImpl implements GPTService {
                 .retrieve()
                 .bodyToFlux(String.class)
                 .doOnNext(response -> {
-//                    log.info("Received response: {}", response);
+                    log.info("Received response: {}", response);
                 })
                 .map(response -> {
                     try {

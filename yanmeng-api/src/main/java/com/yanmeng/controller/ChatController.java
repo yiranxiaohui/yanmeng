@@ -48,7 +48,7 @@ public class ChatController {
             for (char c : chars) {
                 sink.next(String.valueOf(c));
                 try {
-                    Thread.sleep(100);  // 控制发送字符的间隔时间
+                    Thread.sleep(10);  // 控制发送字符的间隔时间
                 } catch (InterruptedException e) {
                     sink.error(e);
                 }
@@ -90,22 +90,29 @@ public class ChatController {
         return sseEmitter;
     }
 
+//    @PostMapping(value = "", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+//    public Flux<String> chat(@RequestBody Map<String, String> request) {
+//        String userInput = request.get("userInput");
+//        return gptService.chat(userInput)
+//                .flatMap(response -> Flux.create(sink -> {
+//                    char[] chars = response.toCharArray();
+//                    for (char c : chars) {
+//                        sink.next(String.valueOf(c));
+//                        try {
+//                            Thread.sleep(100);  // 控制发送字符的间隔时间
+//                        } catch (InterruptedException e) {
+//                            sink.error(e);
+//                        }
+//                    }
+//                    sink.complete();
+//                }));
+//    }
+
     @PostMapping(value = "", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> chat(@RequestBody Map<String, String> request) {
         String userInput = request.get("userInput");
         return gptService.chat(userInput)
-                .flatMap(response -> Flux.create(sink -> {
-                    char[] chars = response.toCharArray();
-                    for (char c : chars) {
-                        sink.next(String.valueOf(c));
-                        try {
-                            Thread.sleep(100);  // 控制发送字符的间隔时间
-                        } catch (InterruptedException e) {
-                            sink.error(e);
-                        }
-                    }
-                    sink.complete();
-                }));
+                .delayElements(Duration.ofMillis(10));//控制流式响应延迟时间
     }
 
     @PostMapping("/clear")
