@@ -28,4 +28,10 @@ public class VersionController {
         return Result.ok(Status.UPLOADSUCCESS);
     }
 
+    @GetMapping("/url")
+    public Result<String> getUrl(){
+        String url = versionService.getUrl();
+        return Result.ok(Status.SUCCESS, url);
+    }
+
 }

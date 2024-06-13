@@ -9,3 +9,10 @@ export const check = (currentVersion: string) => {
         }
 	})
 }
+
+export const getVersionUrl = async () => {
+	return request({
+		url: '/version/url',
+		method: 'GET',
+	})
+}
