@@ -30,7 +30,7 @@ const submit = () => {
                 <up-text text="取消" type="info" @click="cancal()"></up-text>
             </up-col>
             <up-col class="u-p-t-10 u-p-b-10 u-p-r-20" span="3" textAlign="right">
-                <up-button @click="submit" class="button" type="success" text="下一步" size="mini" icon-color=""></up-button>
+                <up-button @click="submit" class="button" type="success" text="下一步" icon-color=""></up-button>
             </up-col>
         </up-row>
         <view class="content">

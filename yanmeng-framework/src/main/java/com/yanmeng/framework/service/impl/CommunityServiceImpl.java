@@ -5,11 +5,13 @@ import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.CommunityDTO;
+import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.mapstruct.mapper.CommunityMapper;
-import com.yanmeng.common.utils.MinioUtils;
+import com.yanmeng.common.mapstruct.mapper.UserMapper;
 import com.yanmeng.common.utils.SnowflakeUtils;
+import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.CommunityService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,10 +20,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
+import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -41,6 +43,7 @@ public class CommunityServiceImpl implements CommunityService {
     private final UserBaseService userBaseService;
     private final HttpServletRequest request;
     private final MinioConfiguration minioConfig;
+    private final CommunityLabelArticleBaseService communityLabelArticleBaseService;
 
     /**
      * 获取指定用户下的社区列表
@@ -82,24 +85,23 @@ public class CommunityServiceImpl implements CommunityService {
     }
 
     @Override
-    public List<UserArticleDTO> getArticleListByLabelId(Long labelId) {
-        List<TArticleLabel> articleLabelList = articleLabelBaseService.list(new QueryWrapper().eq("label_id", labelId));
-        List<Long> articleIdList = articleLabelList.stream().map(TArticleLabel::getArticleId).toList();
-        List<TArticle> articleList = null;
-        if(!CollectionUtils.isEmpty(articleIdList)) articleList = articleBaseService.listByIds(articleIdList);
-        if(CollectionUtils.isEmpty(articleList)) return null;
-        List<UserArticleDTO> articleDTOList = new ArrayList<>();
-        List<Long> authorList = articleList.stream().map(TArticle::getAuthor).toList();
-        List<TUser> userList = new ArrayList<>();
-        for(Long i : authorList){
-            TUser user = userBaseService.getById(i);
-            userList.add(user);
+    public List<UserArticleDTO> getArticleList(Long communityId, Long labelId) {
+        // 获取指定社区，指定标签下的所有文章
+        List<TCommunityLabelArticle> communityLabelArticleList = communityLabelArticleBaseService.list(new QueryWrapper().eq("community_id", communityId).eq("label_id", labelId));
+        if(!CollectionUtils.isEmpty(communityLabelArticleList)){
+            // 文章ID列表
+            List<Long> articleIdList = communityLabelArticleList.stream().map(TCommunityLabelArticle::getArticleId).toList();
+            List<TArticle> tArticleList = articleBaseService.listByIds(articleIdList);
+            List<UserArticleDTO> userArticleDTOList = new ArrayList<>();
+            for(TArticle tArticle : tArticleList){
+                Long authorId = tArticle.getAuthor();
+                TUser tUser = userBaseService.getById(authorId);
+                UserDTO userDTO = UserMapper.INSTANCE.toUserDTO(tUser);
+                userArticleDTOList.add(UserArticleDTO.builder().user(userDTO).article(tArticle).build());
+            }
+            return userArticleDTOList;
         }
-        for (int i = 0; i < articleList.size(); i++){
-            articleDTOList.add(new UserArticleDTO(userList.get(i), articleList.get(i)));
-        }
-        Collections.reverse(articleDTOList);
-        return articleDTOList;
+        return null;
     }
 
     @Override
@@ -110,22 +112,28 @@ public class CommunityServiceImpl implements CommunityService {
 
     @Override
     @Transactional
-    public boolean articleEdit(TCommunity community, TArticle article) {
-        List<TLabel> labelList = getLabelListById(community.getId());
-        if(CollectionUtils.isEmpty(labelList)) return false;
-        article.setLastTime(LocalDateTime.now());
-        boolean t;
-        if(null == article.getArticleId()){
-            article.setArticleId(SnowflakeUtils.createId());
+    public void articleEdit(CommunityArticleDTO communityArticleDTO) {
+        boolean status;
+        Long userId = (Long) request.getAttribute("userId");
+        communityArticleDTO.getArticle().setAuthor(userId);
+        TArticle article = communityArticleDTO.getArticle();
+        if(article.getId() == null){
+            article.setId(SnowflakeUtils.createId());
             article.setCreateTime(LocalDateTime.now());
-            article.setTheme("null");
-            t = articleBaseService.save(article);
-            boolean save = articleLabelBaseService.save(new TArticleLabel(null, article.getArticleId(), labelList.get(0).getId()));
-            t = (t && save);
+            article.setLastTime(LocalDateTime.now());
+            TCommunityLabelArticle build = TCommunityLabelArticle.builder()
+                    .id(SnowflakeUtils.createId())
+                    .communityId(communityArticleDTO.getCommunityId())
+                    .labelId(communityArticleDTO.getLabelId())
+                    .articleId(communityArticleDTO.getArticle().getId())
+                    .build();
+            status = communityLabelArticleBaseService.save(build);
+            status = articleBaseService.save(article);
+            if(!status) throw new GlobalException(Status.SAVEERROR);
         }else {
-            t = articleBaseService.updateById(article);
+            status = articleBaseService.updateById(article);
+            if(!status) throw new GlobalException(Status.UPDATEERROR);
         }
-        return t;
     }
 
     @Override

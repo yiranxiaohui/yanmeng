@@ -19,25 +19,26 @@ onShow(() => {
         .then((data) => {
             labelData.value = data as Label[];
             if(labelData.value.length > 0){
-                getCommunityArticleList(labelData.value[0].id)
-                    .then((data) => {
-                        articleList.value = data as CommunityArticle[];
-                    })
+                getArticle(communityId.value, labelData.value[0].id)
             }
         })
 })
 const back = () => {
     uni.navigateBack();
 }
+
+const getArticle = (communityId: string, labelId: string) => {
+    getCommunityArticleList(communityId, labelId)
+    .then((data) => {
+        articleList.value = data as CommunityArticle[];
+    })
+}
 const selectLabelChange = (index: number, item : Label) => {
-    getCommunityArticleList(item.id)
-        .then((data) => {
-            articleList.value = data as CommunityArticle[];
-        })
+    getArticle(communityId.value, item.id);
 }
 const editNavTo = () => {
     uni.navigateTo({
-        url: '/pages/community/edit?communityId=' + communityId.value + '&articleId=' + -1
+        url: '/pages/community/edit?communityId=' + communityId.value
     })
 }
 </script>

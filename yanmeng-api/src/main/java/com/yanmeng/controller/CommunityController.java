@@ -57,9 +57,8 @@ public class CommunityController {
     }
 
     @GetMapping("/article/list")
-    public Result<List<UserArticleDTO>> getArticleList(@RequestParam("labelId") Long labelId){
-//        System.out.println("labelId = " + labelId);
-        List<UserArticleDTO> articleList = communityService.getArticleListByLabelId(labelId);
+    public Result<List<UserArticleDTO>> getArticleList(@RequestParam("communityId") Long communityId, @RequestParam("labelId") Long labelId){
+        List<UserArticleDTO> articleList = communityService.getArticleList(communityId, labelId);
         return Result.ok(Status.SUCCESS, articleList);
     }
 
@@ -71,13 +70,7 @@ public class CommunityController {
 
     @PostMapping("/article/edit")
     public Result<String> articleEdit(@RequestBody CommunityArticleDTO communityArticleDTO){
-        Long userId = (Long) request.getAttribute("userId");
-        communityArticleDTO.getArticle().setAuthor(userId);
-        boolean t  = communityService.articleEdit(communityArticleDTO.getCommunity(), communityArticleDTO.getArticle());
-        if(t){
-            return Result.ok(Status.ARTICLEEDITSUCCESS);
-        }else {
-            return Result.fail(Status.ARTICLEEDITERROR);
-        }
+        communityService.articleEdit(communityArticleDTO);
+        return Result.ok(Status.ARTICLEEDITSUCCESS);
     }
 }

@@ -26,7 +26,7 @@ public class TArticle implements Serializable {
      * 文章ID
      */
     @Id
-    private Long articleId;
+    private Long id;
 
     /**
      * 作者ID

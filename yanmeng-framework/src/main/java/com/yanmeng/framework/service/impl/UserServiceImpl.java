@@ -71,7 +71,7 @@ public class UserServiceImpl implements UserService {
             TUserRole userRole = userRoleBaseService.getOne(new QueryWrapper().eq("user_id", i.getId()));
             TRole role = roleBaseService.getById(userRole.getRoleId());
             UserDTO userDTO = UserDTO.builder()
-                    .userId(i.getId())
+                    .id(i.getId())
                     .username(i.getUsername())
                     .nickname(i.getNickname())
                     .sex(i.getSex())
@@ -89,7 +89,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void updateUserInfoByUserDTO(UserDTO userDTO) {
         TUser user = TUser.builder()
-                .id(userDTO.getUserId())
+                .id(userDTO.getId())
                 .username(userDTO.getUsername())
                 .nickname(userDTO.getNickname())
                 .sex(userDTO.getSex())

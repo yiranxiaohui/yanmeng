@@ -1,0 +1,40 @@
+package com.yanmeng.common.domain.entity;
+
+import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.Table;
+import java.io.Serializable;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * 文章点赞表 实体类。
+ *
+ * @author admin
+ * @since 2024-06-13
+ */
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(value = "t_article_like")
+public class TArticleLike implements Serializable {
+
+    /**
+     * ID
+     */
+    @Id
+    private Long id;
+
+    /**
+     * 文章ID
+     */
+    private Long articleId;
+
+    /**
+     * 点赞者ID
+     */
+    private Long liker;
+
+}

@@ -32,7 +32,6 @@ public enum Status {
     UPLOADERROR(426, "上传失败"),
     AUTHNOTFOUND(427, "你还未登录！"),
     TOKENFAILURE(428, "Token已失效，请重新登录"),
-
     LOGINERROR(430, "登录异常！"),
     AUTHERROR(430, "认证失败！"),
     LONGUSERNOTFOUND(431, "对不起，您的用户不存在"),
@@ -45,6 +44,7 @@ public enum Status {
     ARTICLEEDITERROR(530, "文章修改失败"),
     USERINFOUPDATEERROR(531, "用户信息修改失败"),
     USERPASSWORDUPDATEERROR(532, "用户密码修改失败"),
+    ARTICLENOFOUND(4000, "文章为空"),
     SUBJECTNOTFOUND(5000, "你没有权限访问该题单"),
     SAVEERROR(500, "保存错误"),
     SELECTERROR(555, "查询错误"),

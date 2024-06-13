@@ -8,7 +8,7 @@ export const getCommunityList = () : Promise<any> => {
 	})
 }
 
-export const getCommunityInfo = (communityId: number) => {
+export const getCommunityInfo = (communityId: String) => {
 	return request({
 		url: '/community/info',
 		method: 'GET',
@@ -18,7 +18,7 @@ export const getCommunityInfo = (communityId: number) => {
 	})
 }
 
-export const getCommunityLabelList = (communityId : string) => {
+export const getCommunityLabelList = (communityId : String) => {
 	return request({
 		url: '/community/label/list',
 		method: 'GET',
@@ -28,17 +28,18 @@ export const getCommunityLabelList = (communityId : string) => {
 	})
 }
 
-export const getCommunityArticleList = (id : string) => {
+export const getCommunityArticleList = (communityId : String, labelId : String) => {
     return request({
         url: '/community/article/list',
 		method: 'GET',
 		data: {
-		    'labelId': id
+			'communityId': communityId,
+		    'labelId': labelId
 		}
     })
 }
 
-export const getArticleInfo = (articleId : number) => {
+export const getArticleInfo = (articleId : String) => {
 	return request({
 		url: '/community/article/info',
 		method: 'GET',
@@ -48,12 +49,13 @@ export const getArticleInfo = (articleId : number) => {
 	})
 }
 
-export const publishArticle = (community: Community, article: Article) => {
+export const publishArticle = (communityId: String, labelId : String, article: Article) => {
 	return request({
 		url: '/community/article/edit',
 		method: 'POST',
 		data: {
-			'community': community,
+			'communityId': communityId,
+			'labelId': labelId,
 			'article': article
 		},
 	});

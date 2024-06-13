@@ -5,3 +5,7 @@ export type Page<T> = {
     totalPage: number,
     totalRow: number
 }
+
+export type Css = {
+    backgroundColor: string
+}

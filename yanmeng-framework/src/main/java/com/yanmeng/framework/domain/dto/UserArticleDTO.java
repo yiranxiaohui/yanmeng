@@ -1,10 +1,13 @@
 package com.yanmeng.framework.domain.dto;
 
+import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.TArticle;
-import com.yanmeng.common.domain.entity.TUser;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 /**
  * DATETIME: 2024/2/14 10:43
@@ -13,7 +16,8 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class UserArticleDTO {
-    private TUser user;
+    private UserDTO user;
     private TArticle article;
 }

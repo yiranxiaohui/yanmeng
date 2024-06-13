@@ -273,7 +273,7 @@ insert into t_community_label values (1008, 1, 100009);
 
 drop table if exists t_article;
 create table t_article (
-    article_id bigint(64) not null primary key comment '文章ID',
+    id bigint(64) not null primary key comment '文章ID',
     author bigint(64) not null comment '作者ID',
     theme varchar(255) comment '文章主题',
     content longtext comment '文章内容',
@@ -286,10 +286,12 @@ insert into t_article values (1234567, 45714692509696, '世界，你好2！', 'F
 insert into t_article values (1234568, 45714692509696, '世界，你好3！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 insert into t_article values (1234569, 45714692509696, '世界，你好4！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 
+drop table if exists t_article_like;
 create table t_article_like (
     id bigint not null primary key comment 'ID',
-
-);
+    article_id bigint not null comment '文章ID',
+    liker bigint not null comment '点赞者ID'
+) engine = InnoDB default charset = utf8mb4 comment '文章点赞表';
 
 drop table if exists t_article_label;
 create table t_article_label (
@@ -357,6 +359,14 @@ create table t_community_article (
 ) engine InnoDB default charset = utf8mb4 comment '社区文章表';
 
 insert into t_community_article values (null, 1, 123456);
+
+drop table if exists t_community_label_article;
+create table t_community_label_article (
+    id bigint not null auto_increment primary key comment 'ID',
+    community_id bigint not null comment '社区ID',
+    label_id bigint not null comment '标签ID',
+    article_id bigint not null comment '文章ID'
+) engine InnoDB default charset = utf8mb4 comment '社区文章表';
 
 drop table if exists t_menu;
 create table t_menu (

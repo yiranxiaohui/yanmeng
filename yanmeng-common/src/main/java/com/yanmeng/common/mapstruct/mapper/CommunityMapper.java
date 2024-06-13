@@ -18,4 +18,5 @@ public interface CommunityMapper {
 
     TCommunityLabel toTCommunityLabel(TCommunity tCommunity);
 
+
 }

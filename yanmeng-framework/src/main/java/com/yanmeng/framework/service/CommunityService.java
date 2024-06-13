@@ -1,9 +1,9 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.CommunityDTO;
+import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.common.domain.entity.TArticle;
-import com.yanmeng.common.domain.entity.TCommunity;
 import com.yanmeng.common.domain.entity.TLabel;
 
 import java.util.List;
@@ -17,11 +17,11 @@ public interface CommunityService {
 
     List<TLabel> getLabelListById(Long communityId);
 
-    List<UserArticleDTO> getArticleListByLabelId(Long labelId);
+    List<UserArticleDTO> getArticleList(Long communityId, Long labelId);
 
     TArticle getArticleById(Long articleId);
 
-    boolean articleEdit(TCommunity community, TArticle article);
+    void articleEdit(CommunityArticleDTO communityArticleDTO);
 
     CommunityDTO getCommunityInfoById(Long communityId);
 

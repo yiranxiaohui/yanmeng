@@ -15,7 +15,7 @@ public class UserDTO {
     /**
      * 用户ID
      */
-    private Long userId;
+    private Long id;
 
     /**
      * 用户名
@@ -46,14 +46,4 @@ public class UserDTO {
      * 邮箱
      */
     private String email;
-
-//    /**
-//     * 账号状态（0正常、1停用）
-//     */
-//    private String status;
-//
-//    /**
-//     * 角色
-//     */
-//    private String role;
 }
