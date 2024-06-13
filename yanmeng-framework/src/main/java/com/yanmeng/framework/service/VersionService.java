@@ -8,4 +8,6 @@ public interface VersionService {
     Version check(String currentVersion);
 
     void upload(MultipartFile file, String version, String content);
+
+    String getUrl();
 }

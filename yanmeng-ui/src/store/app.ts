@@ -1,11 +1,13 @@
-import { check } from "@/api/version";
+import { check, getVersionUrl } from "@/api/version";
 import type { Version } from "@/api/version/type";
 
-export const updateVersion = (version : string) => {
+export const updateVersion = async () => {
+    const url = await getVersionUrl() as string;
+    console.log(url)
     // #ifdef APP-PLUS
-    const task = uni.downloadFile({
-        url: 'http://yanmeng.huinao.top:19000/yanmeng/version/'+version+'.apk',
-        success: (res) => {
+    const option = {
+        url: url,
+        success: (res: { statusCode: number; tempFilePath: string | string.URIString; }) => {
             if(res.statusCode == 200){
                 plus.runtime.install(
                     res.tempFilePath, {
@@ -24,10 +26,14 @@ export const updateVersion = (version : string) => {
             }
         },
         complete: () => {},
-        fail: (res) => {
+        fail: () => {
             uni.showToast({title: '您已是最新版', duration: 2000});
         }
-    })
+    }
+    if(option != undefined){
+        const task = uni.downloadFile(option)
+        return task;
+    }
     // #endif
     // #ifdef H5
     uni.showToast({
@@ -36,7 +42,6 @@ export const updateVersion = (version : string) => {
         title: '不支持版本更新',
     })
     // #endif
-    return task;
 }
 
 export const checkVersion = async () => {

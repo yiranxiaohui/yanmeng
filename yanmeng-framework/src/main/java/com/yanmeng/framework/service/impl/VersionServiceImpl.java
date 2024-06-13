@@ -54,15 +54,23 @@ public class VersionServiceImpl implements VersionService {
         }
     }
 
+    @Override
+    public String getUrl() {
+        TAppVersion latestVersion = appVersionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false).limit(1));
+        String url = minioConfig.getEndpoint() + "/" + minioConfig.getBucketName() + "/version/" + latestVersion.getVersion() + ".apk";
+        System.out.println("url = " + url);
+        return url;
+    }
+
     public boolean judgeIsLatest(String currentVersion, String latestVersion){
-//        currentVersion = "1.0.6";
-//        latestVersion = "1.0.7";
+        currentVersion = "1.0.11";
+        latestVersion = "1.0.12";
         if(org.springframework.util.StringUtils.hasText(currentVersion) && org.springframework.util.StringUtils.hasText(latestVersion)){
             String[] current = currentVersion.split("\\.");
             String[] latest = latestVersion.split("\\.");
             for (int i = 0; i < latest.length && i < current.length; i++) {
+//                System.out.println("i = " + latest[i].compareTo(current[i]));
                 if(latest[i].compareTo(current[i]) > 0){
-//                    System.out.println("i = " + latest[i].compareTo(current[i]));
                     return false;
                 }
             }
