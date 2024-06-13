@@ -150,8 +150,8 @@ public class QuestionServiceImpl implements QuestionService {
         log.info("请求参数:{}", JSONUtil.toJsonStr(paramMap));
         JSONObject message = null;
         try {
-            String body = HttpRequest.post(gptConfig.getChatEndpoint())
-                    .header("Authorization", gptConfig.getApiKey())
+            String body = HttpRequest.post("https://api.xty.app/v1/chat/completions")
+                    .header("Authorization", "sk-n8eOIgTlC6xie7VO9793Da89BdF04bEc9b474b3a9500Db88")
                     .header("Content-Type", "application/json")
                     .body(JSONUtil.toJsonStr(paramMap))
                     .execute()
