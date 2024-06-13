@@ -43,18 +43,7 @@ public class ChatController {
     @GetMapping("/quiz")
     public Result<String> getChatSocketMessage(@RequestParam("q") String q) throws InterruptedException {
         Long userId = (Long) request.getAttribute("userId");
-        Flux<String> chat = gptService.chat(q).flatMap(response -> Flux.create(sink -> {
-            char[] chars = response.toCharArray();
-            for (char c : chars) {
-                sink.next(String.valueOf(c));
-                try {
-                    Thread.sleep(10);  // 控制发送字符的间隔时间
-                } catch (InterruptedException e) {
-                    sink.error(e);
-                }
-            }
-            sink.complete();
-        }));
+        Flux<String> chat = gptService.chat(q);
         Object lock = new Object();
         synchronized (lock) {
             WebSocket.sendMessage(""+userId, "START");

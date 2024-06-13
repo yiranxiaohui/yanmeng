@@ -74,7 +74,7 @@ public class GPTServiceImpl implements GPTService {
                     if (!Objects.equals(s, "[DONE]")) {
                         JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
                         String content = jo.getString("content");
-                        log.info(content);
+//                        log.info(content);
                         if(content != null){
                             return content;
                         }
