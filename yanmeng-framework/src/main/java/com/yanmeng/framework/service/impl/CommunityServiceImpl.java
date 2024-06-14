@@ -48,6 +48,7 @@ public class CommunityServiceImpl implements CommunityService {
     private final MinioConfiguration minioConfig;
     private final CommunityLabelArticleBaseService communityLabelArticleBaseService;
     private final ArticleService articleService;
+    private final UserArticleBaseService userArticleBaseService;
 
     /**
      * 获取指定用户下的社区列表
@@ -101,12 +102,11 @@ public class CommunityServiceImpl implements CommunityService {
         if(!CollectionUtils.isEmpty(communityLabelArticleList)){
             // 文章ID列表
             List<Long> articleIdList = communityLabelArticleList.stream().map(TCommunityLabelArticle::getArticleId).toList();
+            // 获取文章列表
             List<TArticle> tArticleList = articleBaseService.listByIds(articleIdList);
             List<UserArticleDTO> userArticleDTOList = new ArrayList<>();
             for(TArticle tArticle : tArticleList){
-                Long authorId = tArticle.getAuthor();
-                TUser tUser = userBaseService.getById(authorId);
-                UserDTO userDTO = UserMapper.INSTANCE.toUserDTO(tUser);
+                UserDTO userDTO = articleService.getUserDTO(tArticle.getId());
                 ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
                 articleDTO.setLikeNum(articleService.getLikeNum(articleDTO.getId()));
                 userArticleDTOList.add(UserArticleDTO.builder().user(userDTO).article(articleDTO).build());
@@ -127,7 +127,7 @@ public class CommunityServiceImpl implements CommunityService {
     public void articleEdit(CommunityArticleDTO communityArticleDTO) {
         boolean status;
         Long userId = (Long) request.getAttribute("userId");
-        communityArticleDTO.getArticle().setAuthor(userId);
+//        communityArticleDTO.getArticle().setAuthor(userId);
         TArticle article = communityArticleDTO.getArticle();
         if(article.getId() == null){
             article.setId(SnowflakeUtils.createId());
@@ -140,7 +140,13 @@ public class CommunityServiceImpl implements CommunityService {
                     .articleId(communityArticleDTO.getArticle().getId())
                     .build();
             status = communityLabelArticleBaseService.save(build);
-            status = articleBaseService.save(article);
+            status = status ? articleBaseService.save(article) : status;
+            TUserArticle tUserArticle = TUserArticle.builder()
+                    .id(SnowflakeUtils.createId())
+                    .userId(userId)
+                    .articleId(article.getId())
+                    .build();
+            status = status ? userArticleBaseService.save(tUserArticle) : status;
             if(!status) throw new GlobalException(Status.SAVEERROR);
         }else {
             status = articleBaseService.updateById(article);

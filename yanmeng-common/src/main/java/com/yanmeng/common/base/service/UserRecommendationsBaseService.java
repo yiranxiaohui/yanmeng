@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserRecommendations;
  *  服务层。
  *
  * @author admin
- * @since 2024-06-13
+ * @since 2024-06-14
  */
 public interface UserRecommendationsBaseService extends IService<TUserRecommendations> {
 

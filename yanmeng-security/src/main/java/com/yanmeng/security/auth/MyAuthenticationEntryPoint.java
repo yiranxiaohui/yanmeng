@@ -3,6 +3,7 @@ package com.yanmeng.security.auth;
 import com.alibaba.fastjson2.JSON;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.security.MyAccessDeniedException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -32,6 +33,8 @@ public class MyAuthenticationEntryPoint implements AuthenticationEntryPoint {
             out.write(JSON.toJSONString(Result.ok(Status.PASSWORDERROR)));
         } else if(authException.getClass() == InsufficientAuthenticationException.class){
             out.write(JSON.toJSONString(Result.ok(Status.USERPERMDEFICIENCY)));
+        } else if(authException.getClass() == MyAccessDeniedException.class){
+            out.write(JSON.toJSONString(Result.ok(((MyAccessDeniedException) authException).getStatus())));
         }
         out.flush();
         out.close();

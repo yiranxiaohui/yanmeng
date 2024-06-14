@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onLoad, onShow } from '@dcloudio/uni-app';
-import type { Community, CommunityArticle, Label } from '@/api/community/types';
+import type { Article, Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
 import { articleLike, getCommunityArticleList, getCommunityLabelList } from '@/api/community';
 
@@ -11,7 +11,6 @@ const communityId = ref('');
 
 onLoad((option) =>{
     let communityData = option as Community;
-    // console.log(communityData.id)
     communityId.value = communityData.id;
 })
 onShow(() => {
@@ -34,7 +33,6 @@ const getArticle = (communityId: string, labelId: string) => {
     })
 }
 const selectLabelChange = (item: any) => {
-    // console.log(item)
     getArticle(communityId.value, item.id);
 }
 const editNavTo = () => {
@@ -42,9 +40,14 @@ const editNavTo = () => {
         url: '/pages/community/edit?communityId=' + communityId.value
     })
 }
-const like = (articleId: string) => {
-    console.log(articleId)
-    articleLike(articleId);
+const like = (article: Article) => {
+    article.likeNum += 1;
+    articleLike(article.id);
+}
+const toArticleInfo = (article: CommunityArticle) => {
+    uni.navigateTo({
+        url: '/pages/community/info?articleId=' + article.article.id
+    })
 }
 </script>
 
@@ -71,19 +74,21 @@ const like = (articleId: string) => {
                 <view class="article">
                     <view class="u-p-r-5"><up-avatar :src="item.user.avatar"></up-avatar></view>
                     <view class="right">
-                        <view class="a-head">
-                            <view class="info">
-                                <up-text :text="item.user.nickname"></up-text>
-                                <up-text :text="item.article.createTime" size="10"></up-text>
+                        <view @click="toArticleInfo(item)">
+                            <view class="a-head"  >
+                                <view class="info">
+                                    <up-text :text="item.user.nickname"></up-text>
+                                    <up-text :text="item.article.createTime" size="10"></up-text>
+                                </view>
+                                <u-icon class="icon" name="arrow-down"></u-icon>
                             </view>
-                            <u-icon class="icon" name="arrow-down"></u-icon>
-                        </view>
-                        <view class="content">
-                            <up-text :text="item.article.content"></up-text>
+                            <view class="content">
+                                <up-text :text="item.article.content"></up-text>
+                            </view>
                         </view>
                         <view class="buttom">
                             <view class="row">
-                                <u-icon name="thumb-up" size="28" @click="like(item.article.id)"></u-icon>
+                                <u-icon name="thumb-up" size="28" @click="like(item.article)"></u-icon>
                                 <up-text :text="item.article.likeNum"></up-text>
                             </view>
                             

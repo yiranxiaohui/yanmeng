@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TCommunityArticle;
  * 社区文章表 映射层。
  *
  * @author admin
- * @since 2024-06-13
+ * @since 2024-06-14
  */
 public interface CommunityArticleBaseMapper extends BaseMapper<TCommunityArticle> {
 

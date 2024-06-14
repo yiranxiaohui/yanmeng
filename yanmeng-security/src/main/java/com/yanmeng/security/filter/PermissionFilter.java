@@ -2,6 +2,7 @@ package com.yanmeng.security.filter;
 
 import com.yanmeng.common.domain.Claims;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.security.MyAccessDeniedException;
 import com.yanmeng.security.utils.PermUtils;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
@@ -22,7 +23,7 @@ public class PermissionFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, @NotNull HttpServletResponse response, @NotNull FilterChain filterChain) throws ServletException, IOException {
         Claims claims = (Claims) request.getAttribute("claims");
         if(ObjectUtils.isEmpty(claims)){
-
+//            throw new MyAccessDeniedException(Status.TOKENEXCEPTION);
         }else if(!PermUtils.verify(request.getRequestURI(), claims.getPermissions())){
 //            log.error(request.getRequestURI());
             log.error("对于来自"+request.getLocalAddr()+request.getRequestURI()+"的请求,返回" + Status.USERPERMDEFICIENCY.getCode()+",错误信息为：" + Status.USERPERMDEFICIENCY.getMsg());

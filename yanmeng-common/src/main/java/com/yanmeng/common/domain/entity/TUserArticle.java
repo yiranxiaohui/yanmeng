@@ -1,7 +1,6 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
-import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 import lombok.AllArgsConstructor;
@@ -13,7 +12,7 @@ import lombok.NoArgsConstructor;
  * 用户文章表 实体类。
  *
  * @author admin
- * @since 2024-06-13
+ * @since 2024-06-14
  */
 @Data
 @Builder
@@ -25,8 +24,8 @@ public class TUserArticle implements Serializable {
     /**
      * ID
      */
-    @Id(keyType = KeyType.Auto)
-    private Integer id;
+    @Id
+    private Long id;
 
     /**
      * 用户ID

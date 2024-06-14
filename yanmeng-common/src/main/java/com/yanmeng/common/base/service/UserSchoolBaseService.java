@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserSchool;
  * 用户学校表 服务层。
  *
  * @author admin
- * @since 2024-06-13
+ * @since 2024-06-14
  */
 public interface UserSchoolBaseService extends IService<TUserSchool> {
 
