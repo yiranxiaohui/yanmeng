@@ -15,7 +15,6 @@ const labelIndex = ref(0)
 
 onLoad((option) => {
     let Data = option as { 'articleId': string, 'communityId': string};
-    // console.log(Data.articleId)
     community.value.id = Data.communityId;
     getCommunityInfo(Data.communityId)
         .then((data) => {
@@ -24,7 +23,8 @@ onLoad((option) => {
     getCommunityLabelList(Data.communityId)
         .then((res) => {
             labelList.value =  res as Label[];
-            labelColor.value = Array.from<Css>({ length: labelList.value.length});
+            // labelColor.value = new Array<Css>({backgroundColor: ''});
+            labelColor.value = Array.from<Css, Css>({ length: labelList.value.length }, () => ({backgroundColor: '' }));
         })
     if(Data.articleId != undefined){
         // 获取文章详情
@@ -70,7 +70,7 @@ const changeLabel = (index : number) => {
             <up-text class="text" text="选择版区"></up-text>
             <scroll-view scroll-x="true" class="scroll">
                 <view class="tabs">
-                    <view class="row" :style="{backgroundColor: labelColor.at(index)?.backgroundColor }" v-for="(item, index) in labelList" @click="changeLabel(index)">
+                    <view class="row" :style="{backgroundColor: labelColor[index].backgroundColor}" v-for="(item, index) in labelList" @click="changeLabel(index)">
                         {{ item.name }}
                     </view>
                 </view>
@@ -127,7 +127,8 @@ const changeLabel = (index : number) => {
             width: 30%;
         }
         .scroll {
-            width: 82%;
+            width: 75%;
+            padding-right: 5%;
             .tabs {
                 display: flex;
                 flex-direction: row;

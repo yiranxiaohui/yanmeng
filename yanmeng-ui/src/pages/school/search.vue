@@ -25,7 +25,7 @@ const options2 = ref([{
 }])
 const pages = ref({
     pageNumber: 1,
-    pageSize: 15,
+    pageSize: 10,
 } as Page<School>);
 const keyword = ref('')
 const loadStatus = ref(false)
@@ -91,7 +91,7 @@ const search = () => {
                 <up-list-item @click="toSchoolInfo(item)" v-for="(item, index) in data" :key="index">
                     <view class="view">
                         <view class="left">
-                            <up-avatar size="55" :src="item.badgeUrl"></up-avatar>
+                            <up-avatar :size="55" :src="item.badgeUrl"></up-avatar>
                         </view>
                         <view class="center">
                             <view class="col">
@@ -115,16 +115,21 @@ const search = () => {
 
 <style scoped lang="scss">
 page{
-    background-color: rgba(205, 205, 219, 0.281);
     height: 100%;
+    width: 100%;
 }
 .content {
+    background-color: rgba(205, 205, 219, 0.281);
     height: 100%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     .search {
+        // background-color: white;
         height: 4%;
+        // margin-left: 10%;
+        // margin-right: 10%;
         padding-top: 3%;
         padding-bottom: 2%;
         width: 90%;

@@ -30,10 +30,7 @@ export const updateVersion = async () => {
             uni.showToast({title: '您已是最新版', duration: 2000});
         }
     }
-    if(option != undefined){
-        const task = uni.downloadFile(option)
-        return task;
-    }
+    const task = uni.downloadFile(option)
     // #endif
     // #ifdef H5
     uni.showToast({
@@ -42,6 +39,7 @@ export const updateVersion = async () => {
         title: '不支持版本更新',
     })
     // #endif
+    return task;
 }
 
 export const checkVersion = async () => {

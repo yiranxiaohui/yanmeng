@@ -63,13 +63,10 @@ public class VersionServiceImpl implements VersionService {
     }
 
     public boolean judgeIsLatest(String currentVersion, String latestVersion){
-        currentVersion = "1.0.11";
-        latestVersion = "1.0.12";
         if(org.springframework.util.StringUtils.hasText(currentVersion) && org.springframework.util.StringUtils.hasText(latestVersion)){
             String[] current = currentVersion.split("\\.");
             String[] latest = latestVersion.split("\\.");
             for (int i = 0; i < latest.length && i < current.length; i++) {
-//                System.out.println("i = " + latest[i].compareTo(current[i]));
                 if(latest[i].compareTo(current[i]) > 0){
                     return false;
                 }

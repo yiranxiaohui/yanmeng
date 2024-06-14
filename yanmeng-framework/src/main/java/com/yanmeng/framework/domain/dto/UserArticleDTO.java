@@ -1,5 +1,6 @@
 package com.yanmeng.framework.domain.dto;
 
+import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.TArticle;
 import lombok.AllArgsConstructor;
@@ -19,5 +20,5 @@ import java.time.LocalDateTime;
 @Builder
 public class UserArticleDTO {
     private UserDTO user;
-    private TArticle article;
+    private ArticleDTO article;
 }

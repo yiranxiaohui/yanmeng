@@ -2,7 +2,7 @@
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import type { Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
-import { getCommunityArticleList, getCommunityLabelList } from '@/api/community';
+import { articleLike, getCommunityArticleList, getCommunityLabelList } from '@/api/community';
 
 const searchValue = ref('');
 const labelData = ref([] as Label[]);
@@ -11,7 +11,7 @@ const communityId = ref('');
 
 onLoad((option) =>{
     let communityData = option as Community;
-    console.log(communityData.id)
+    // console.log(communityData.id)
     communityId.value = communityData.id;
 })
 onShow(() => {
@@ -33,13 +33,18 @@ const getArticle = (communityId: string, labelId: string) => {
         articleList.value = data as CommunityArticle[];
     })
 }
-const selectLabelChange = (index: number, item : Label) => {
+const selectLabelChange = (item: any) => {
+    // console.log(item)
     getArticle(communityId.value, item.id);
 }
 const editNavTo = () => {
     uni.navigateTo({
         url: '/pages/community/edit?communityId=' + communityId.value
     })
+}
+const like = (articleId: string) => {
+    console.log(articleId)
+    articleLike(articleId);
 }
 </script>
 
@@ -77,7 +82,11 @@ const editNavTo = () => {
                             <up-text :text="item.article.content"></up-text>
                         </view>
                         <view class="buttom">
-                            <u-icon name="thumb-up" size="28"></u-icon>
+                            <view class="row">
+                                <u-icon name="thumb-up" size="28" @click="like(item.article.id)"></u-icon>
+                                <up-text :text="item.article.likeNum"></up-text>
+                            </view>
+                            
                             <u-icon name="chat" size="28"></u-icon>
                             <u-icon name="share-square" size="28"></u-icon>
                         </view>
@@ -132,6 +141,9 @@ page{
                     display: flex;
                     flex-direction: row;
                     justify-content: space-between;
+                    .row {
+                        display: flex;
+                    }
                 }
             }
         }

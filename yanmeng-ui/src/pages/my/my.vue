@@ -46,9 +46,11 @@ const version = () => {
 }
 
 const update = () => {
-	task.value = updateVersion(versionInfo.value.version);
-	task.value.onProgressUpdate((res) => {
-		progress.value = res.progress;
+	updateVersion().then((res) => {
+		task.value = res;
+		task.value.onProgressUpdate((res) => {
+			progress.value = res.progress;
+		})
 	})
 }
 

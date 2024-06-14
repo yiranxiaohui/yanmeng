@@ -4,15 +4,18 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.mapstruct.mapper.ArticleMapper;
 import com.yanmeng.common.mapstruct.mapper.CommunityMapper;
 import com.yanmeng.common.mapstruct.mapper.UserMapper;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.CommunityArticleDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
+import com.yanmeng.framework.service.ArticleService;
 import com.yanmeng.framework.service.CommunityService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -38,12 +41,13 @@ public class CommunityServiceImpl implements CommunityService {
     private final CommunityBaseService communityBaseService;
     private final CommunityLabelBaseService communityLabelBaseService;
     private final LabelBaseService labelBaseService;
-    private final ArticleLabelBaseService articleLabelBaseService;
+    private final ArticleLikeBaseService articleLikeBaseService;
     private final ArticleBaseService articleBaseService;
     private final UserBaseService userBaseService;
     private final HttpServletRequest request;
     private final MinioConfiguration minioConfig;
     private final CommunityLabelArticleBaseService communityLabelArticleBaseService;
+    private final ArticleService articleService;
 
     /**
      * 获取指定用户下的社区列表
@@ -84,6 +88,12 @@ public class CommunityServiceImpl implements CommunityService {
         return tLabelList;
     }
 
+    /**
+     * 获取用户文章列表
+     * @param communityId 社区ID
+     * @param labelId 标签ID
+     * @return 用户文章列表
+     */
     @Override
     public List<UserArticleDTO> getArticleList(Long communityId, Long labelId) {
         // 获取指定社区，指定标签下的所有文章
@@ -97,7 +107,9 @@ public class CommunityServiceImpl implements CommunityService {
                 Long authorId = tArticle.getAuthor();
                 TUser tUser = userBaseService.getById(authorId);
                 UserDTO userDTO = UserMapper.INSTANCE.toUserDTO(tUser);
-                userArticleDTOList.add(UserArticleDTO.builder().user(userDTO).article(tArticle).build());
+                ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
+                articleDTO.setLikeNum(articleService.getLikeNum(articleDTO.getId()));
+                userArticleDTOList.add(UserArticleDTO.builder().user(userDTO).article(articleDTO).build());
             }
             return userArticleDTOList;
         }

@@ -12,12 +12,13 @@ export type Label = {
 }
 
 export type Article = {
-    articleId: string;
+    id: string;
     author: string;
     content: string;
     createTime: string;
     lastTime: string;
     theme: string;
+    likeNum: number;
 }
 
 export type CommunityArticle = {

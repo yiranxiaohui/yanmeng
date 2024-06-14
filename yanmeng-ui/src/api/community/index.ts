@@ -70,3 +70,10 @@ export const addCommunity = (community : Community) => {
 		}
 	})
 }
+
+export const articleLike = (articleId : string) => {
+	return request({
+		url: '/article/like/'+articleId,
+		method: 'POST',
+	})
+}
