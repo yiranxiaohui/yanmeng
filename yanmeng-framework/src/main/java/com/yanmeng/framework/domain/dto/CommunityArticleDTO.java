@@ -1,9 +1,8 @@
 package com.yanmeng.framework.domain.dto;
 
-import com.alibaba.fastjson.serializer.ToStringSerializer;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.yanmeng.common.domain.entity.TArticle;
-import com.yanmeng.common.domain.entity.TCommunity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

@@ -4,10 +4,12 @@ import { Server } from "@/config/server";
 function service(options : UniNamespace.RequestOptions) {
     options.url = Server + options.url;
     const token : LoginResult = uni.getStorageSync('token');
-
-    options.header = {
-        "Content-Type": "application/json",
-    };
+    // console.log(options.header)
+    if(options.header == undefined){
+        options.header = {
+            "Content-Type": "application/json",
+        };
+    }
     if(token.tokenType !== undefined && token.accessToken !== undefined){
         options.header["Authorization"] = token.tokenType + " " + token.accessToken;
     }

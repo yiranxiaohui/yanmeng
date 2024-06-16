@@ -1,17 +1,21 @@
-import request from "@/utils/request";
+import type { LoginResult } from "../auth/types";
+import { Server } from "@/config/server";
 
-export const uploadAvatar = (image : File) => {
-	const reader = new FileReader();
-	reader.readAsDataURL(image);
-	reader.onload = () => {
-		const base64String = reader.result as String;
-		console.log(base64String);
-		return request({
-			url: '/upload/avatar',
-			method: 'POST',
-			data: {
-			    'avatar': base64String
-			}
-		})
+export const uploadAvatar = (filePath : string) => {
+	const token : LoginResult = uni.getStorageSync('token');
+	let options : UniNamespace.RequestOptions = {
+		url: Server + '/upload/avatar'
+	};
+	if(token.tokenType !== undefined && token.accessToken !== undefined){
+	    options.header["Authorization"] = token.tokenType + " " + token.accessToken;
 	}
+	uni.uploadFile({
+		url: options.url,
+		filePath: filePath,
+		name: 'avatar',
+		header: options.header,
+		success: (uploadFileRes) => {
+			console.log(uploadFileRes.data);
+		}
+	})
 }

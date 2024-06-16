@@ -1,11 +1,9 @@
 package com.yanmeng.framework.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.PermBaseService;
 import com.yanmeng.common.base.service.RolePermBaseService;
 import com.yanmeng.common.base.service.UserPermBaseService;
-import com.yanmeng.common.domain.dto.QuestionErrorDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.framework.service.PermService;
 import lombok.RequiredArgsConstructor;

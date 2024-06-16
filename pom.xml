@@ -17,7 +17,7 @@
     </modules>
     <properties>
         <java.version>17</java.version>
-        <spring-boot.version>3.1.7</spring-boot.version>
+        <spring-boot.version>3.1.12</spring-boot.version>
         <mybatis-flex.version>1.7.6</mybatis-flex.version>
         <HikariCP.version>5.0.1</HikariCP.version>
         <mysql.version>8.2.0</mysql.version>
@@ -29,6 +29,7 @@
         <minio.version>8.5.7</minio.version>
         <httpclient.version>4.5.13</httpclient.version>
         <fastjson>1.2.62</fastjson>
+        <mapstruct.version>1.5.5.Final</mapstruct.version>
         <skipTests>true</skipTests>
     </properties>
 
@@ -73,11 +74,11 @@
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.qiniu</groupId>
-                <artifactId>qiniu-java-sdk</artifactId>
-                <version>${qiniu.version}</version>
-            </dependency>
+<!--            <dependency>-->
+<!--                <groupId>com.qiniu</groupId>-->
+<!--                <artifactId>qiniu-java-sdk</artifactId>-->
+<!--                <version>${qiniu.version}</version>-->
+<!--            </dependency>-->
             <dependency>
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -107,10 +108,23 @@
                 <artifactId>httpclient</artifactId>
                 <version>${httpclient.version}</version>
             </dependency>
+<!--            <dependency>-->
+<!--                <groupId>com.alibaba</groupId>-->
+<!--                <artifactId>fastjson</artifactId>-->
+<!--                <version>${fastjson}</version>-->
+<!--            </dependency>-->
+            <!-- https://mvnrepository.com/artifact/org.mapstruct/mapstruct -->
             <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>fastjson</artifactId>
-                <version>${fastjson}</version>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+            <!-- https://mvnrepository.com/artifact/org.mapstruct/mapstruct-processor -->
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+                <scope>provided</scope>
             </dependency>
 
         </dependencies>

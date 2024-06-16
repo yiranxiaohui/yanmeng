@@ -23,31 +23,24 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class UploadController {
     private final UploadService uploadService;
-    private final HttpServletRequest request;
     private final MinioUtils minioUtils;
     private final MinioConfiguration minioConfig;
+    private final HttpServletRequest request;
 
-    /**
-     * 头像上传
-     * @param upload
-     * @return Result<String>
-     */
     @PostMapping("/avatar")
-    public Result<String> uploadAvatar(@RequestBody UploadDTO upload) {
-        Long userId = (Long) request.getAttribute("userId");
-        uploadService.uploadAvatarByBase64(userId, upload.getAvatar());
-        return Result.ok(Status.UPLOADSUCCESS.getMsg());
+    public Result<String> uploadAvatar(@RequestParam("avatar") MultipartFile avatar) {
+        uploadService.uploadAvatar(avatar);
+        return Result.ok(Status.UPLOADSUCCESS);
     }
 
     @PostMapping("/file")
     public Result<String> uploadFile(@RequestParam("file") MultipartFile file) {
         Long userId = (Long) request.getAttribute("userId");
         //文件名
-        String fileName = file.getOriginalFilename();
-        String newFileName = "avatar/"+ userId + "." + StringUtils.substringAfterLast(fileName, ".");
+        String newFileName = "avatar/"+ userId + ".png";
         //类型
         String contentType = file.getContentType();
-        minioUtils.uploadFile(minioConfig.getBucketName(), file, newFileName, contentType);
+        minioUtils.uploadFile(minioConfig.getUrl(), file, newFileName, contentType);
         return Result.ok(Status.UPLOADSUCCESS.getMsg());
     }
 

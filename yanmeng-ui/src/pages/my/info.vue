@@ -5,6 +5,8 @@ import type { User } from "@/api/user/types";
 import { onShow } from "@dcloudio/uni-app";
 import { uploadAvatar } from '@/api/upload/upload';
 import { logout } from '@/api/auth/auth';
+import { Server } from '@/config/server';
+import type { LoginResult } from '@/api/auth/types';
 
 const user = ref({} as User)
 const sheetShow = ref(false)
@@ -42,9 +44,7 @@ const selectClick = (index: { name: string; }) => {
             sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
             sourceType: ['album'], //从相册选择
             success: function (res) {
-                const files = res.tempFiles as File[];
-                let file = files[0];
-                uploadAvatar(file)
+                uploadAvatar(res.tempFilePaths[0])
             }
         });
     }

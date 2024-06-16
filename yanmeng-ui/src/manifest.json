@@ -2,8 +2,8 @@
     "name" : "智途考研",
     "appid" : "__UNI__C7780E7",
     "description" : "",
-    "versionName" : "1.0.13",
-    "versionCode" : 1508,
+    "versionName" : "1.0.14",
+    "versionCode" : 1509,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,

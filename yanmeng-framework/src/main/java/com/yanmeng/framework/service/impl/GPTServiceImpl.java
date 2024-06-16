@@ -1,7 +1,5 @@
 package com.yanmeng.framework.service.impl;
 
-import cn.hutool.json.JSONArray;
-import cn.hutool.json.JSONUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.yanmeng.common.domain.Prompt;
@@ -72,12 +70,16 @@ public class GPTServiceImpl implements GPTService {
                 .bodyToFlux(String.class)
                 .map(s -> {
                     if (!Objects.equals(s, "[DONE]")) {
-                        JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
-                        String content = jo.getString("content");
+                        try{
+                            JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
+                            String content = jo.getString("content");
 //                        log.info(content);
-                        if(content != null){
-                            return content;
+                            if(content != null){
+                                return content;
+                            }
+                        } catch (Exception ignored) {
                         }
+
                     }
                     return "";
                 })

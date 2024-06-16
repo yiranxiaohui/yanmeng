@@ -10,5 +10,7 @@ public interface UploadService {
 
     void uploadAvatarByBytes(Long userId, MultipartFile data);
 
-    void uploadAvatarByBase64(Long userId, String avatar);
+    void uploadAvatarByBase64(String avatar);
+
+    void uploadAvatar(MultipartFile avatar);
 }

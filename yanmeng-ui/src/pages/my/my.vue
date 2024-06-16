@@ -30,6 +30,7 @@ const clear = () => {
 	    duration: 2000,
 	    title: '清除成功',
 	})
+	checkLoginStatus()
 }
 
 const version = () => {
