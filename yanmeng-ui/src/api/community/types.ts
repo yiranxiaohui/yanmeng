@@ -4,6 +4,7 @@ export type Community = {
     id: string;
     image: string;
     name: string;
+    author: User;
 }
 
 export type Label = {

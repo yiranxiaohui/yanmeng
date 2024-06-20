@@ -30,6 +30,7 @@ public class UploadController {
     @PostMapping("/avatar")
     public Result<String> uploadAvatar(@RequestParam("avatar") MultipartFile avatar) {
         uploadService.uploadAvatar(avatar);
+        System.out.println("avatar = " + avatar);
         return Result.ok(Status.UPLOADSUCCESS);
     }
 

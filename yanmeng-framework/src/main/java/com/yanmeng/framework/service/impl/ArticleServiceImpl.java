@@ -5,6 +5,7 @@ import com.yanmeng.common.base.service.ArticleBaseService;
 import com.yanmeng.common.base.service.ArticleLikeBaseService;
 import com.yanmeng.common.base.service.UserArticleBaseService;
 import com.yanmeng.common.base.service.UserBaseService;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.TArticle;
@@ -40,11 +41,17 @@ public class ArticleServiceImpl implements ArticleService {
     @Transactional
     public void like(Long articleId) {
         Long userId = (Long) request.getAttribute("userId");
-        articleLikeBaseService.save(TArticleLike.builder()
-                        .liker(userId)
-                        .articleId(articleId)
-                        .id(SnowflakeUtils.createId())
-                .build());
+        TArticleLike tArticleLike = TArticleLike.builder()
+                .liker(userId)
+                .articleId(articleId)
+                .id(SnowflakeUtils.createId())
+                .build();
+        boolean exists = articleLikeBaseService.exists(new QueryWrapper().eq("article_id", articleId).eq("liker", userId));
+        if(exists) {
+            throw new GlobalException(Status.LIKEERROR);
+        }else {
+            articleLikeBaseService.save(tArticleLike);
+        }
     }
 
     @Override

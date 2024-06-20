@@ -4,9 +4,13 @@ import { Server } from "@/config/server";
 export const uploadAvatar = (filePath : string) => {
 	const token : LoginResult = uni.getStorageSync('token');
 	let options : UniNamespace.RequestOptions = {
-		url: Server + '/upload/avatar'
+		url: Server + '/upload/avatar',
+		header: {
+			Authorization: ''
+		}
 	};
 	if(token.tokenType !== undefined && token.accessToken !== undefined){
+		// options.header
 	    options.header["Authorization"] = token.tokenType + " " + token.accessToken;
 	}
 	uni.uploadFile({

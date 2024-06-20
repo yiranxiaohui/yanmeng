@@ -38,6 +38,12 @@ public class CommunityController {
         return Result.ok(Status.SUCCESS, list);
     }
 
+    @GetMapping("/all")
+    public Result<List<CommunityDTO>> getAllCommunity() {
+        List<CommunityDTO> list = communityService.getAllCommunity();
+        return Result.ok(Status.SUCCESS, list);
+    }
+
     @PostMapping("/add")
     public Result<String> addCommunity(@RequestBody CommunityDTO communityDTO){
         communityService.saveCommunity(communityDTO);

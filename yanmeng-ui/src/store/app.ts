@@ -42,13 +42,13 @@ export const updateVersion = async () => {
     return task;
 }
 
-export const checkVersion = async () => {
+export const checkVersion = async (time: number) => {
     const systemInfo = uni.getSystemInfoSync()
     const version = systemInfo.appVersion
     const res = await check(version) as Version;
-    console.log(res.isLatest);
+    // console.log(res.isLatest);
     if(res.isLatest){
-        uni.showToast({title: '您已经是最新版', duration: 2000});
+        uni.showToast({title: '您已经是最新版', duration: time});
     }
     return res;
 }

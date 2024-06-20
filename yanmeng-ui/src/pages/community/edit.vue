@@ -47,7 +47,7 @@ const publish = () => {
 const inputValue = ref('');
 
 const back = () => {
-    console.log(article.value);
+    // console.log(article.value);
     uni.navigateBack();
 }
 const changeLabel = (index : number) => {

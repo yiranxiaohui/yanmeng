@@ -20,17 +20,17 @@ const init = () => {
 const search = () => {
     data.value.name = schoolName.value;
     data.value.major = majorName.value;
-    // predictedScore(schoolName.value, majorName.value)
-        // .then((res) => {
-            // let r = res as Score;
-            // data.value.score = r.total;
-            data.value.score = 348.89;
+    predictedScore(schoolName.value, majorName.value)
+        .then((res) => {
+            let r = res as Score;
+            data.value.score = r.total;
+            // data.value.score = 348.89;
             getSchoolBadge(schoolName.value)
                 .then((res) => {
                     data.value.badge = res as string;
                     data.value.isShow = true;
                 })
-        // })
+        })
 }
 onShow(() => {
     init()

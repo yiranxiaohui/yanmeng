@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onLoad, onShow } from '@dcloudio/uni-app';
-import type { Article, Community, CommunityArticle, Label } from '@/api/community/types';
+import type { Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
-import { articleLike, getCommunityArticleList, getCommunityLabelList } from '@/api/community';
+import { getCommunityArticleList, getCommunityLabelList } from '@/api/community';
+import yLike from '@/pages/community/components/y-like.vue'
 
 const searchValue = ref('');
 const labelData = ref([] as Label[]);
@@ -39,10 +40,6 @@ const editNavTo = () => {
     uni.navigateTo({
         url: '/pages/community/edit?communityId=' + communityId.value
     })
-}
-const like = (article: Article) => {
-    article.likeNum += 1;
-    articleLike(article.id);
 }
 const toArticleInfo = (article: CommunityArticle) => {
     uni.navigateTo({
@@ -87,12 +84,8 @@ const toArticleInfo = (article: CommunityArticle) => {
                             </view>
                         </view>
                         <view class="buttom">
-                            <view class="row">
-                                <u-icon name="thumb-up" size="28" @click="like(item.article)"></u-icon>
-                                <up-text :text="item.article.likeNum"></up-text>
-                            </view>
-                            
-                            <u-icon name="chat" size="28"></u-icon>
+                            <y-like v-model="item.article"></y-like>
+                            <u-icon @click="toArticleInfo(item)" name="chat" size="28"></u-icon>
                             <u-icon name="share-square" size="28"></u-icon>
                         </view>
                     </view>
@@ -146,9 +139,6 @@ page{
                     display: flex;
                     flex-direction: row;
                     justify-content: space-between;
-                    .row {
-                        display: flex;
-                    }
                 }
             }
         }
@@ -166,4 +156,4 @@ page{
     }
     
 }
-</style>@/api/community/community
+</style>

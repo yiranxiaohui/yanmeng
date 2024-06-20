@@ -101,6 +101,7 @@ insert into t_perm values (null, 'version', '/version', 2, '0', '0', now(), 1001
 insert into t_perm values (null, 'ai', '/ai', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'question', '/question', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'article', '/article', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'community', '/community', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -163,6 +164,7 @@ insert into t_role_perm values (null, 2, 52);
 insert into t_role_perm values (null, 2, 53);
 insert into t_role_perm values (null, 2, 54);
 insert into t_role_perm values (null, 2, 55);
+insert into t_role_perm values (null, 2, 56);
 
 drop table if exists t_user_perm;
 create table t_user_perm (

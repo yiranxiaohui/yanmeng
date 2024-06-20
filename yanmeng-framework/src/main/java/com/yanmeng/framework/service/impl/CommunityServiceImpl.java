@@ -60,17 +60,7 @@ public class CommunityServiceImpl implements CommunityService {
         // 获取用户社区列表
         List<TUserCommunity> userCommunityList =  userCommunityBaseService.list(new QueryWrapper().eq("user_id", userId));
         if(!CollectionUtils.isEmpty(userCommunityList)) {
-            // 社区ID列表
-            List<Long> list = userCommunityList.stream().map(TUserCommunity::getCommunityId).toList();
-            if(CollectionUtils.isEmpty(list)) return null;
-            // 通过社区ID获取社区信息
-            List<TCommunity> tCommunityList = communityBaseService.listByIds(list);
-            List<CommunityDTO> communityList = new ArrayList<>();
-            for(TCommunity tCommunity : tCommunityList){
-                // 进行映射转换
-                communityList.add(CommunityMapper.INSTANCE.toCommunityDTO(tCommunity));
-            }
-            return communityList;
+            return getCommunityDTOByUserCommunity(userCommunityList);
         }
         return null;
     }
@@ -186,6 +176,41 @@ public class CommunityServiceImpl implements CommunityService {
         }
     }
 
+    @Override
+    public List<CommunityDTO> getAllCommunity() {
+        // 获取用户社区列表
+        List<TUserCommunity> userCommunityList =  userCommunityBaseService.list();
+        if(!CollectionUtils.isEmpty(userCommunityList)) {
+            return getCommunityDTOByUserCommunity(userCommunityList);
+        }
+        return null;
+    }
+
+    /**
+     * 获取指定作者所有的社区信息
+     * @param userCommunityList 作者社区映射关系
+     * @return 作者所有的社区信息
+     */
+    public List<CommunityDTO> getCommunityDTOByUserCommunity(List<TUserCommunity> userCommunityList) {
+        List<CommunityDTO> communityList = new ArrayList<>();
+        for(TUserCommunity tUserCommunity : userCommunityList) {
+            // 获取社区信息
+            TCommunity tCommunity = communityBaseService.getById(tUserCommunity.getCommunityId());
+            // 获取作者信息
+            TUser tUser = userBaseService.getById(tUserCommunity.getUserId());
+            if(!ObjectUtils.isEmpty(tCommunity) && !ObjectUtils.isEmpty(tUser)){
+                // 设置社区信息
+                CommunityDTO communityDTO = CommunityMapper.INSTANCE.toCommunityDTO(tCommunity);
+                // 设置作者信息
+                communityDTO.setAuthor(UserMapper.INSTANCE.toUserDTO(tUser));
+                // 添加到集合
+                communityList.add(communityDTO);
+            }
+        }
+        // 返回集合
+        return communityList;
+    }
+
     public TUserCommunity toTUserCommunity(Long userId, Long communityId){
         return TUserCommunity.builder()
                 .userId(userId)
@@ -193,14 +218,4 @@ public class CommunityServiceImpl implements CommunityService {
                 .build();
     }
 
-    public TCommunityLabel toTCommunityLabel(Long communityId){
-        return TCommunityLabel.builder()
-                .communityId(communityId)
-                .build();
-    }
-
-    public List<TCommunityLabel> toCommunityLabelList(Long communityId) {
-        List<TCommunityLabel> tCommunityLabelList = new ArrayList<>();
-        return new ArrayList<>();
-    }
 }

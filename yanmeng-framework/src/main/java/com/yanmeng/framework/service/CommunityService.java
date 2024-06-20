@@ -26,4 +26,6 @@ public interface CommunityService {
     CommunityDTO getCommunityInfoById(Long communityId);
 
     void saveCommunity(CommunityDTO communityDTO);
+
+    List<CommunityDTO> getAllCommunity();
 }

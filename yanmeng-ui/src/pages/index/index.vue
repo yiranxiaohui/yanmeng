@@ -3,6 +3,8 @@ import { getCourseList } from '@/api/course/course'
 import type { Course } from '@/api/course/types'
 import { onShow } from '@dcloudio/uni-app'
 import { ref } from 'vue'
+import YUpdate from "@/components/y-update.vue";
+
 const listSwiper = ref([
   '/static/0.png',
 	'/static/1.jpg',
@@ -34,7 +36,7 @@ const toCourse = (item: Course) => {
 	})
 }
 onShow(() => {
-	console.log('onShow')
+	// console.log('onShow')
 	// 获取课程列表
 	getCourseList()
 		.then(res => {
@@ -66,14 +68,6 @@ onShow(() => {
 		<u-divider text="分割线" :dot="true"></u-divider>
 		<view class="course">
 			<up-text style="padding-left: 3%;" text="推荐课程列表" size="16"></up-text>
-			<!-- <view class="grid">
-				<view @click="toCourse(item)" class="item" v-for="(item, index) in courseList" :key="index">
-					<view class="view">
-						<u-image :src="item.cover" width="80" height="80"></u-image>
-						<up-text :text="item.title" align="center" size="10" lines="2"></up-text>
-					</view>
-				</view>
-			</view> -->
 			<view class="item" v-for="(item, index) in courseList">
 				<view class="left">
 					<u-image :src="item.cover" width="80" height="100"></u-image>
@@ -86,6 +80,7 @@ onShow(() => {
 				</view>
 			</view>
 		</view>
+		<y-update :time="0"></y-update>
 	</view>
 </template>
 
@@ -114,22 +109,5 @@ onShow(() => {
 			padding: 1%;
 		}
 	}
-	// .grid {
-	// 	display: flex;
-	// 	flex-wrap: wrap;
-	// 	justify-content: center;
-	// 	.item {
-	// 		margin: 3%;
-	// 		width: 40%;
-	// 		.view {
-	// 			border-radius: 10px;
-	// 			background-color: rgba(80, 170, 68, 0.329);
-	// 			display: flex;
-	// 			flex-direction: column;
-	// 			align-items: center;
-	// 			padding: 4%;
-	// 		}
-	// 	}
-	// }
 }
 </style>

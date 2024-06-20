@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const src = ref("http://yanmeng.huinao.top:19000/yanmeng/热力图.png")
+const src = ref("http://120.25.125.227:19000/yanmeng/热力图.png")
 </script>
 
 <template>

@@ -37,4 +37,6 @@ public class CommunityDTO implements Serializable {
      */
     private String image;
 
+    private UserDTO author;
+
 }

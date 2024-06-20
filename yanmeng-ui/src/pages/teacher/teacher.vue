@@ -12,16 +12,14 @@ const avatar = ref('');
 const message = ref('');
 const buttonShow = ref(false);
 const anchor = ref('');
+const markdownToHtml = ref([] as string[])
+const isSend = ref(false)
 
 onShow(() => {
     const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     avatar.value = authInfo.avatar;
-    // data.value.push({quiz: '123', reply: '如果我爱你的撒大苏打大苏打撒旦大苏打撒旦孤单和购物世界哦哦i赶紧送分角色i哦'});
-    // data.value.push({quiz: '123', reply: '如果我爱你的撒大苏打大苏打撒旦大苏打撒旦孤单和购物世界哦哦i赶紧送分角色i哦'});
-    // data.value.push({quiz: '123', reply: '如果我爱你的撒大苏打大苏打撒旦大苏打撒旦孤单和购物世界哦哦i赶紧送分角色i哦'});
-    // data.value.push({quiz: '123', reply: '如果我爱你的撒大苏打大苏打撒旦大苏打撒旦孤单和购物世界哦哦i赶紧送分角色i哦'});
-    // data.value.push({quiz: '123', reply: '如果我爱你的撒大苏打大苏打撒旦大苏打撒旦孤单和购物世界哦哦i赶紧送分角色i哦'});
-    // scrollTo(data.value.length - 1)
+    // data.value.push({quiz: '你好', reply: '**Hello,World**'});
+    // markdownToHtml.value[data.value.length - 1] = marked(data.value[data.value.length - 1].reply).toString()
 })
 const scrollTo  = async (elementId : number) => {
     anchor.value = '';
@@ -34,6 +32,7 @@ const change = () => {
     }else buttonShow.value = true;
 }
 const submit = () => {
+    if(isSend.value) return;
     const reply = ref('......')
     data.value.push({quiz: message.value, reply: reply.value});
     scrollTo(data.value.length - 1)
@@ -43,7 +42,10 @@ const submit = () => {
         complete: ()=> {},
         fail: () => {
             console.log('连接失败');
-        }
+        },
+        // success: () => {
+        //     isSend.value = true;
+        // }
     });
     socketTask.onOpen(function (res) {
         sendMessage(message.value);
@@ -53,13 +55,16 @@ const submit = () => {
     socketTask.onMessage(function (res) {
         if(res.data === 'END'){
             socketTask.close({});
-            // message.value = '';
-            // anchor.value = '';
+            isSend.value = false;
+            // markdownToHtml.value[data.value.length - 1] = marked(data.value[data.value.length - 1].reply).toString()
             scrollTo(data.value.length - 1)
         }else if(res.data === 'START'){
+            isSend.value = true;
             data.value[data.value.length - 1].reply = '';
         }else{
             data.value[data.value.length - 1].reply = data.value[data.value.length - 1].reply.concat(res.data);
+            markdownToHtml.value[data.value.length - 1] = data.value[data.value.length - 1].reply
+            // markdownToHtml.value[data.value.length - 1] = parseNodes(data.value[data.value.length - 1].reply)
         }
         // console.log('收到服务器内容：' + res.data);
     })
@@ -86,12 +91,11 @@ const submit = () => {
                 </view>
                 <view class="row">
                     <u-avatar
-                        src="../../static/tabbar/teacher.png"
+                        src="http://120.25.125.227:19000/yanmeng/avatar/teacher.png"
                         fontSize="22"
                     ></u-avatar>
                     <view class="view">
-                        <!-- <up-text class="text" :text="item.reply"></up-text> -->
-                        <u-parse class="text" :content="item.reply"></u-parse>
+                        <ua-markdown :source="data[index].reply" class="text" />
                     </view>
                 </view>
             </view>
@@ -132,13 +136,15 @@ page{
     flex-direction: column;
     width: 100%;
     .list {
-        height: 94%;
+        height: 92%;
+        width: 100%;
         .row {
             display: flex;
             flex-direction: row;
             padding: 3%;
+            // width: 100%;
             .view {
-                width: 90%;
+                width: 85%;
                 background-color: white;
                 border-radius: 15px;
                 margin-left: 2%;
@@ -153,9 +159,8 @@ page{
         display: flex;
         flex-direction: row;
         background-color: #fff;
-        margin-top: auto;
-        padding: 2%;
-        height:6%;
+        padding: 3%;
+        height: 5%;
         .button-left {
             background-color: #fff;
             margin-left: 1%;

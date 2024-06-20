@@ -45,6 +45,7 @@ public enum Status {
     USERINFOUPDATEERROR(531, "用户信息修改失败"),
     USERPASSWORDUPDATEERROR(532, "用户密码修改失败"),
     ARTICLENOFOUND(4000, "文章为空"),
+    LIKEERROR(4010, "你已经点赞该文章，无需重复点赞！"),
     SUBJECTNOTFOUND(5000, "你没有权限访问该题单"),
     SAVEERROR(500, "保存错误"),
     SELECTERROR(555, "查询错误"),

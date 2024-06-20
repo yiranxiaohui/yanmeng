@@ -8,6 +8,13 @@ export const getCommunityList = () : Promise<any> => {
 	})
 }
 
+export const getAllCommunity = () : Promise<any> => {
+    return request({
+		url: '/community/all',
+		method: 'GET'
+	})
+}
+
 export const getCommunityInfo = (communityId: String) => {
 	return request({
 		url: '/community/info',

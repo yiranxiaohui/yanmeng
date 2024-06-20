@@ -27,12 +27,12 @@ const options2 = ref([{
 
 <template>
     <view class="body">
-        <view class="content">
+        <!-- <view class="content">
             <u-dropdown :border-bottom="true">
                 <u-dropdown-item v-model="value.value1" title="距离" :options="options1"></u-dropdown-item>
                 <u-dropdown-item v-model="value.value2" title="温度" :options="options2"></u-dropdown-item>
             </u-dropdown>
-        </view>
+        </view> -->
         <!-- <view>
             <view class="u-page">
                 <up-list>
