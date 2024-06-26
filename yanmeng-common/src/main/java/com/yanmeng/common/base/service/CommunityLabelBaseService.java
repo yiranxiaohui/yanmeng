@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TCommunityLabel;
  * 社区标签表 服务层。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 public interface CommunityLabelBaseService extends IService<TCommunityLabel> {
 

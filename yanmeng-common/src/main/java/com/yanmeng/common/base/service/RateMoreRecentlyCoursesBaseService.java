@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TRateMoreRecentlyCourses;
  *  服务层。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 public interface RateMoreRecentlyCoursesBaseService extends IService<TRateMoreRecentlyCourses> {
 

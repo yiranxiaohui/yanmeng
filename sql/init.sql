@@ -102,6 +102,7 @@ insert into t_perm values (null, 'ai', '/ai', 2, '0', '0', now(), 1001, '小辉�
 insert into t_perm values (null, 'question', '/question', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'article', '/article', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'community', '/community', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'crawler', '/crawler', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -165,6 +166,7 @@ insert into t_role_perm values (null, 2, 53);
 insert into t_role_perm values (null, 2, 54);
 insert into t_role_perm values (null, 2, 55);
 insert into t_role_perm values (null, 2, 56);
+insert into t_role_perm values (null, 2, 57);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -349,7 +351,7 @@ create table t_user_article (
     article_id bigint not null comment '文章ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户文章表';
 
-insert into t_user_article values (null, 45714692509696, 123456);
+# insert into t_user_article values (null, 45714692509696, 123456);
 
 # drop table if exists t_community_article;
 # create table t_community_article (
@@ -399,12 +401,13 @@ insert into t_menu values (2, 1, '用户管理', 'Menu', 'user', 'system/user/in
 
 drop table if exists t_menu_role;
 create table t_menu_role (
+    id bigint primary key auto_increment comment 'ID',
     menu_id bigint not null comment '菜单ID',
     role_id bigint not null comment '角色ID'
 ) engine = InnoDB charset = utf8mb4 comment '菜单角色表';
 
-insert into t_menu_role values (1, 1);
-insert into t_menu_role values (2, 1);
+insert into t_menu_role values (null, 1, 1);
+insert into t_menu_role values (null, 2, 1);
 
 
 drop table if exists t_course;
@@ -426,11 +429,12 @@ insert into t_course values (4, '高等数学（一）_同济大学_中国大学
 
 drop table if exists t_user_course;
 create table t_user_course (
+    id bigint not null primary key auto_increment comment 'ID',
     user_id bigint not null comment '用户ID',
     course_id bigint not null comment '课程ID'
 ) engine = InnoDB charset = utf8mb4 comment '用户课程表';
 
-insert into t_user_course values (45714692509696, 1);
+insert into t_user_course values (null, 45714692509696, 1);
 
 drop table if exists t_question;
 create table t_question (
@@ -453,12 +457,14 @@ create table t_subject (
 
 drop table if exists t_subject_question;
 create table t_subject_question (
+    id bigint primary key auto_increment comment 'ID',
     subject_id bigint not null comment '题单ID',
     question_id bigint not null comment '问题ID'
 ) engine = InnoDB charset = utf8mb4 comment '题单问题表';
 
 drop table if exists t_user_question_error;
 create table t_user_question_error (
+    id bigint not null primary key auto_increment comment 'ID',
     user_id bigint not null comment '用户ID',
     question_id bigint not null comment '题目ID',
     option_id bigint not null comment '选项ID',
@@ -478,18 +484,19 @@ insert into t_tag values (103, '考研英语题');
 
 drop table if exists t_tag_question;
 create table t_tag_question (
+    id bigint not null primary key auto_increment comment 'ID',
     tag_id bigint not null comment '标签ID',
     question_id bigint not null comment '题目ID'
 ) engine = InnoDB charset = utf8mb4 comment '标签题目表';
 
-insert into t_tag_question values (100, 1);
-insert into t_tag_question values (100, 2);
-insert into t_tag_question values (101, 1);
-insert into t_tag_question values (101, 2);
-insert into t_tag_question values (102, 1);
-insert into t_tag_question values (102, 2);
-insert into t_tag_question values (103, 1);
-insert into t_tag_question values (103, 2);
+insert into t_tag_question values (null, 100, 1);
+insert into t_tag_question values (null, 100, 2);
+insert into t_tag_question values (null, 101, 1);
+insert into t_tag_question values (null, 101, 2);
+insert into t_tag_question values (null, 102, 1);
+insert into t_tag_question values (null, 102, 2);
+insert into t_tag_question values (null, 103, 1);
+insert into t_tag_question values (null, 103, 2);
 
 drop table if exists t_question_option;
 create table t_question_option (
@@ -550,10 +557,17 @@ insert into t_dict values (1001, 'sex', '男');
 insert into t_dict values (1002, 'sex', '女');
 insert into t_dict values (1003, 'sex', '未知');
 
-
+drop table if exists t_app_version;
 create table t_app_version (
     id bigint primary key comment '版本ID',
     version varchar(64) not null comment '版本号',
     content text not null comment '更新内容',
     upload_time datetime comment '上传时间'
 ) comment 'APP版本表';
+
+drop table if exists t_user_follow;
+create table t_user_follow (
+    id bigint primary key comment 'ID',
+    user_id bigint comment '用户ID',
+    followee bigint comment '被关注者ID'
+) engine = InnoDB charset = utf8mb4 comment '关注表';

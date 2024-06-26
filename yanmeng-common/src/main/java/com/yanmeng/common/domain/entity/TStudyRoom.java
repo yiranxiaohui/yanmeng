@@ -5,6 +5,8 @@ import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 import java.sql.Time;
+
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,14 +16,16 @@ import lombok.NoArgsConstructor;
  * 自习室表 实体类。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(value = "t_study_room")
+@Table("t_study_room")
 public class TStudyRoom implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     /**
      * 自习室ID

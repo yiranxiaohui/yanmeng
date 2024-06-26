@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserCommunity;
  * 用户社区表 映射层。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 public interface UserCommunityBaseMapper extends BaseMapper<TUserCommunity> {
 

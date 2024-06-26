@@ -102,7 +102,7 @@ public class QuestionServiceImpl implements QuestionService {
         error.setTime(LocalDateTime.now());
         String jsonStr = JSONUtil.toJsonStr(error);
         String response = sendGPTRequest(ErrorAnalysisExpert, jsonStr);
-        error.setErrorAnalysis(response);
+//        error.setErrorAnalysis(response);
         boolean save = userQuestionErrorBaseService.save(error);
         if (!save) {
             throw new GlobalException(Status.SAVEERROR);

@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserArticle;
  * 用户文章表 映射层。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 public interface UserArticleBaseMapper extends BaseMapper<TUserArticle> {
 

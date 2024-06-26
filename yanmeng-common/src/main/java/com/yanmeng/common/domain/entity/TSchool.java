@@ -4,6 +4,8 @@ import com.mybatisflex.annotation.Column;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
+
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,14 +15,16 @@ import lombok.NoArgsConstructor;
  * 学校表 实体类。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(value = "t_school")
+@Table("t_school")
 public class TSchool implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     /**
      * 学校ID
@@ -61,13 +65,13 @@ public class TSchool implements Serializable {
     /**
      * 是否是985
      */
-    @Column(value = "is_985")
+    @Column("is_985")
     private Boolean is985;
 
     /**
      * 是否是211
      */
-    @Column(value = "is_211")
+    @Column("is_211")
     private Boolean is211;
 
     /**

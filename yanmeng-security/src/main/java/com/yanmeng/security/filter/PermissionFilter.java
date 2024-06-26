@@ -22,6 +22,7 @@ public class PermissionFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, @NotNull HttpServletResponse response, @NotNull FilterChain filterChain) throws ServletException, IOException {
         Claims claims = (Claims) request.getAttribute("claims");
+//        System.out.println("claims = " + claims);
         if(ObjectUtils.isEmpty(claims)){
 //            throw new MyAccessDeniedException(Status.TOKENEXCEPTION);
         }else if(!PermUtils.verify(request.getRequestURI(), claims.getPermissions())){

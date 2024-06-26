@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TAppVersion;
  * APP版本表 服务层。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 public interface AppVersionBaseService extends IService<TAppVersion> {
 

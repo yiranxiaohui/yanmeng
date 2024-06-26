@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserQuestionError;
  * 用户错题本 服务层。
  *
  * @author admin
- * @since 2024-06-14
+ * @since 2024-06-26
  */
 public interface UserQuestionErrorBaseService extends IService<TUserQuestionError> {
 
