@@ -180,6 +180,24 @@
 			"style": {
 				"navigationBarTitleText": "文章详情"
 			}
+		},
+		{
+			"path": "pages/message/index",
+			"style": {
+				"navigationBarTitleText": "消息"
+			}
+		},
+		{
+			"path": "pages/message/search/index",
+			"style": {
+				"navigationBarTitleText": "查找"
+			}
+		},
+		{
+			"path": "pages/message/chat/index",
+			"style": {
+				"navigationBarTitleText": "聊天"
+			}
 		}
 	],
 	"tabBar": {
@@ -201,6 +219,12 @@
 				"selectedIconPath": "static/tabbar/community-active.png",
 				"pagePath": "pages/community/list",
 				"text": "社区"
+			},
+			{
+				"iconPath": "static/tabbar/message.png",
+				"selectedIconPath": "static/tabbar/message-active.png",
+				"pagePath": "pages/message/index",
+				"text": "消息"
 			},
 			{
 				"iconPath": "static/tabbar/my.png",

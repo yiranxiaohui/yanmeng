@@ -103,6 +103,8 @@ insert into t_perm values (null, 'question', '/question', 2, '0', '0', now(), 10
 insert into t_perm values (null, 'article', '/article', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'community', '/community', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'crawler', '/crawler', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:search', '/user/search', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:follow', '/user/follow', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -167,6 +169,8 @@ insert into t_role_perm values (null, 2, 54);
 insert into t_role_perm values (null, 2, 55);
 insert into t_role_perm values (null, 2, 56);
 insert into t_role_perm values (null, 2, 57);
+insert into t_role_perm values (null, 2, 58);
+insert into t_role_perm values (null, 2, 59);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -567,7 +571,8 @@ create table t_app_version (
 
 drop table if exists t_user_follow;
 create table t_user_follow (
-    id bigint primary key comment 'ID',
+    id bigint primary key auto_increment comment 'ID',
     user_id bigint comment '用户ID',
-    followee bigint comment '被关注者ID'
+    followee bigint comment '被关注者ID',
+    is_del boolean default false comment '是否删除'
 ) engine = InnoDB charset = utf8mb4 comment '关注表';

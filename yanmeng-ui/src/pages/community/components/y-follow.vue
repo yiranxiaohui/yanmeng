@@ -1,10 +1,17 @@
 <script setup lang="ts">
 
+defineProps({
+    color: {
+        type: String,
+        default: 'rgba(113, 116, 116, 0.089)'
+    }
+})
+
 </script>
 
 <template>
     <view>
-        <view class="follow-content">
+        <view class="follow-content" :style="{backgroundColor: color}">
             <up-icon class="icon" name="plus"></up-icon>
             <up-text text="关注"></up-text>
         </view>

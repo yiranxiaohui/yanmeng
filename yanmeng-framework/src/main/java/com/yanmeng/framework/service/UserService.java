@@ -45,4 +45,8 @@ public interface UserService {
     void updateUserPhoneByUserId(UserInfo userInfo);
 
     void deleteUserByUserId(Long userId);
+
+    void followUser(Long followee);
+
+    List<UserDTO> searchUser(String keyword);
 }

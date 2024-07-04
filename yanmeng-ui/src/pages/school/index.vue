@@ -53,8 +53,7 @@ const searchSchool = () => {
 
 <style scoped lang="scss">
 page{
-    // background-color: rgba(0,0,0,0.020);
-    background-color: #ededed;
+    background-color: whitesmoke;
     height: 100%;
 }
 .content{

@@ -82,4 +82,16 @@ public class UserController {
         userService.updateUserPhoneByUserId(userInfo);
         return Result.ok(Status.UPDATESUCCESS);
     }
+
+    @PostMapping("/follow/{followee}")
+    public Result<String> followUser(@PathVariable("followee") Long followee) {
+        userService.followUser(followee);
+        return Result.ok(Status.USERFOLLOWESUCCESS);
+    }
+
+    @GetMapping("/search")
+    public Result<List<UserDTO>> searchUser(@RequestParam("keyword") String keyword){
+        List<UserDTO> userDTOList = userService.searchUser(keyword);
+        return Result.ok(Status.SUCCESS, userDTOList);
+    }
 }

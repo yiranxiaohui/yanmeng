@@ -81,7 +81,7 @@ public class AuthServiceImpl implements AuthService {
             // 设置用户创建时间
             user.setCreateTime(LocalDateTime.now());
             // 设置用户默认头像
-            user.setAvatar("http://yanmeng.huinao.top:19000/yanmeng/avatar/psc.jpg");
+            user.setAvatar("http://120.25.125.227:19000/yanmeng/avatar/psc.jpg");
         }catch (Exception e){
             throw new GlobalException(Status.USERPARAMERROR);
         }

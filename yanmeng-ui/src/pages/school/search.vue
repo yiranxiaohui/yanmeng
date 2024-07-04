@@ -77,10 +77,10 @@ const search = () => {
 <template>
     <view class="content">
         <view class="search">
-            <up-search @search="search()" placeholder="搜索院校名称" v-model="keyword" :clearabled="true" :show-action="false"></up-search>
+            <up-search @search="search()" bgColor="white" placeholder="搜索院校名称" v-model="keyword" :clearabled="true" :show-action="false"></up-search>
         </view>
         <view class="dropdown">
-            <u-dropdown :border-bottom="true">
+            <u-dropdown :border-bottom="false">
                 <u-dropdown-item v-model="value.value1" title="所在地区" :options="options1"></u-dropdown-item>
                 <u-dropdown-item v-model="value.value2" title="院校属性" :options="options2"></u-dropdown-item>
                 <u-dropdown-item v-model="value.value2" title="院校类型" :options="options2"></u-dropdown-item>
@@ -126,35 +126,30 @@ page{
     flex-direction: column;
     align-items: center;
     .search {
-        // background-color: white;
+        background-color: white;
         height: 4%;
-        // margin-left: 10%;
-        // margin-right: 10%;
-        padding-top: 3%;
-        padding-bottom: 2%;
+        margin-top: 3%;
+        margin-bottom: 3%;
+        border-radius: 15px;
         width: 90%;
     }
     .dropdown {
+        background-color: white;
         display: flex;
         flex-direction: row;
-        padding: 2%;
+        border-radius: 10px;
         height: 5%;
-        width: 100%;
+        width: 90%;
     }
     .listView {
         max-height: 86%;
-        // height: 100%;
         width: 90%;
         .list {
-            // max-width: 100%;
-            // height: 700px;
             flex: 1 1 auto;
             display: flex;
             .view {
-                // width: 90%;
                 display: flex;
                 flex-direction: row;
-                // justify-content: center;
                 background-color: white;
                 border-radius: 10px;
                 margin-top: 3%;
@@ -170,19 +165,15 @@ page{
                     .col {
                         display: flex;
                         flex-direction: row;
-                        // width: 100%;
                         .name {
                             flex-grow: 3;
-                            // width: 80%;
                         }
                         .province {
-                            // width: 60px;
-                            background-color: rgba(100, 99, 97, 0.445);                            
+                            background-color: rgba(107, 103, 94, 0.705);
+                            border-radius: 10px;
                         }
-
                     }
                     .tag-list {
-                        // padding: 3%;
                         padding-top: 3%;
                         padding-right: 3%;
                     }

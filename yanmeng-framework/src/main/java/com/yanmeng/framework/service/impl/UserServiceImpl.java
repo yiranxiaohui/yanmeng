@@ -9,7 +9,9 @@ import com.yanmeng.common.domain.dto.PageList;
 import com.yanmeng.common.domain.dto.User;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.dto.UserInfo;
+import com.yanmeng.common.domain.entity.TUserFollow;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.mapstruct.mapper.UserMapper;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.common.utils.PasswordUtils;
 import com.yanmeng.common.domain.entity.TRole;
@@ -17,15 +19,13 @@ import com.yanmeng.common.domain.entity.TUser;
 import com.yanmeng.framework.service.SchoolService;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.common.domain.entity.TUserRole;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 用户表 服务层实现。
@@ -41,6 +41,8 @@ public class UserServiceImpl implements UserService {
     private final UserRoleBaseService userRoleBaseService;
     private final RoleBaseService roleBaseService;
     private final SchoolService schoolService;
+    private final HttpServletRequest request;
+    private final UserFollowBaseService userFollowBaseService;
 
     @Override
     public void setUserAavtar(TUser user) {
@@ -173,6 +175,30 @@ public class UserServiceImpl implements UserService {
     public void deleteUserByUserId(Long userId) {
         boolean update = userBaseService.updateById(TUser.builder().id(userId).delFlag(true).build());
         if(!update) throw new GlobalException(Status.DELETEERROR);
+    }
+
+    @Override
+    public void followUser(Long followee) {
+        Long userId = (Long) request.getAttribute("userId");
+        if(followee.equals(userId)) throw new GlobalException(Status.USERFOLLOWEMYRROR);
+        TUserFollow tUserFollow = TUserFollow.builder().userId(userId).followee(followee).build();
+        boolean exists = userFollowBaseService.exists(new QueryWrapper().eq("user_id", userId).eq("followee", followee));
+        if(exists){
+            throw new GlobalException(Status.USERFOLLOWERROR);
+        } else {
+            userFollowBaseService.save(tUserFollow);
+        }
+    }
+
+    @Override
+    public List<UserDTO> searchUser(String keyword) {
+        List<TUser> username = userBaseService.list(new QueryWrapper().like("username", keyword));
+        List<TUser> nickname = userBaseService.list(new QueryWrapper().like("nickname", keyword));
+        Set<TUser> set = new HashSet<>();
+        set.addAll(username);
+        set.addAll(nickname);
+        List<TUser> tUsers = new ArrayList<>(set);
+        return UserMapper.INSTANCE.toUserDTOList(tUsers);
     }
 
     public Page<User> toPageUser(Page<TUser> tUserPage){

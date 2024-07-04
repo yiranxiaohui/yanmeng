@@ -15,6 +15,7 @@ export const updateVersion = async () => {
                     },
                     () => {
                         uni.hideLoading();
+                        uni.clearStorageSync();
                         uni.showToast({title: '更新成功，重启中', duration: 2000});
                         plus.runtime.restart();
                     },
