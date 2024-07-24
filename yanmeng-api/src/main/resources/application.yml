@@ -64,6 +64,8 @@ safety:
       - /context-path/**
       - /chat/**
       - /school/predict/**
+      - /ai/**
+      - /ai/image/**
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:

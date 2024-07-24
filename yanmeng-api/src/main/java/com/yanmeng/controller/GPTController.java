@@ -1,11 +1,11 @@
 package com.yanmeng.controller;
 
 import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.dto.ChatImageRequestDTO;
 import com.yanmeng.framework.service.GPTService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
@@ -28,7 +28,14 @@ public class GPTController {
         String userInput = request.get("userInput");
         return gptService.chat(userInput);
     }
-
+    @PostMapping(value = "/image")
+    public Result<String> chatWithImage(@RequestBody ChatImageRequestDTO chatImageRequest) {
+        String s = gptService.chatWithImage(chatImageRequest);
+        if (s.equals("")){
+            return Result.fail("Chat failed");
+        }
+        return Result.ok(s);
+    }
     @PostMapping("/clear")
     public Mono<String> clearChat() {
         return gptService.clearChat();
