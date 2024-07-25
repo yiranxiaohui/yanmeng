@@ -28,13 +28,9 @@ public class GPTController {
         String userInput = request.get("userInput");
         return gptService.chat(userInput);
     }
-    @PostMapping(value = "/image")
-    public Result<String> chatWithImage(@RequestBody ChatImageRequestDTO chatImageRequest) {
-        String s = gptService.chatWithImage(chatImageRequest);
-        if (s.equals("")){
-            return Result.fail("Chat failed");
-        }
-        return Result.ok(s);
+    @PostMapping(value = "/image", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> chatWithImage(@RequestBody ChatImageRequestDTO chatImageRequest) {
+        return gptService.chatWithImage(chatImageRequest);
     }
     @PostMapping("/clear")
     public Mono<String> clearChat() {

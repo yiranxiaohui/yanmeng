@@ -9,5 +9,5 @@ public interface GPTService {
     Flux<String> chat(String txt);
     Mono<String> clearChat();
 
-    String chatWithImage(ChatImageRequestDTO chatImageRequest);
+    Flux<String> chatWithImage(ChatImageRequestDTO chatImageRequest);
 }

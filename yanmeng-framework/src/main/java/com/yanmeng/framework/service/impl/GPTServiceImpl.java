@@ -1,19 +1,19 @@
 package com.yanmeng.framework.service.impl;
 
+
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import com.yanmeng.common.base.mapper.TQuestionSearchMapper;
 import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.common.domain.dto.ChatImageRequestDTO;
+import com.yanmeng.common.domain.entity.TQuestionSearch;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
 import org.json.JSONArray;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -22,6 +22,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
+import java.sql.Timestamp;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
@@ -29,6 +30,9 @@ import java.util.concurrent.TimeUnit;
 @Service
 @Slf4j
 public class GPTServiceImpl implements GPTService {
+
+    @Autowired
+    private TQuestionSearchMapper tQuestionSearchMapper;
 
     @Resource
     private final GPTConfig gptConfig;
@@ -113,56 +117,97 @@ public class GPTServiceImpl implements GPTService {
             return Mono.just("出现了异常");
         }
     }
-
+    //Request JSON: {"messages":[{"content":[{"type":"text","text":"这是什么？"},{"type":"image_url","image_url":{"url":"https://yanmengoss.oss-cn-shenzhen.aliyuncs.com/1721819386423*广式菜品.jpg"}}],"role":"user"}],"model":"gpt-4-vision-preview","stream":true,"max_tokens":300}
     @Override
-    public String chatWithImage(ChatImageRequestDTO chatImageRequest) {
+    public Flux<String> chatWithImage(ChatImageRequestDTO chatImageRequest) {
+
+        Long userId = (Long) request.getAttribute("userId");
+        // 检查必需参数
+        if (userId == null) {
+            return Flux.error(new IllegalArgumentException("User ID is missing in the request"));
+        }
+        if (chatImageRequest == null || chatImageRequest.getPrompt() == null || chatImageRequest.getQuestionUrl() == null) {
+            return Flux.error(new IllegalArgumentException("ChatImageRequest or its required fields are null"));
+        }
+        TQuestionSearch tQuestionSearch = new TQuestionSearch();
+        tQuestionSearch.setId(userId);
+        tQuestionSearch.setQuestion(chatImageRequest.getPrompt());
+        tQuestionSearch.setQuestionUrl(chatImageRequest.getQuestionUrl());
+        tQuestionSearch.setCreateTime(new Timestamp(System.currentTimeMillis()));
+
         Map<String, Object> paramMap = new HashMap<>();
         paramMap.put("model", "gpt-4-vision-preview");
-//        paramMap.put("stream", true);//流式输出
-
+        paramMap.put("stream", true); // 启用流式输出
         JSONArray messages = new JSONArray();
-        org.json.JSONObject userMessage = new org.json.JSONObject();
+
+        // 创建用户消息
+        JSONObject userMessage = new JSONObject();
         userMessage.put("role", "user");
 
         JSONArray contentArray = new JSONArray();
-        org.json.JSONObject textContent = new org.json.JSONObject();
+
+        // 添加文本内容
+        JSONObject textContent = new JSONObject();
         textContent.put("type", "text");
         textContent.put("text", chatImageRequest.getPrompt());
         contentArray.put(textContent);
 
-        org.json.JSONObject imageUrlContent = new org.json.JSONObject();
+        // 添加图片 URL 内容
+        JSONObject imageUrlContent = new JSONObject();
         imageUrlContent.put("type", "image_url");
-        imageUrlContent.put("image_url", new org.json.JSONObject().put("url",chatImageRequest.getUrl()));
+        imageUrlContent.put("image_url", new org.json.JSONObject().put("url",chatImageRequest.getQuestionUrl()));
         contentArray.put(imageUrlContent);
 
         userMessage.put("content", contentArray);
         messages.put(userMessage);
 
         paramMap.put("messages", messages);
-        paramMap.put("max_tokens", 300);
+        paramMap.put("max_tokens", 1024);
 
-        OkHttpClient client = new OkHttpClient.Builder()
-                .connectTimeout(30, TimeUnit.SECONDS)  // 设置连接超时时间
-                .writeTimeout(30, TimeUnit.SECONDS)    // 设置写入超时时间
-                .readTimeout(30, TimeUnit.SECONDS)     // 设置读取超时时间
-                .build();
-        okhttp3.MediaType mediaType = okhttp3.MediaType.parse("application/json");
-        RequestBody body = RequestBody.create(mediaType, new org.json.JSONObject(paramMap).toString());
-        System.out.println("Request JSON: " + new org.json.JSONObject(paramMap).toString()); // 打印请求 JSON 以进行调试
-        Request request = new Request.Builder()
-                .url(gptConfig.getChatEndpoint())
-                .post(body)
-                .addHeader("Authorization", "Bearer " + gptConfig.getApiKey())
-                .addHeader("Content-Type", "application/json")
-                .build();
+        String paramMapString = new org.json.JSONObject(paramMap).toString();
+        // 打印请求 JSON 以进行调试
+        log.info("Request JSON: {}", paramMapString);
 
-        try {
-            Response response = client.newCall(request).execute();
-            String responseBody = response.body().string();
-            return responseBody;
-        } catch (IOException e) {
-            e.printStackTrace();
-            return "请求时出现异常";
-        }
+        StringBuilder answer = new StringBuilder();
+
+        return webClient.post()
+                .uri(gptConfig.getChatEndpoint())
+                .accept(MediaType.TEXT_EVENT_STREAM) //接收text/event-stream流的数据
+                .accept(MediaType.APPLICATION_NDJSON)
+                .header("Authorization", gptConfig.getApiKey())
+                .header("Content-Type", "application/json")
+                .bodyValue(paramMapString)
+                .retrieve()
+                .bodyToFlux(String.class)
+                .map(s -> {
+                    if (!Objects.equals(s, "[DONE]")) {
+                        try {
+                            JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
+                            String content = jo.getString("content");
+                            log.info(content);
+                            if (content != null) {
+                                answer.append(content);
+                                 //拼接字符串
+                                return content;
+                            }
+                        } catch (Exception ignored) {
+                        }
+                    }
+                    return "";
+                })
+                .onErrorResume(WebClientResponseException.class, e -> {
+                    log.error("WebClientResponseException: Status {}, Body {}", e.getRawStatusCode(), e.getResponseBodyAsString(), e);
+                    return Flux.just("出现了异常：" + e.getMessage());
+                })
+                .onErrorResume(Exception.class, e -> {
+                    log.error("Exception: ", e);
+                    return Flux.just("出现了异常：" + e.getMessage());
+                })
+                .doFinally(signalType -> {
+                    log.info("完成");
+                    //插入数据库
+                    tQuestionSearch.setAnswer(answer.toString());
+                    tQuestionSearchMapper.insert(tQuestionSearch);
+                }); //请求完成后;
     }
 }

@@ -10,6 +10,6 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ChatImageRequestDTO {
-    private String url;
+    private String questionUrl;
     private String prompt;
 }
