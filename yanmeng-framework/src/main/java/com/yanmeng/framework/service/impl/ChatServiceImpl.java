@@ -40,7 +40,7 @@ public class ChatServiceImpl implements ChatService {
         requestObj.put("query", content);
         requestObj.put("knowledge_base_name", gptConfig.getKnowledgeBaseName());
         requestObj.put("top_k", gptConfig.getMaxChatNum());
-        requestObj.put("score_threshold", 0.6);
+//        requestObj.put("score_threshold", 0.6);//
         // 假设HistoryItem类已经按照需要存在，有role和content字段
         List<Map<String, String>> history = new ArrayList<>();
         for (TChatRecord historyItem : historySum) {
