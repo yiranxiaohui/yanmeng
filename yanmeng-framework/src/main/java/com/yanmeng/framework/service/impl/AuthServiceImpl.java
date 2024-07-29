@@ -1,6 +1,7 @@
 package com.yanmeng.framework.service.impl;
 
 import com.alibaba.fastjson2.JSON;
+import com.yanmeng.common.config.MinioConfiguration;
 import com.yanmeng.common.domain.Claims;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.*;
@@ -45,6 +46,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
     private final RedisUtils redisUtils;
     private final CaptchaUtils captchaUtils;
+    private final MinioConfiguration minioConfiguration;
 
     @Override
     public LoginResponseDTO login(LoginRequestDTO login) {
@@ -81,7 +83,7 @@ public class AuthServiceImpl implements AuthService {
             // 设置用户创建时间
             user.setCreateTime(LocalDateTime.now());
             // 设置用户默认头像
-            user.setAvatar("http://120.25.125.227:19000/yanmeng/avatar/psc.jpg");
+            user.setAvatar(minioConfiguration.getUrl() + "/avatar/psc.jpg");
         }catch (Exception e){
             throw new GlobalException(Status.USERPARAMERROR);
         }

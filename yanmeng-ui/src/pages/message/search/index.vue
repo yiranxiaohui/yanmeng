@@ -59,6 +59,7 @@ page {
     display: flex;
     flex-direction: column;
     align-items: center;
+    // overflow-y: auto;
     .search {
         margin-top: 2%;
         width: 90%;
