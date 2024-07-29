@@ -6,6 +6,8 @@ import com.alibaba.fastjson2.JSONObject;
 import com.yanmeng.common.base.mapper.TQuestionSearchMapper;
 import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.common.domain.dto.ChatImageRequestDTO;
+import com.yanmeng.common.domain.dto.DifyRequestBody;
+import com.yanmeng.common.domain.dto.StreamResponse;
 import com.yanmeng.common.domain.entity.TQuestionSearch;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
@@ -14,18 +16,18 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.json.JSONArray;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
 
 @Service
 @Slf4j
@@ -42,6 +44,12 @@ public class GPTServiceImpl implements GPTService {
     private final Map<Long, List<Map<String, String>>> userConversations = new ConcurrentHashMap<>();
     private final Map<Long, Integer> userChatFlags = new ConcurrentHashMap<>();
     private final String prompt = Prompt.ENGLISH.toString();
+
+    @Value("${dify.url}")
+    private String url;
+    @Value("${dify.key}")
+    private String key;
+    private RestTemplate restTemplate;
 
     public GPTServiceImpl(GPTConfig gptConfig, HttpServletRequest request, WebClient.Builder webClientBuilder) {
         this.gptConfig = gptConfig;
@@ -209,5 +217,32 @@ public class GPTServiceImpl implements GPTService {
                     tQuestionSearch.setAnswer(answer.toString());
                     tQuestionSearchMapper.insert(tQuestionSearch);
                 }); //请求完成后;
+    }
+
+
+    /**
+     * 流式调用dify.
+     *
+     * @param query  查询文本
+     * @return Flux 响应流
+     */
+    public Flux<StreamResponse> chatWithSearch(String query) {
+        //1.设置请求体
+        DifyRequestBody body = new DifyRequestBody();
+        body.setInputs(new HashMap<>());
+        body.setQuery(query);
+        body.setResponseMode("streaming");
+        body.setConversationId("");
+        body.setUser("0");
+        //2.使用webclient发送post请求
+        return webClient.post()
+                .uri(url)
+                .headers(httpHeaders -> {
+                    httpHeaders.setContentType(MediaType.APPLICATION_JSON);
+                    httpHeaders.setBearerAuth(key);
+                })
+                .bodyValue(JSON.toJSONString(body))
+                .retrieve()
+                .bodyToFlux(StreamResponse.class);
     }
 }

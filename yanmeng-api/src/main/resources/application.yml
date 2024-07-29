@@ -84,6 +84,9 @@ minio:
   accessKey: yanmeng
   secretKey: yanmeng666
   bucketName: yanmeng
+dify:
+  url: https://api.dify.ai/v1/chat-messages
+  key: app-5dQ5zISSHN1e62FfaZhPuo0S
 #logging:
 #  level:
 #    org:

@@ -2,6 +2,7 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.dto.ChatImageRequestDTO;
+import com.yanmeng.common.domain.dto.StreamResponse;
 import com.yanmeng.framework.service.GPTService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -35,5 +36,10 @@ public class GPTController {
     @PostMapping("/clear")
     public Mono<String> clearChat() {
         return gptService.clearChat();
+    }
+
+    @GetMapping(value = "/search", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<StreamResponse> chatWithSearch(@RequestBody Map<String, String> request) {
+        return gptService.chatWithSearch(request.get("userInput"));
     }
 }
