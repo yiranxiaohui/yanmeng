@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TTagQuestion;
  * 标签题目表 映射层。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-07-30
  */
 public interface TagQuestionBaseMapper extends BaseMapper<TTagQuestion> {
 

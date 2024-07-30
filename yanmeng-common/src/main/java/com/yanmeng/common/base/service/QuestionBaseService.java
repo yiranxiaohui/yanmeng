@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TQuestion;
  * 题目表 服务层。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-07-30
  */
 public interface QuestionBaseService extends IService<TQuestion> {
 

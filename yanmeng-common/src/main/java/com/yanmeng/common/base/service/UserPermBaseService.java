@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserPerm;
  * 用户权限表 服务层。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-07-30
  */
 public interface UserPermBaseService extends IService<TUserPerm> {
 

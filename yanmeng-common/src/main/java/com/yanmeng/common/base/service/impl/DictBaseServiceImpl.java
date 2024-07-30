@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 字典表 服务层实现。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-07-30
  */
 @Service
 public class DictBaseServiceImpl extends ServiceImpl<DictBaseMapper, TDict> implements DictBaseService {
