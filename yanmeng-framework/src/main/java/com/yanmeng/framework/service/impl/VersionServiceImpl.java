@@ -31,10 +31,10 @@ public class VersionServiceImpl implements VersionService {
     public Version check(String currentVersion) {
         TAppVersion latestVersion = appVersionBaseService.getOne(new QueryWrapper().orderBy("upload_time", false).limit(1));
         Version version = toVersion(latestVersion);
-        log.info("当前版本：{}，最新版本：{}", currentVersion, latestVersion);
+//        log.info("当前版本：{}，最新版本：{}", currentVersion, latestVersion);
         boolean update = judgeIsLatest(currentVersion, latestVersion.getVersion());
         version.setIsLatest(update);
-        log.info("是否是最新版：{}", update);
+//        log.info("是否是最新版：{}", update);
         return version;
     }
 

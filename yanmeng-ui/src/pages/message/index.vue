@@ -15,6 +15,11 @@ const toSearch = () => {
                 <up-icon @click="toSearch" name="plus" size="32"></up-icon>
             </view>
         </view>
+        <view class="body">
+            <view>
+                <up-avatar></up-avatar>
+            </view>
+        </view>
     </view>
 
 </template>

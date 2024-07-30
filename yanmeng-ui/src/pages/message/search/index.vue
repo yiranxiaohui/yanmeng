@@ -51,9 +51,10 @@ const toChat = (id : String) => {
 page {
     height: 100%;
     width: 100%;
+    background-color: whitesmoke;
 }
 .content {
-    background-color: whitesmoke;
+    // background-color: whitesmoke;
     height: 100%;
     width: 100%;
     display: flex;
@@ -93,7 +94,8 @@ page {
             .right {
                 display: flex;
                 align-items: center;
-                width: 20%;
+                width: 25%;
+                padding-right: 2%;
             }
         }
     }

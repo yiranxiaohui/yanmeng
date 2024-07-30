@@ -4,5 +4,5 @@
 // export const Server = 'http://120.25.125.227:16888'
 // export const ip = '120.25.125.227:16888'
 
-export const ip = '192.168.153.1:16888'
-export const Server = 'http://192.168.153.1:16888'
+export const ip = '192.168.1.155:16888'
+export const Server = 'http://192.168.1.155:16888'

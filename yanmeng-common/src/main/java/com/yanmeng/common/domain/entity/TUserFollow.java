@@ -1,6 +1,7 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 
@@ -14,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 关注表 实体类。
  *
  * @author admin
- * @since 2024-06-26
+ * @since 2024-07-29
  */
 @Data
 @Builder
@@ -28,7 +29,7 @@ public class TUserFollow implements Serializable {
     /**
      * ID
      */
-    @Id
+    @Id(keyType = KeyType.Auto)
     private Long id;
 
     /**
@@ -40,5 +41,10 @@ public class TUserFollow implements Serializable {
      * 被关注者ID
      */
     private Long followee;
+
+    /**
+     * 是否删除
+     */
+    private Boolean isDel;
 
 }

@@ -34,8 +34,6 @@ import java.util.function.Consumer;
 @RequiredArgsConstructor
 @Tag(name = "聊天接口")
 public class ChatController {
-
-
     private final HttpServletRequest request;
     private final GPTService gptService;
     private final ChatService chatService;

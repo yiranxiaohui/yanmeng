@@ -3,8 +3,6 @@ package com.yanmeng.common.domain.entity;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
-
-import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -18,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 用户错题本 实体类。
  *
  * @author admin
- * @since 2024-06-26
+ * @since 2024-07-29
  */
 @Data
 @Builder
@@ -27,7 +25,6 @@ import lombok.NoArgsConstructor;
 @Table("t_user_question_error")
 public class TUserQuestionError implements Serializable {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

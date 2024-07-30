@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 用户预约记录表 服务层实现。
  *
  * @author admin
- * @since 2024-06-26
+ * @since 2024-07-29
  */
 @Service
 public class UserReservationBaseServiceImpl extends ServiceImpl<UserReservationBaseMapper, TUserReservation> implements UserReservationBaseService {

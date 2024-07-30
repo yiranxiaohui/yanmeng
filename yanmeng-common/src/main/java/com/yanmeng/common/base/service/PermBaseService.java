@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TPerm;
  * 角色表 服务层。
  *
  * @author admin
- * @since 2024-06-26
+ * @since 2024-07-29
  */
 public interface PermBaseService extends IService<TPerm> {
 

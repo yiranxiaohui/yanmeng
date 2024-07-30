@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * APP版本表 服务层实现。
  *
  * @author admin
- * @since 2024-06-26
+ * @since 2024-07-29
  */
 @Service
 public class AppVersionBaseServiceImpl extends ServiceImpl<AppVersionBaseMapper, TAppVersion> implements AppVersionBaseService {

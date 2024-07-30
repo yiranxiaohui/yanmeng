@@ -4,19 +4,15 @@ import { checkVersion, updateVersion } from '@/store/app';
 import { onMounted, ref } from 'vue';
 
 const props = defineProps({
-    // showVersion: boolean,
-    // versionInfo: Version,
 	time: {
 		type: Number,
 		default: 2000
 	}
 });
 
-// const showVersion = ref(props.showVersion);
 const showVersion = ref(false);
 const task = ref({} as UniApp.DownloadTask)
 const progress = ref(0)
-// const versionInfo = ref(props.versionInfo as Version)
 const versionInfo = ref({} as Version)
 const emits = defineEmits(['cancel']);
 

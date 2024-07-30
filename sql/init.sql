@@ -576,3 +576,19 @@ create table t_user_follow (
     followee bigint comment '被关注者ID',
     is_del boolean default false comment '是否删除'
 ) engine = InnoDB charset = utf8mb4 comment '关注表';
+
+drop table if exists t_user_message;
+create table t_user_message (
+    id bigint primary key auto_increment comment 'ID',
+    user_id bigint comment '用户ID',
+    sender_id bigint comment '发送者ID',
+    message_id bigint comment '消息ID'
+) engine = InnoDB charset =utf8mb4 comment '用户消息表';
+
+drop table if exists t_message;
+create table t_message (
+    id bigint primary key comment '消息ID',
+    content text comment '消息内容',
+    send_time datetime comment '发送时间',
+    is_del boolean comment '是否删除'
+) engine = InnoDB charset = utf8mb4 comment '消息表';

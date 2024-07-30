@@ -46,15 +46,17 @@ onShow(() => {
 </script>
 
 <template>
-	<view>
-		<u-search class="search" placeholder="请输入你要查询的内容" v-model="keyword"></u-search>
+	<view class="body">
+		<view class="search">
+			<u-search placeholder="请输入你要查询的内容" v-model="keyword"></u-search>
+		</view>
 		<u-swiper
-			class="u-flex"
+			class="swiper"
 			:list="listSwiper"
 			imgMode="aspectFill"
 		></u-swiper>
 		<u-divider text="分割线" :dot="true"></u-divider>
-		<view class="u-flex u-flex-y-center u-flex-around content u-m-l-30 u-m-r-30">
+		<view class="content">
 			<u-grid :border="false" @click="click" col="4">
 				<u-grid-item class="u-p-b-30" v-for="(baseListItem,baseListIndex) in baseList"
 					:key="baseListIndex">
@@ -67,7 +69,7 @@ onShow(() => {
 		</view>
 		<u-divider text="分割线" :dot="true"></u-divider>
 		<view class="course">
-			<up-text style="padding-left: 3%;" text="推荐课程列表" size="16"></up-text>
+			<up-text style="padding-left: 3%; padding-top: 3%;" text="推荐课程列表" size="17" :bold="true"></up-text>
 			<view class="item" v-for="(item, index) in courseList">
 				<view class="left">
 					<u-image :src="item.cover" width="80" height="100"></u-image>
@@ -85,28 +87,49 @@ onShow(() => {
 </template>
 
 <style lang="scss" scoped>
-#page {
-	background-color: #ededed;
+page {
+	background-color: whitesmoke;
 	height: 100%;
 }
-.search {
-	padding: 3%;
-}
-.course {
-	margin: 3%;
-	border-radius: 10px;
-	.item {
-		border-radius: 10px;
-		display: flex;
-		flex-direction: row;
-		margin: 3%;
+.body {
+	height: 100%;
+	.search {
 		padding: 2%;
-		background-color: #ededed5d;
-		.left {
-			padding-right: 1%;
-		}
-		.text {
-			padding: 1%;
+		margin-top: 1%;
+		margin-left: 3%;
+		margin-right: 3%;
+		border-radius: 15px;
+		background-color: white;
+	}
+	.swiper {
+		padding: 1%;
+		padding-top: 3%;
+	}
+	.content {
+		background-color: white;
+		margin-left: 3%;
+		margin-right: 3%;
+		border-radius: 15px;
+	}
+	.course {
+		margin: 3%;
+		border-radius: 10px;
+		background-color: white;
+		padding-bottom: 3%;
+		margin-bottom: 3%;
+		.item {
+			border-radius: 10px;
+			display: flex;
+			flex-direction: row;
+			margin: 3%;
+			padding: 2%;
+			background-color: #ededed5d;
+			.left {
+				padding-right: 1%;
+			}
+			.text {
+				padding: 1%;
+			}
 		}
 	}
 }
