@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { onLoad } from '@dcloudio/uni-app';
 import { ref } from 'vue';
-const id = ref('');
+const sessionId = ref('');
 
 onLoad((data) => {
-    const userId = (data as {id: string}).id;
-    id.value = userId;
-    // console.log(userId);
+    sessionId.value = (data as {sessionId: string}).sessionId;
+    console.log(sessionId.value);
 })
 </script>
 
@@ -22,10 +21,11 @@ onLoad((data) => {
 page {
     height: 100%;
     width: 100%;
+    background-color: whitesmoke;
 }
 .content {
     height: 100%;
     width: 100%;
-    background-color: whitesmoke;
+
 }
 </style>

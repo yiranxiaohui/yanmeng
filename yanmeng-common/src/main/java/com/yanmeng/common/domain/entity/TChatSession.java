@@ -32,13 +32,13 @@ public class TChatSession implements Serializable {
     private Long sessionId;
 
     /**
-     * 接收者ID
+     * 用户ID
      */
-    private Long accepterId;
+    private Long userId;
 
     /**
-     * 发送者ID
+     * 对方ID
      */
-    private Long senderId;
+    private Long oppositeId;
 
 }

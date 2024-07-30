@@ -580,9 +580,8 @@ create table t_user_follow (
 drop table if exists t_chat_session;
 create table t_chat_session (
     session_id bigint primary key comment '会话ID',
-#     id bigint primary key auto_increment comment 'ID',
-    accepter_id bigint comment '接收者ID',
-    sender_id bigint comment '发送者ID'
+    user_id bigint comment '用户ID',
+    opposite_id bigint comment '对方ID'
 ) engine = InnoDB charset = utf8mb4 comment '聊天会话表';
 
 drop table if exists t_session_message;

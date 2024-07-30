@@ -12,3 +12,10 @@ export const inquiry = (message : Message) => {
         }
     })
 }
+
+export const getSessionList = () => {
+    return request({
+        url: '/chat/session/list',
+        method: 'GET',
+    })
+}

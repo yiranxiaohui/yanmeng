@@ -42,7 +42,6 @@ const selectClick = (index: { name: string; }) => {
             sizeType: ['original', 'compressed'], //可以指定是原图还是压缩图，默认二者都有
             sourceType: ['album'], //从相册选择
             success: function (res) {
-                // console.log("---")
                 uploadAvatar(res.tempFilePaths[0])
             }
         });
@@ -50,7 +49,7 @@ const selectClick = (index: { name: string; }) => {
 }
 const setSchool = () => {
     uni.navigateTo({
-        url: '/pages/school/list?userId='+user.value.userId
+        url: '/pages/school/list?userId='+user.value.id
     })
 }
 
@@ -76,35 +75,43 @@ const toEdit = (index : number) => {
 </script>
 
 <template>
-    <view class="u-flex u-flex-around u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30">
-        <u-avatar :src="user.avatar" :size="80" @click="sheetShow=true"></u-avatar>
+    <view class="content">
+        <view class="u-flex u-flex-around u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30">
+            <u-avatar :src="user.avatar" :size="80" @click="sheetShow=true"></u-avatar>
+        </view>
+        <view class="u-flex-around u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30">
+            <u-cell @click="toEdit(0)" title="昵称" :value="user.nickname" :isLink="true" arrow-direction="right"></u-cell>
+            <u-cell @click="toEdit(1)" title="手机号" :value="user.phone" :isLink="true" arrow-direction="right"></u-cell>
+            <u-cell @click="showSex" title="性别" :value="user.sex" :isLink="true" arrow-direction="right"></u-cell>
+            <u-cell @click="setSchool" title="学校" :value="user.school" :isLink="true" arrow-direction="right"></u-cell>
+        </view>
+        <view class="u-flex u-flex-direction u-flex-around u-p-l-30 u-p-r-30 u-p-b-30">
+            <up-button type="error" :plain="true" text="退出登录" @click="modelShow = true"></up-button>
+        </view>
+        <u-action-sheet :actions="list" :show="sheetShow" 
+            :closeOnClickOverlay="true" :closeOnClickAction="true" 
+            :cancelText="'取消'"
+            @select="selectClick" @close="sheetShow = false"></u-action-sheet>
+        <view >
+            <u-modal 
+                :show="modelShow" @confirm="modelConfirm()"
+                :showCancelButton="true" @cancel="modelShow = false"
+                :closeOnClickOverlay="true" @close="modelShow = false">
+                <view class="u-flex u-flex-around">{{ modelContent }}</view>
+            </u-modal>
+        </view>
+        <up-action-sheet @select="selectSex" :actions="sexList" :show="sexShow" :closeOnClickOverlay="true" @close="sexShow = false"></up-action-sheet>
     </view>
-    <view class="u-flex-around u-p-t-30 u-p-l-30 u-p-r-20 u-p-b-30">
-        <u-cell @click="toEdit(0)" title="昵称" :value="user.nickname" :isLink="true" arrow-direction="right"></u-cell>
-        <u-cell @click="toEdit(1)" title="手机号" :value="user.phone" :isLink="true" arrow-direction="right"></u-cell>
-        <u-cell @click="showSex" title="性别" :value="user.sex" :isLink="true" arrow-direction="right"></u-cell>
-        <u-cell @click="setSchool" title="学校" :value="user.school" :isLink="true" arrow-direction="right"></u-cell>
-    </view>
-    <view class="u-flex u-flex-direction u-flex-around u-p-l-30 u-p-r-30 u-p-b-30">
-        <up-button type="error" :plain="true" text="退出登录" @click="modelShow = true"></up-button>
-    </view>
-    <u-action-sheet :actions="list" :show="sheetShow" 
-		:closeOnClickOverlay="true" :closeOnClickAction="true" 
-        :cancelText="'取消'"
-		@select="selectClick" @close="sheetShow = false"></u-action-sheet>
-    <view >
-		<u-modal 
-            :show="modelShow" @confirm="modelConfirm()"
-            :showCancelButton="true" @cancel="modelShow = false"
-            :closeOnClickOverlay="true" @close="modelShow = false">
-            <view class="u-flex u-flex-around">{{ modelContent }}</view>
-        </u-modal>
-	</view>
-    <up-action-sheet @select="selectSex" :actions="sexList" :show="sexShow" :closeOnClickOverlay="true" @close="sexShow = false"></up-action-sheet>
 </template>
 
 <style scoped lang="scss">
 page{
-  background-color: #ededed;
+  background-color: whitesmoke;
+  height: 100%;
+}
+.content {
+    background-color: white;
+    border-radius: 15px;
+    margin: 3%;
 }
 </style>

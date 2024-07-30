@@ -1,14 +1,12 @@
 package com.yanmeng.controller.chat;
 
 import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.dto.SessionDTO;
 import com.yanmeng.common.domain.entity.TChatSession;
 import com.yanmeng.framework.service.ChatSessionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,13 +18,13 @@ public class SessionController {
     private final ChatSessionService chatSessionService;
 
     @GetMapping("/list")
-    public Result<List<TChatSession>> getSessionList() {
-        List<TChatSession> sessionList = chatSessionService.getSessionList();
+    public Result<List<SessionDTO>> getSessionList() {
+        List<SessionDTO> sessionList = chatSessionService.getSessionList();
         return Result.ok("获取成功！", sessionList);
     }
 
     @PostMapping("/create")
-    public Result<String> createSession(TChatSession tChatSession) {
+    public Result<String> createSession(@RequestBody TChatSession tChatSession) {
         chatSessionService.chatSession(tChatSession);
         return Result.ok("创建成功！");
     }

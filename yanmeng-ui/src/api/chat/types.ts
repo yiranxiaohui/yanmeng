@@ -1,3 +1,5 @@
+import type { User } from "../user/types";
+
 export type Chat = {
     quiz: string;
     reply: string;
@@ -5,5 +7,12 @@ export type Chat = {
 
 export type Message = {
     sessionId: string,
-    content: string
+    content: string,
+    sendTime: string,
+}
+
+export type Session = {
+    sessionId: string,
+    opposite: User
+    latestMessage: Message
 }
