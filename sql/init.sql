@@ -593,3 +593,20 @@ create table t_session_message (
     send_time datetime comment '发送时间',
     is_del boolean comment '是否删除'
 ) engine = InnoDB charset = utf8mb4 comment '会话消息表';
+drop table if exists t_question_search;
+create table t_question_search
+(
+    id           bigint        not null comment '用户id',
+    question_url varchar(1024) not null comment '图片地址',
+    answer       varchar(4096) null,
+    question     varchar(1024) null,
+    create_time  timestamp     null comment '创建时间'
+)comment '搜题记录';
+drop table if exists t_ai_search;
+create table t_ai_search
+(
+    id           bigint        not null comment '用户id',
+    question     varchar(1024) null,
+    answer       varchar(4096) null,
+    create_time  timestamp     null comment '创建时间'
+)comment 'ai搜索记录';

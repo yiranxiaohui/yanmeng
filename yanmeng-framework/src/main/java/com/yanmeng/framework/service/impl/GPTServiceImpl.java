@@ -3,11 +3,16 @@ package com.yanmeng.framework.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mybatisflex.core.query.QueryWrapper;
+import com.yanmeng.common.base.mapper.TAiSearchMapper;
 import com.yanmeng.common.base.mapper.TQuestionSearchMapper;
 import com.yanmeng.common.domain.Prompt;
 import com.yanmeng.common.domain.dto.ChatImageRequestDTO;
 import com.yanmeng.common.domain.dto.DifyRequestBody;
 import com.yanmeng.common.domain.dto.StreamResponse;
+import com.yanmeng.common.domain.entity.TAiSearch;
 import com.yanmeng.common.domain.entity.TQuestionSearch;
 import com.yanmeng.framework.config.GPTConfig;
 import com.yanmeng.framework.service.GPTService;
@@ -35,6 +40,8 @@ public class GPTServiceImpl implements GPTService {
 
     @Autowired
     private TQuestionSearchMapper tQuestionSearchMapper;
+    @Autowired
+    private TAiSearchMapper tAiSearchMapper;
 
     @Resource
     private final GPTConfig gptConfig;
@@ -226,7 +233,12 @@ public class GPTServiceImpl implements GPTService {
      * @param query  查询文本
      * @return Flux 响应流
      */
-    public Flux<StreamResponse> chatWithSearch(String query) {
+    public Flux<String> chatWithSearch(String query) {
+        Long userId = (Long) request.getAttribute("userId");
+        TAiSearch tAiSearch = new TAiSearch();
+        tAiSearch.setId(userId);
+        tAiSearch.setQuestion(query);
+        tAiSearch.setCreateTime(new Timestamp(System.currentTimeMillis()));
         //1.设置请求体
         DifyRequestBody body = new DifyRequestBody();
         body.setInputs(new HashMap<>());
@@ -234,6 +246,7 @@ public class GPTServiceImpl implements GPTService {
         body.setResponseMode("streaming");
         body.setConversationId("");
         body.setUser("0");
+        StringBuilder answer = new StringBuilder();
         //2.使用webclient发送post请求
         return webClient.post()
                 .uri(url)
@@ -243,6 +256,49 @@ public class GPTServiceImpl implements GPTService {
                 })
                 .bodyValue(JSON.toJSONString(body))
                 .retrieve()
-                .bodyToFlux(StreamResponse.class);
+                .bodyToFlux(String.class)
+                .map(s -> {
+                        try {
+                            // 记录原始响应内容
+                            log.info("Received response: {}", s);
+
+                            // 配置ObjectMapper忽略未知属性
+                            ObjectMapper mapper = new ObjectMapper();
+                            mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+                            // 使用Jackson进行解析
+                            StreamResponse streamResponse = mapper.readValue(s, StreamResponse.class);
+                            // 检查空值情况并处理
+                            String answer1 = streamResponse.getAnswer();
+
+                            if (answer1 != null) {
+                                answer.append(answer1);
+                                return answer1;
+                            }
+                        } catch (Exception ignored) {
+                            ignored.printStackTrace();
+                        }
+                        return "";
+                })
+                .doFinally(signalType -> {
+                    log.info("完成");
+                    log.info(answer.toString());
+                    //插入数据库
+                    tAiSearch.setAnswer(answer.toString());
+                    tAiSearchMapper.insert(tAiSearch);
+                });
+    }
+
+    @Override
+    public List<TQuestionSearch> getMyChatWithImage() {
+        Long userId = (Long) request.getAttribute("userId");
+        List<TQuestionSearch> tQuestionSearches = tQuestionSearchMapper.selectListByQuery(new QueryWrapper().eq("id", userId));
+        return tQuestionSearches;
+    }
+
+    @Override
+    public List<TAiSearch> getMyChatWithSearch() {
+        Long userId = (Long) request.getAttribute("userId");
+        List<TAiSearch> tAiSearches = tAiSearchMapper.selectListByQuery(new QueryWrapper().eq("id", userId));
+        return tAiSearches;
     }
 }

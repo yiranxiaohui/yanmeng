@@ -1,12 +1,17 @@
 package com.yanmeng.common.domain.dto;
 
 import java.io.Serializable;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Dify流式调用响应.
  */
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class StreamResponse implements Serializable {
 
     /**
