@@ -71,7 +71,7 @@ mybatis-flex:
 chatgpt:
   apiKey: sk-ftzo4RMP98h7ZuQA15C6F94759C54922A8A23f7f151098A7
   mode: gpt-4-turbo-2024-04-09
-  chatEndpoint: https://api.xiaoai.plus/v1/chat/completions
+  chatEndpoint: https://xa.blackbox.red/v1/chat/completions
   maxTokens: 4096
   temperature: 0.6
   maxChatNum: 15
