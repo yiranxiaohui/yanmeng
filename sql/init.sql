@@ -588,6 +588,7 @@ drop table if exists t_session_message;
 create table t_session_message (
     id bigint primary key comment '消息ID',
     session_id bigint comment '会话ID',
+    sender bigint comment '发送人',
     content text comment '消息内容',
     send_time datetime comment '发送时间',
     is_del boolean comment '是否删除'

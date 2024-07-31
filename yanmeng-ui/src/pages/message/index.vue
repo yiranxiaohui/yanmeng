@@ -12,9 +12,9 @@ const toSearch = () => {
     })
 }
 
-const toChat = (sessionId: string) => {
+const toChat = (sessionId: string, oppositeId: string) => {
     uni.navigateTo({
-        url: '/pages/message/chat/index?sessionId='+sessionId
+        url: '/pages/message/chat/index?sessionId='+sessionId+'&oppositeId='+oppositeId
     })
 }
 
@@ -41,7 +41,7 @@ const init = () => {
         </view>
         <view class="body">
             <view class="session" v-for="(item, index) in sessionList">
-                <view class="item" @click="toChat(item.sessionId)">
+                <view class="item" @click="toChat(item.sessionId, item.opposite.id)">
                     <view class="left">
                         <up-avatar :src="item.opposite.avatar"></up-avatar>
                     </view>
@@ -64,17 +64,21 @@ const init = () => {
 page {
     height: 100%;
     width: 100%;
-    background-color: whitesmoke;
 }
 .content {
     height:100%;
+    background-color: whitesmoke;
     .head {
+        width: 94%;
         display: flex;
         height: 10%;
         background-color: white;
         justify-content: flex-end;
         border-radius: 15px;
         margin: 3%;
+        .right {
+            margin: 3%;
+        }
     }
     .body {
         background-color: white;
@@ -83,6 +87,8 @@ page {
         border-radius: 15px;
         margin: 3%;
         width: 94%;
+        display: flex;
+        flex-direction: column;
         .session {
             width: 100%;
             display: flex;

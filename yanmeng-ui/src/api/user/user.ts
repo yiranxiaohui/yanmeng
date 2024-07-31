@@ -1,7 +1,7 @@
 import request from "@/utils/request";
 
-export const getUserInfo = async () => {
-	return await request({
+export const getUserInfo = () => {
+	return request({
 		url: '/user/info',
 		method: 'GET',
 	})

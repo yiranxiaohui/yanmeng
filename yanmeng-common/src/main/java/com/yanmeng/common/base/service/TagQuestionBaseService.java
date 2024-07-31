@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TTagQuestion;
  * 标签题目表 服务层。
  *
  * @author admin
- * @since 2024-07-30
+ * @since 2024-07-31
  */
 public interface TagQuestionBaseService extends IService<TTagQuestion> {
 

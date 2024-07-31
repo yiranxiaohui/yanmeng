@@ -88,11 +88,11 @@ onShow(() => {
 
 <style lang="scss" scoped>
 page {
-	background-color: whitesmoke;
 	height: 100%;
 }
 .body {
 	height: 100%;
+	background-color: whitesmoke;
 	.search {
 		padding: 2%;
 		margin-top: 1%;

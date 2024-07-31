@@ -19,3 +19,35 @@ export const getSessionList = () => {
         method: 'GET',
     })
 }
+
+export const getSessionMessageList = (sessionId: string) => {
+    return request({
+        url: '/chat/message/list',
+        method: 'GET',
+        data: {
+            sessionId: sessionId
+        }
+    })
+}
+
+export const sendChatMessage = (content: string, sessionId: string) => {
+    return request({
+        url: '/chat/message/send',
+        method: 'POST',
+        data: {
+            content: content,
+            sessionId: sessionId
+        }
+    })
+}
+
+export const createSession = (userId: string, oppositeId: string) => {
+    return request({
+        url: '/chat/session/create',
+        method: 'POST',
+        data: {
+            userId: userId,
+            oppositeId: oppositeId,
+        }
+    })
+}

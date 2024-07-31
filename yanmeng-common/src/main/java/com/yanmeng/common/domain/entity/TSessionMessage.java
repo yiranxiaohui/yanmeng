@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 会话消息表 实体类。
  *
  * @author admin
- * @since 2024-07-30
+ * @since 2024-07-31
  */
 @Data
 @Builder
@@ -36,6 +36,11 @@ public class TSessionMessage implements Serializable {
      * 会话ID
      */
     private Long sessionId;
+
+    /**
+     * 发送人
+     */
+    private Long sender;
 
     /**
      * 消息内容
