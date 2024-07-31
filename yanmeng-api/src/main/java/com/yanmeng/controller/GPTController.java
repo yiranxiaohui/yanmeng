@@ -38,7 +38,7 @@ public class GPTController {
         return gptService.clearChat();
     }
 
-    @GetMapping(value = "/search", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @PostMapping(value = "/search", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<StreamResponse> chatWithSearch(@RequestBody Map<String, String> request) {
         return gptService.chatWithSearch(request.get("userInput"));
     }
