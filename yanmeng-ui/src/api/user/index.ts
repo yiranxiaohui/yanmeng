@@ -1,5 +1,14 @@
 import request from "@/utils/request"
 
+export const getUserInfoById = (userId: string) => {
+    return request({
+        url: '/user/info/id',
+        method: 'GET',
+        data: {
+            userId: userId
+        }
+    })
+}
 
 export const searchUser = (keyword : String) => {
     return request({

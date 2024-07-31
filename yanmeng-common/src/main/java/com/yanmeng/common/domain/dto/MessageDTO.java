@@ -25,5 +25,4 @@ public class MessageDTO {
      * 消息内容
      */
     private String content;
-
 }

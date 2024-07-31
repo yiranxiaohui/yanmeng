@@ -2,12 +2,12 @@ package com.yanmeng.controller.chat;
 
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.dto.MessageDTO;
+import com.yanmeng.common.domain.entity.TSessionMessage;
 import com.yanmeng.framework.service.MessageService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/chat/message")
@@ -16,9 +16,15 @@ public class MessageController {
     private final MessageService messageService;
 
     @PostMapping("/send")
-    public Result<String> sendMessage(@RequestBody MessageDTO messageDTO) {
-        messageService.sendMessage(messageDTO);
+    public Result<String> sendMessage(@RequestBody MessageDTO message) {
+        messageService.sendMessage(message);
         return Result.ok("发送成功！");
+    }
+
+    @GetMapping("/list")
+    public Result<List<TSessionMessage>> getMessageList(@RequestParam("sessionId") Long sessionId) {
+        List<TSessionMessage> messageList = messageService.getMessageList(sessionId);
+        return Result.ok("获取成功！", messageList);
     }
 
 }

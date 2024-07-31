@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserSchool;
  * 用户学校表 映射层。
  *
  * @author admin
- * @since 2024-07-30
+ * @since 2024-07-31
  */
 public interface UserSchoolBaseMapper extends BaseMapper<TUserSchool> {
 

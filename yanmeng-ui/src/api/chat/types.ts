@@ -8,6 +8,7 @@ export type Chat = {
 export type Message = {
     sessionId: string,
     content: string,
+    sender: string,
     sendTime: string,
 }
 

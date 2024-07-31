@@ -82,7 +82,6 @@ onShow(() => {
 
 <style scoped lang="scss">
 page{
-    background-color: #ededed;
     height: 100%;
     width: 100%;
 }
@@ -90,6 +89,7 @@ page{
     height: 100%;
     margin-left: 2%;
     margin-right: 2%;
+    background-color: whitesmoke;
     .list{
         border-radius: 15px;
         margin-top: 3%;

@@ -1,8 +1,11 @@
 package com.yanmeng.controller.chat;
 
 import com.yanmeng.common.domain.Result;
+import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.SessionDTO;
 import com.yanmeng.common.domain.entity.TChatSession;
+import com.yanmeng.common.domain.entity.TUserSession;
+import com.yanmeng.framework.domain.dto.UserSessionDTO;
 import com.yanmeng.framework.service.ChatSessionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,8 +27,12 @@ public class SessionController {
     }
 
     @PostMapping("/create")
-    public Result<String> createSession(@RequestBody TChatSession tChatSession) {
-        chatSessionService.chatSession(tChatSession);
-        return Result.ok("创建成功！");
+    public Result<String> createSession(@RequestBody UserSessionDTO userSessionDTO) {
+        Long sessionId = chatSessionService.chatSession(userSessionDTO);
+        if (sessionId != null) {
+            return Result.ok("创建成功！", sessionId.toString());
+        }else {
+            return Result.fail(Status.CREATESESSIONERROR);
+        }
     }
 }
