@@ -127,6 +127,18 @@
 			}
 		},
 		{
+			"path": "pages/search/index",
+			"style": {
+				"navigationBarTitleText": "AI搜索"
+			}
+		},
+		{
+			"path": "pages/search/question",
+			"style": {
+				"navigationBarTitleText": "AI搜题"
+			}
+		},
+		{
 			"path": "pages/my/edit",
 			"style": {
 				"navigationBarTitleText": "修改",
