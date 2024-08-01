@@ -17,6 +17,7 @@ public class MessageController {
 
     @PostMapping("/send")
     public Result<String> sendMessage(@RequestBody MessageDTO message) {
+        if(message.getContent().isEmpty()) return Result.fail("发送失败！");
         messageService.sendMessage(message);
         return Result.ok("发送成功！");
     }

@@ -20,12 +20,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -60,6 +59,7 @@ public class ChatSessionServiceImpl implements ChatSessionService {
                 }
                 sessionDTOList.add(sessionDTO);
             });
+            sessionDTOList.sort(Comparator.comparing(o -> o.getLatestMessage().getSendTime()));
             return sessionDTOList;
         } else {
             throw new GlobalException(Status.GETERROR);
