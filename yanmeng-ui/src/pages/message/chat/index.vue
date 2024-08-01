@@ -21,14 +21,12 @@ onLoad((data) => {
     const res = data as {sessionId: string, oppositeId: string};
     sessionId.value = res.sessionId;
     oppositeId.value = res.oppositeId;
-    // console.log(res);
 })
 
 const init = () => {
     getUserInfoById(oppositeId.value)
         .then((res) => {
             opposite.value = res as User;
-            // console.log(opposite.value);
         })
     getSessionMessageList(sessionId.value)
         .then((res) => {
@@ -38,10 +36,12 @@ const init = () => {
 }
 
 const send = () => {
+    if(input.value == '') return;
     sendChatMessage(
         input.value,
         sessionId.value,
     ).then(() => {
+        input.value = '';
         getSessionMessageList(sessionId.value)
         .then((res) => {
             messageList.value = res as Message[];
@@ -53,43 +53,50 @@ const send = () => {
 <template>
     <view class="content">
         <view class="list">
-            <view class="item" v-for="item in messageList">
-                <view class="left" v-if="item.sender == oppositeId">
-                    <up-avatar class="avatar" :src="opposite.avatar"></up-avatar>
-                    <view class="left-right">
-                        <view class="time">
-                            <up-text :size="10" :text="item.sendTime"></up-text>
-                        </view>
-                        <view class="text">
-                            <up-text :text="item.content"></up-text>            
-                        </view>
-                    </view>
-                </view>
-                <view class="right" v-else>
-                    <view class="right-left">
-                        <view class="time">
-                            <up-text :size="10" align="right" :text="item.sendTime"></up-text>
-                        </view>
-                        <view class="text">
-                            <up-text align="right" :text="item.content"></up-text>
+            <up-list height="100%">
+                <view class="item" v-for="item in messageList">
+                    <view class="left" v-if="item.sender == oppositeId">
+                        <up-avatar class="avatar" :src="opposite.avatar"></up-avatar>
+                        <view class="left-right">
+                            <view class="time">
+                                <up-text :size="10" :text="item.sendTime"></up-text>
+                            </view>
+                            <view class="text">
+                                <view class="back">
+                                    <up-text :text="item.content"></up-text>
+                                </view>
+                            </view>
                         </view>
                     </view>
-                    <up-avatar class="avatar" :src="user.avatar"></up-avatar>
+                    <view class="right" v-else>
+                        <view class="right-left">
+                            <view class="time">
+                                <up-text :size="10" align="right" :text="item.sendTime"></up-text>
+                            </view>
+                            <view class="text">
+                                <view class="back">
+                                    <up-text align="right" :text="item.content"></up-text>
+                                </view>
+                            </view>
+                        </view>
+                        <up-avatar class="avatar" :src="user.avatar"></up-avatar>
+                    </view>
                 </view>
-            </view>
+            </up-list>
         </view>
+    
         <view class="bottom">
             <view class="input">
                 <up-input v-model="input"></up-input>
             </view>
             <view>
-                <up-button type="primary" text="发送" @click="send()"></up-button>
+                <up-button type="primary" text="发送" @click="send()" :disabled="input == ''"></up-button>
             </view>
         </view>
     </view>
 </template>
 
-<style>
+<style lang="scss" scoped>
 page {
     height: 100%;
     width: 100%;
@@ -126,10 +133,14 @@ page {
                         padding-left: 1%;
                     }
                     .text {
-                        align-items: start;
-                        background-color: white;
-                        padding: 3%;
-                        border-radius: 15px;
+                        display: flex;
+                        .back {
+                            width: fit-content;
+                            background-color: white;
+                            padding: 3%;
+                            border-radius: 15px;
+                        }
+                        justify-content: flex-start;
                     }
                 }
                 .avatar {
@@ -137,7 +148,6 @@ page {
                 }
             }
             .right {
-                padding-left: 2%;
                 width: 100%;
                 height: 100%;
                 display: flex;
@@ -154,10 +164,14 @@ page {
                         padding-right: 1%;
                     }
                     .text {
-                        align-items: start;
-                        background-color: white;
-                        padding: 3%;
-                        border-radius: 15px;
+                        display: flex;
+                        .back {
+                            width: fit-content;
+                            background-color: white;
+                            padding: 3%;
+                            border-radius: 15px;
+                        }
+                        justify-content: flex-end;
                     }
                 }
                 .avatar {

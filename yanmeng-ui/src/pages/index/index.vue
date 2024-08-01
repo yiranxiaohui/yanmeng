@@ -91,8 +91,10 @@ page {
 	height: 100%;
 }
 .body {
-	height: 100%;
+	// height: 100%;
 	background-color: whitesmoke;
+	display: flex;
+	flex-direction: column;
 	.search {
 		padding: 2%;
 		margin-top: 1%;

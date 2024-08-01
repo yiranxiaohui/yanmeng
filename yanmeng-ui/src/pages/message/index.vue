@@ -26,7 +26,6 @@ const init = () => {
     getSessionList()
         .then((res) => {
             sessionList.value = res as Session[];
-            console.log(sessionList.value)
         })
 }
 
@@ -40,21 +39,23 @@ const init = () => {
             </view>
         </view>
         <view class="body">
-            <view class="session" v-for="(item, index) in sessionList">
-                <view class="item" @click="toChat(item.sessionId, item.opposite.id)">
-                    <view class="left">
-                        <up-avatar :src="item.opposite.avatar"></up-avatar>
+            <up-list height="100%">
+                <view class="session" v-for="(item, index) in sessionList">
+                    <view class="item" @click="toChat(item.sessionId, item.opposite.id)">
+                        <view class="left">
+                            <up-avatar :src="item.opposite.avatar"></up-avatar>
+                        </view>
+                        <view class="center">
+                            <up-text :text="item.opposite.nickname" :bold="true"></up-text>
+                            <up-text :text="item.latestMessage.content"></up-text>
+                        </view>
+                        <view class="right">
+                            <up-text :text="item.latestMessage.sendTime"></up-text>
+                        </view>
                     </view>
-                    <view class="center">
-                        <up-text :text="item.opposite.nickname" :bold="true"></up-text>
-                        <up-text :text="item.latestMessage.content"></up-text>
-                    </view>
-                    <view class="right">
-                        <up-text :text="item.latestMessage.sendTime"></up-text>
-                    </view>
+                    <up-line></up-line>
                 </view>
-                <up-line></up-line>
-            </view>
+            </up-list>
         </view>
     </view>
 
@@ -68,6 +69,8 @@ page {
 .content {
     height:100%;
     background-color: whitesmoke;
+    display: flex;
+    flex-direction: column;
     .head {
         width: 94%;
         display: flex;

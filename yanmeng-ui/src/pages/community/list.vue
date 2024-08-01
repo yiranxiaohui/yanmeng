@@ -86,10 +86,10 @@ page{
     width: 100%;
 }
 .body{
-    height: 100%;
-    margin-left: 2%;
-    margin-right: 2%;
     background-color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    padding: 3%;
     .list{
         border-radius: 15px;
         margin-top: 3%;
@@ -128,7 +128,7 @@ page{
         flex-direction: column;
         justify-content: center;
         margin-top: 3%;
-        background-color: #fafafb;
+        background-color: white;
         width: 100%;
         height: 100px;
         .button {

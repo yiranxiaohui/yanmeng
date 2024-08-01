@@ -25,7 +25,6 @@ const toChat = (id : string) => {
     createSession(user.userId, id)
         .then((res) => {
             const sessionId = res;
-            // console.log(sessionId, id);
             uni.navigateTo({
                 url: '/pages/message/chat/index?sessionId='+sessionId+'&oppositeId='+id
             })
