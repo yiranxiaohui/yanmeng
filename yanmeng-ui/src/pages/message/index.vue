@@ -86,7 +86,7 @@ page {
     .body {
         background-color: white;
         display: flex;
-        height: 70%;
+        height: 80%;
         border-radius: 15px;
         margin: 3%;
         width: 94%;

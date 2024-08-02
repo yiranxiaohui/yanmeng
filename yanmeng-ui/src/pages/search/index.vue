@@ -29,27 +29,29 @@ async function handleInputSubmit() {
 			inputHistory.value = input.value;
 			input.value = '';
 		    const reader = response.body?.getReader();
-		    while (true) {
-		        const { value, done } = await reader.read();
-		        if (done) {
-					writing.value = false;
-					ending.value = true;
-					break;
-		        } else {
-					const chunk = new TextDecoder().decode(value);
-					const lines = chunk.split('\n');
-					lines.forEach(line => {
-					    if (line.startsWith('data:')) {
-					        const content = line.slice(5).trim();
-					        output.value += content;
-							if (output.value.trim()) {
-								loading.value = false;
-								writing.value = true;
+			if(reader != undefined) {
+				while (true) {
+					const { value, done } = await reader.read();
+					if (done) {
+						writing.value = false;
+						ending.value = true;
+						break;
+					} else {
+						const chunk = new TextDecoder().decode(value);
+						const lines = chunk.split('\n');
+						lines.forEach(line => {
+							if (line.startsWith('data:')) {
+								const content = line.slice(5).trim();
+								output.value += content;
+								if (output.value.trim()) {
+									loading.value = false;
+									writing.value = true;
+								}
 							}
-					    }
-					});
-		        }
-		      }
+						});
+					}
+		      	}
+			}
 		})
 		.catch((error) => {
 			console.error('Error:', error);
