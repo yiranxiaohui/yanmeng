@@ -1,0 +1,6 @@
+pandas
+surprise
+mysql-connector-python
+
+# scikit-surprise
+# pyproject.toml-based
