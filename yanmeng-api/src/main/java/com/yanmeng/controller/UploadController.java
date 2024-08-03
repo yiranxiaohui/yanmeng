@@ -9,6 +9,7 @@ import com.yanmeng.framework.service.UploadService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -21,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/upload")
 @Tag(name = "上传接口")
 @RequiredArgsConstructor
+@Slf4j
 public class UploadController {
     private final UploadService uploadService;
     private final MinioUtils minioUtils;
@@ -50,5 +52,10 @@ public class UploadController {
         String url = minioUtils.getPresignedObjectUrl(minioConfig.getBucketName(), "avatar/45714692509696.jpg");
         return Result.ok(Status.SUCCESS, url);
     }
-
+    @PostMapping("/image")
+    public Result<String> uploadFileByOSS(@RequestParam("image") MultipartFile file) {
+        log.info("文件上传:{}", file);
+        String url = uploadService.uploadFileByOSS(file);
+        return Result.ok(Status.UPLOADSUCCESS.getMsg(), url);
+    }
 }

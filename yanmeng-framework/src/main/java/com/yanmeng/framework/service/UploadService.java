@@ -13,4 +13,6 @@ public interface UploadService {
     void uploadAvatarByBase64(String avatar);
 
     void uploadAvatar(MultipartFile avatar);
+
+    String uploadFileByOSS(MultipartFile file);
 }

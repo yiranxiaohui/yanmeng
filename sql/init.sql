@@ -612,3 +612,5 @@ create table t_ai_search
     answer       varchar(4096) null,
     create_time  timestamp     null comment '创建时间'
 )comment 'ai搜索记录';
+INSERT INTO t_perm (perm_name, path, level, status, del_flag, create_time, create_by, remark) VALUES ('upload:image', '/upload/image', 2, '0', '0', null, 1001, '小辉创建的');
+INSERT INTO t_role_perm (role_id, perm_id) VALUES (2, 60);
