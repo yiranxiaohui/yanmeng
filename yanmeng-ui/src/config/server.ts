@@ -1,8 +1,8 @@
 // export const Server = 'http://127.0.0.1:16888'
 // export const ip = '127.0.0.1:16888'
 
-// export const Server = 'http://120.25.125.227:16888'
-// export const ip = '120.25.125.227:16888'
+export const Server = 'http://120.25.125.227:16888'
+export const ip = '120.25.125.227:16888'
 
-export const ip = '172.18.10.97:16888'
-export const Server = 'http://172.18.10.97:16888'
+// export const ip = '172.18.10.97:16888'
+// export const Server = 'http://172.18.10.97:16888'

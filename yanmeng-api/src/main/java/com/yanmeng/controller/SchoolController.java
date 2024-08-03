@@ -55,12 +55,12 @@ public class SchoolController {
      * @param schoolName, specialName
      * @return
      */
-    @GetMapping("/predict")
-    public Result<Reply> predictedScore(@RequestParam("schoolName") String schoolName, @RequestParam("specialName") String specialName){
-        Reply reply = schoolService.predictedScore(schoolName,specialName);
-        if(reply == null) return Result.fail(Status.APIERROR);
-        return Result.ok(Status.SUCCESS, reply);
-    }
+//    @GetMapping("/predict")
+//    public Result<Reply> predictedScore(@RequestParam("schoolName") String schoolName, @RequestParam("specialName") String specialName){
+//        Reply reply = schoolService.predictedScore(schoolName,specialName);
+//        if(reply == null) return Result.fail(Status.APIERROR);
+//        return Result.ok(Status.SUCCESS, reply);
+//    }
 
     @GetMapping("/badge")
     public Result<String> getSchoolBadge(@RequestParam("schoolName") String schoolName){
