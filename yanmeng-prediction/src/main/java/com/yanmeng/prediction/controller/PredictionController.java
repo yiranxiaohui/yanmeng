@@ -8,7 +8,7 @@ import com.yanmeng.prediction.domain.PredictResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.PathResource;
+import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.util.ResourceUtils;
@@ -18,20 +18,20 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.net.URL;
 
 @RestController
 @Slf4j
 @RequestMapping("/school")
 @RequiredArgsConstructor
 public class PredictionController {
+    private final ResourceLoader resourceLoader;
 
     @GetMapping("/predict")
     public Result<PredictResult> callPythonScript(@RequestParam("schoolName") String schoolName, @RequestParam("specialName") String specialName) {
         StringBuilder response = new StringBuilder();
         try {
-            File py = ResourceUtils.getFile("classpath:predict.py");
-            File json = ResourceUtils.getFile("classpath:school_data.json");
-            ProcessBuilder builder = new ProcessBuilder("python", py.getPath(), json.getPath(), schoolName, specialName);
+            ProcessBuilder builder = new ProcessBuilder("python", "predict.py", "school_data.json", schoolName, specialName);
             builder.redirectErrorStream(true);
             Process process = builder.start();
 
@@ -49,5 +49,6 @@ public class PredictionController {
         }
         PredictResult predictResult = JSON.parseObject(response.toString(), PredictResult.class);
         return Result.ok("获取成功！", predictResult);
+//        return Result.ok();
     }
 }

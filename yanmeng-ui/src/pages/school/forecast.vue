@@ -6,25 +6,27 @@ import { ref } from 'vue';
 
 const schoolName = ref('')
 const majorName = ref('')
-const data = ref({
-    name: '湖南大学',
-    badge: '',
-    major: '软件工程',
-    score: 0,
-    isShow: false
-})
+
+type School = {
+    name: string,
+    badge: string,
+    major: string,
+    score: number,
+    isShow: boolean
+}
+
+const data = ref({} as School)
 const init = () => {
     
 }
 
 const search = () => {
-    data.value.name = schoolName.value;
-    data.value.major = majorName.value;
     predictedScore(schoolName.value, majorName.value)
         .then((res) => {
             let r = res as Score;
             data.value.score = r.total;
-            // data.value.score = 348.89;
+            data.value.name = schoolName.value;
+            data.value.major = majorName.value;
             getSchoolBadge(schoolName.value)
                 .then((res) => {
                     data.value.badge = res as string;
