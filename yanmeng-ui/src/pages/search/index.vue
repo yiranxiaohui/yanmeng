@@ -1,61 +1,83 @@
 <script setup lang="ts">
-import { Server } from '@/config/server';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import { onEvent } from '@/utils/eventBus';
+import history from './history.vue';
+import { sendSearchMessage,getSearchMessage } from '@/api/ai';
+import { onLoad } from '@dcloudio/uni-app';
 
 const input = ref('');
 const inputHistory = ref('');
 const output = ref('');
+const historyList = ref([]);
+const createTime = ref('');
 const loading = ref(false);
 const writing = ref(false);
 const ending = ref(false);
+const show = ref(false);
 const iconSrc = computed(() => {
     return input.value.trim() ? '/static/search/send-active.png' : '/static/search/send.png';
 });
 
+onLoad(async () => {
+  await getHistoryList();
+});
+
+watch(show, async (newVal) => {
+    if (newVal) {
+		await getHistoryList();
+	}
+});
+
+async function getHistoryList() {
+	const res = await getSearchMessage();
+	historyList.value = res.filter((item: any) => item.answer && item.question).reverse();;
+}
+
 async function handleInputSubmit() {
-	output.value = '';
-	loading.value = true;
+    output.value = '';
+    ending.value = false;
+    loading.value = true;
+	createTime.value = '';
+	inputHistory.value = input.value;
     if (input.value.trim()) {
-		fetch(Server+'/ai/search', {
-		    method: 'POST',
-		    headers: {
-		      'Content-Type': 'application/json',
-		    },
-		    body: JSON.stringify({
-		      userInput: input.value,
-		    }),
-		})
-		.then(async (response) => {
-			inputHistory.value = input.value;
-			input.value = '';
-		    const reader = response.body?.getReader();
-			if(reader != undefined) {
-				while (true) {
-					const { value, done } = await reader.read();
-					if (done) {
-						writing.value = false;
-						ending.value = true;
-						break;
-					} else {
-						const chunk = new TextDecoder().decode(value);
-						const lines = chunk.split('\n');
-						lines.forEach(line => {
-							if (line.startsWith('data:')) {
-								const content = line.slice(5).trim();
-								output.value += content;
-								if (output.value.trim()) {
-									loading.value = false;
-									writing.value = true;
-								}
-							}
-						});
-					}
-		      	}
-			}
-		})
-		.catch((error) => {
-			console.error('Error:', error);
-		})
+        try {
+			// input.value = '';
+            const reader = await sendSearchMessage(inputHistory.value);
+            if (reader) {
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) {
+                        writing.value = false;
+                        if (output.value.trim()) {
+                            ending.value = true;
+                        }
+                        break;
+                    } else {
+                        const chunk = new TextDecoder().decode(value);
+                        let lines = chunk.split('\n');
+						let skipNextLine = false;
+						for (let i = 0; i < lines.length; i++) {
+						    if (skipNextLine) {
+						        skipNextLine = false;
+						        continue;
+						    }
+						    if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
+						        output.value += lines[i].slice(5) + '  \n';
+						        skipNextLine = true;
+						    } else {
+						        output.value += lines[i].replace('data:', '');
+						    }
+						}
+						if (output.value) {
+						    loading.value = false;
+						    writing.value = true;
+						}
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
     }
 }
 
@@ -63,6 +85,39 @@ function onIconClick() {
     if (input.value.trim()) {
         handleInputSubmit();
     }
+}
+
+function open() {  
+	show.value = true;
+}  
+  
+function close() {
+	show.value = false;
+}
+
+onMounted(() => {
+    onEvent('messageClicked', handleItemClicked);
+});
+
+const formatDate = (dateString: string) => {
+    const options: Intl.DateTimeFormatOptions = {
+        year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+	    hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    };
+    return new Date(dateString).toLocaleDateString('zh-CN', options);
+};
+
+function handleItemClicked(item: any) {
+	show.value = false;
+	ending.value = true;
+	input.value = item.question;
+	inputHistory.value = item.question;
+	createTime.value = item.createTime;
+	output.value = item.answer;
 }
 </script>
 
@@ -95,13 +150,22 @@ function onIconClick() {
 			</div>
 			<div v-if="loading" class="state">正在努力为您搜索中...</div>
 			<div v-if="writing" class="state">回答中...</div>
-			<div v-if="ending" class="state">已完成</div>
+			<div v-if="ending && !createTime" class="state">已完成</div>
+			<div v-if="ending && createTime" class="state">创建时间：{{ formatDate(createTime) }}</div>
 			<div v-show="writing||ending" class="response">
 				<up-text :text="inputHistory"></up-text>
 				<up-divider :dot="true" lineColor="#409eff"></up-divider>
 				<ua-markdown :source="output" />
 			</div>
 		</div>
+		<div class="history">
+			<button @click="open">
+				<span>历史记录</span>
+			</button>
+		</div>
+		<up-popup :show="show" mode="right" @close="close" @open="open" closeable>
+			<history :historyList="historyList" />
+		</up-popup>
     </view>
 </template>
 
@@ -110,7 +174,7 @@ function onIconClick() {
 .content {
     position: relative;
     width: 100%;
-    height: 800px;
+    height: calc(100vh - 44px + env(safe-area-inset-top));
     background-image: url('@/static/search/background.png');
     background-size: 140% 110%;
     // background-position: center;
@@ -118,7 +182,6 @@ function onIconClick() {
     flex-direction: column;
     padding: 2%;
     box-sizing: border-box;
-
     .title {
         padding: 3%;
         font-size: 20px;
@@ -126,7 +189,6 @@ function onIconClick() {
         color: #A3A3A3;
         // text-align: center;
     }
-	
 	.userRequest {
 		background-color: #fff;
 		border: 1px solid #ddd;
@@ -147,7 +209,6 @@ function onIconClick() {
 			width: 100%;
 		}
 	}
-
 	.response {
 		background-color: #fff;
 		margin: 3%;
@@ -159,7 +220,6 @@ function onIconClick() {
 		box-shadow: 0 0 20px rgba(0,0,0,0.1);
 		border-radius: 10px;
 	}
-	
 	.state {
 		text-align: center;
 		color: #409eff;
@@ -176,34 +236,51 @@ function onIconClick() {
 	 justify-content: center;
 	 gap: var(--gap);
 	}
-	
 	.load span {
 	 background: var(--clr);
 	 width: 6px;
 	 height: var(--height);
 	 animation: grow 1s ease-in-out infinite;
 	}
-	
 	.load span:nth-child(2) {
 	 animation: grow 1s ease-in-out 0.15s infinite;
 	}
-	
 	.load span:nth-child(3) {
 	 animation: grow 1s ease-in-out 0.3s infinite;
 	}
-	
 	.load span:nth-child(4) {
 	 animation: grow 1s ease-in-out 0.475s infinite;
 	}
-	
 	@keyframes grow {
 	 0%,100% {
 	  transform: scaleY(1);
 	 }
-	
 	 50% {
 	  transform: scaleY(1.8);
 	 }
+	}
+	.history  {
+		position: fixed;
+		top: 10%;
+		right: -2%;
+		display: flex;
+		button {
+			height: 12vh;
+			width: 4vh;
+			background-color: #409eff;
+			color: white;
+			border: none;
+			border-radius: 10px;
+			padding: 5px 10px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			span {
+				font-size: 15px;
+				writing-mode: vertical-rl;
+				margin-right: 5px;
+			}
+		}
 	}
 }
 </style>
