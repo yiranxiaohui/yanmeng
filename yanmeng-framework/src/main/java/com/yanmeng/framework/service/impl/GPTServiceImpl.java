@@ -181,7 +181,7 @@ public class GPTServiceImpl implements GPTService {
 
         String paramMapString = new org.json.JSONObject(paramMap).toString();
         // 打印请求 JSON 以进行调试
-        log.info("Request JSON: {}", paramMapString);
+//        log.info("Request JSON: {}", paramMapString);
 
         StringBuilder answer = new StringBuilder();
 
@@ -199,7 +199,7 @@ public class GPTServiceImpl implements GPTService {
                         try {
                             JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
                             String content = jo.getString("content");
-                            log.info(content);
+//                            log.info(content);
                             if (content != null) {
                                 answer.append(content);
                                  //拼接字符串
@@ -260,7 +260,7 @@ public class GPTServiceImpl implements GPTService {
                 .map(s -> {
                         try {
                             // 记录原始响应内容
-                            log.info("Received response: {}", s);
+//                            log.info("Received response: {}", s);
 
                             // 配置ObjectMapper忽略未知属性
                             ObjectMapper mapper = new ObjectMapper();
