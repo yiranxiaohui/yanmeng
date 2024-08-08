@@ -120,7 +120,7 @@ page{
 .seat{
     display: flex;
     flex-direction: column;
-    background-color: rgb(239, 239, 239);
+    background-color: #f8f8f8;;
     height: 80%;
     width: 100%;
 }

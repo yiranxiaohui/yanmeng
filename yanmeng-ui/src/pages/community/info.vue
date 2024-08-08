@@ -48,7 +48,8 @@ const likeArticle = () => {
                         <view class="a-head"  >
                             <view class="info">
                                 <up-text :text="userArticle.user.nickname"></up-text>
-                                <up-text :text="userArticle.article.createTime" size="10"></up-text>
+                                <!-- <up-text :text="userArticle.article.createTime" size="10"></up-text> -->
+								<uni-dateformat :date="userArticle.article.createTime" style="font-size: 10px;"></uni-dateformat>
                             </view>
                             <y-follow style="width: 20%;"></y-follow>
                         </view>

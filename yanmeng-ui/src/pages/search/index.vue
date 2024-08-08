@@ -49,38 +49,71 @@ async function handleInputSubmit() {
 	inputHistory.value = input.value;
 	if (input.value.trim()) {
 		try {
-			const reader = await sendSearchMessage(inputHistory.value);
-			if (reader) {
-				while (true) {
-					const { value, done } = await reader.read();
-					if (done) {
-						writing.value = false;
-						if (output.value.trim()) {
-							ending.value = true;
-						}
-						break;
-					} else {
-						const chunk = new TextDecoder().decode(value);
-						let lines = chunk.split('\n');
-						let skipNextLine = false;
-						for (let i = 0; i < lines.length; i++) {
-							if (skipNextLine) {
-								skipNextLine = false;
-								continue;
-							}
-							if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
-								output.value += lines[i].slice(5) + '  \n';
-								skipNextLine = true;
-							} else {
-								output.value += lines[i].replace('data:', '');
-							}
-						}
-						if (output.value) {
-							loading.value = false;
-							writing.value = true;
-						}
-					}
-				}
+			// const reader = await sendSearchMessage(inputHistory.value);
+			// if (reader) {
+			// 	while (true) {
+			// 		const { value, done } = await reader.read();
+			// 		if (done) {
+			// 			writing.value = false;
+			// 			if (output.value.trim()) {
+			// 				ending.value = true;
+			// 			}
+			// 			break;
+			// 		} else {
+			// 			const chunk = new TextDecoder().decode(value);
+			// 			let lines = chunk.split('\n');
+			// 			let skipNextLine = false;
+			// 			for (let i = 0; i < lines.length; i++) {
+			// 				if (skipNextLine) {
+			// 					skipNextLine = false;
+			// 					continue;
+			// 				}
+			// 				if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
+			// 					output.value += lines[i].slice(5) + '  \n';
+			// 					skipNextLine = true;
+			// 				} else {
+			// 					output.value += lines[i].replace('data:', '');
+			// 				}
+			// 			}
+			// 			if (output.value) {
+			// 				loading.value = false;
+			// 				writing.value = true;
+			// 			}
+			// 		}
+			// 	}
+			// }
+			const res = await sendSearchMessage(input.value);
+			if (res) {
+			    let lines = res.split('\n');
+			    let skipNextLine = false;
+				
+			    const processLine = (i: number) => {
+			        if (i >= lines.length) {
+			            writing.value = false;
+			            if (output.value.trim()) {
+			                ending.value = true;
+			            }
+			            return;
+			        }
+			        if (skipNextLine) {
+			            skipNextLine = false;
+			            setTimeout(() => processLine(i + 1), 100);
+			            return;
+			        }
+			        if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
+			            output.value += lines[i].slice(5) + '  \n';
+			            skipNextLine = true;
+			        } else {
+			            output.value += lines[i].replace('data:', '');
+			        }
+			
+			        if (output.value) {
+			            loading.value = false;
+			            writing.value = true;
+			        }
+			        setTimeout(() => processLine(i + 1), 10);
+			    };
+			    processLine(0);
 			}
 		} catch (error) {
 			console.error('Error:', error);
@@ -136,7 +169,7 @@ function handleItemClicked(item: any) {
 
 <template>
 	<view class="content">
-		<div class="title">
+		<div class="slogan">
 			消除繁琐 直达结果
 		</div>
 		<div class="userRequest">
@@ -182,18 +215,18 @@ function handleItemClicked(item: any) {
 	height: calc(100vh - 44px + env(safe-area-inset-top));
 	background-image: url('@/static/search/background.png');
 	background-size: 140% 110%;
-	// background-position: center;
+	background-attachment: fixed;
 	display: flex;
 	flex-direction: column;
 	padding: 2%;
 	box-sizing: border-box;
 
-	.title {
+	.slogan {
+		margin: 2% 0;
 		padding: 3%;
 		font-size: 20px;
 		font-weight: bold;
 		color: #A3A3A3;
-		// text-align: center;
 	}
 
 	.userRequest {

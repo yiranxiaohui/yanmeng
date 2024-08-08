@@ -50,7 +50,8 @@ const init = () => {
                             <up-text :text="item.latestMessage.content"></up-text>
                         </view>
                         <view class="right">
-                            <up-text :text="item.latestMessage.sendTime"></up-text>
+                            <!-- <up-text :text="item.latestMessage.sendTime"></up-text> -->
+							<uni-dateformat :date="item.latestMessage.sendTime"></uni-dateformat>
                         </view>
                     </view>
                     <up-line></up-line>

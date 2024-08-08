@@ -49,7 +49,7 @@ const navTo = (stId : number) => {
                         </u-row>
                     </u-col>
                     <u-col span="3" justify="center">
-                        <u-button type="primary" class="button" text="选座" @click="navTo(item.stId)"></u-button>
+                        <u-button type="primary" class="button" plain text="选座" @click="navTo(item.stId)"></u-button>
                     </u-col>
                 </up-row>
             </view>
@@ -58,11 +58,16 @@ const navTo = (stId : number) => {
 </template>
 
 <style lang="scss" scoped>
+page{
+	height: 100%;
+}
+
 .box-2{
     width: 100px;
 }
 .box-1{
-    border: #ededed solid 2px;
+	background-color: white;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 350px;
     height: 100px;
     border-radius: 10px; 

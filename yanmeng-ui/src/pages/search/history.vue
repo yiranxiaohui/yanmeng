@@ -15,19 +15,6 @@ function onCellClick(item: any) {
 	}
 }
 
-//格式化时间
-const formatDate = (dateString: string) => {
-	const options: Intl.DateTimeFormatOptions = {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-		hour: '2-digit',
-		minute: '2-digit',
-		second: '2-digit'
-	};
-	return new Date(dateString).toLocaleDateString('zh-CN', options);
-};
-
 //滚动到底部
 function scrollToLower() {
 	uni.showToast({
@@ -40,7 +27,7 @@ function scrollToLower() {
 <template>
 	<div>
 		<div class="title">AI搜题历史记录</div>
-		<div class="course">
+		<div class="historyList">
 			<up-list @scrolltolower="scrollToLower">
 				<up-list-item v-for="(item, index) in historyList" :key="index">
 					<up-cell @click="onCellClick(item)">
@@ -50,10 +37,11 @@ function scrollToLower() {
 						</template>
 						<template #title>
 							<up-text :text="item.question" size="15"></up-text>
-							<up-text :text="formatDate(item.createTime)" size="15"></up-text>
+							<uni-dateformat :date="item.createTime"></uni-dateformat>
 						</template>
 					</up-cell>
 				</up-list-item>
+				<up-list-item :key="'spacer'" style="height: 50px;"></up-list-item>
 			</up-list>
 		</div>
 	</div>
@@ -63,8 +51,10 @@ function scrollToLower() {
 .title {
 	margin: 2% 0;
 	padding: 3%;
+	text-align: center;
+}
+.historyList {
 	min-width: 35vh;
 	max-width: 40vh;
-	text-align: center;
 }
 </style>

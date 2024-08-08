@@ -89,38 +89,71 @@ async function handleImageSubmit() {
 //发送搜索请求
 async function handleInputSubmit() {
 	try {
-		const reader = await sendSearchImage(input.value);
-		if (reader) {
-			while (true) {
-				const { value, done } = await reader.read();
-				if (done) {
-					writing.value = false;
-					if (output.value.trim()) {
-						ending.value = true;
-					}
-					break;
-				} else {
-					const chunk = new TextDecoder().decode(value);
-					let lines = chunk.split('\n');
-					let skipNextLine = false;
-					for (let i = 0; i < lines.length; i++) {
-						if (skipNextLine) {
-							skipNextLine = false;
-							continue;
-						}
-						if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
-							output.value += lines[i].slice(5) + '  \n';
-							skipNextLine = true;
-						} else {
-							output.value += lines[i].replace('data:', '');
-						}
-					}
-					if (output.value) {
-						loading.value = false;
-						writing.value = true;
-					}
-				}
-			}
+		// const reader = await sendSearchImage(input.value);
+		// if (reader) {
+		// 	while (true) {
+		// 		const { value, done } = await reader.read();
+		// 		if (done) {
+		// 			writing.value = false;
+		// 			if (output.value.trim()) {
+		// 				ending.value = true;
+		// 			}
+		// 			break;
+		// 		} else {
+		// 			const chunk = new TextDecoder().decode(value);
+		// 			let lines = chunk.split('\n');
+		// 			let skipNextLine = false;
+		// 			for (let i = 0; i < lines.length; i++) {
+		// 				if (skipNextLine) {
+		// 					skipNextLine = false;
+		// 					continue;
+		// 				}
+		// 				if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
+		// 					output.value += lines[i].slice(5) + '  \n';
+		// 					skipNextLine = true;
+		// 				} else {
+		// 					output.value += lines[i].replace('data:', '');
+		// 				}
+		// 			}
+		// 			if (output.value) {
+		// 				loading.value = false;
+		// 				writing.value = true;
+		// 			}
+		// 		}
+		// 	}
+		// }
+		const res = await sendSearchImage(input.value);
+		if (res) {
+		    let lines = res.split('\n');
+		    let skipNextLine = false;
+			
+		    const processLine = (i: number) => {
+		        if (i >= lines.length) {
+		            writing.value = false;
+		            if (output.value.trim()) {
+		                ending.value = true;
+		            }
+		            return;
+		        }
+		        if (skipNextLine) {
+		            skipNextLine = false;
+		            setTimeout(() => processLine(i + 1), 100);
+		            return;
+		        }
+		        if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
+		            output.value += lines[i].slice(5) + '  \n';
+		            skipNextLine = true;
+		        } else {
+		            output.value += lines[i].replace('data:', '');
+		        }
+		
+		        if (output.value) {
+		            loading.value = false;
+		            writing.value = true;
+		        }
+		        setTimeout(() => processLine(i + 1), 10);
+		    };
+		    processLine(0);
 		}
 	} catch (error) {
 		console.error('Error:', error);
@@ -219,6 +252,7 @@ function handleItemClicked(item: any) {
 	height: calc(100vh - 44px + env(safe-area-inset-top));
 	background-image: url('@/static/search/background.png');
 	background-size: 140% 110%;
+	background-attachment: fixed;
 	display: flex;
 	flex-direction: column;
 	padding: 2%;

@@ -59,7 +59,8 @@ const send = () => {
                         <up-avatar class="avatar" :src="opposite.avatar"></up-avatar>
                         <view class="left-right">
                             <view class="time">
-                                <up-text :size="10" :text="item.sendTime"></up-text>
+                                <!-- <up-text :size="10" :text="item.sendTime"></up-text> -->
+								<uni-dateformat :date="item.sendTime" style="font-size: 10px;"></uni-dateformat>
                             </view>
                             <view class="text">
                                 <view class="back">
@@ -71,7 +72,8 @@ const send = () => {
                     <view class="right" v-else>
                         <view class="right-left">
                             <view class="time">
-                                <up-text :size="10" align="right" :text="item.sendTime"></up-text>
+                                <!-- <up-text :size="10" align="right" :text="item.sendTime"></up-text> -->
+								<uni-dateformat :date="item.sendTime" style="font-size: 10px;text-align: right;"></uni-dateformat>
                             </view>
                             <view class="text">
                                 <view class="back">

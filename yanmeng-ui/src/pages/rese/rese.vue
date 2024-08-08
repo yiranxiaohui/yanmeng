@@ -7,10 +7,10 @@ import { getLatelyReservation } from "@/api/rese/rese";
 const nowRese = ref({});
 const reseData = ref([] as Rese[]);
 const baseList = ref([
-	{ url: '/pages/rese/list/list', name: 'photo', title: '预约选座' },
-	{ url: '/pages/rese/rese', name: 'lock', title: '快速选座' },
-	{ url: '/pages/rese/rese', name: 'bookmark', title: '预约记录' },
-	{ url: '/pages/rese/rese', name: 'star', title: '规则说明' },
+	{ url: '/pages/rese/list/list', iconSrc: '/static/rese/reservation_seat.png', title: '预约选座' },
+	{ url: '/pages/rese/rese', iconSrc: '/static/rese/quick_seat.png', title: '快速选座' },
+	{ url: '/pages/rese/rese', iconSrc: '/static/rese/reservation_record.png', title: '预约记录' },
+	{ url: '/pages/rese/rese', iconSrc: '/static/rese/rules_description.png', title: '规则说明' },
 ])
 const click = (index: number) => {
     uni.navigateTo({
@@ -27,20 +27,19 @@ onShow(() => {
 
 <template>
     <view>
-        <view class="u-flex u-flex-y-center u-flex-around">
+        <view class="u-flex u-flex-y-center u-flex-around box-0">
             <u-grid :border="false" @click="click" col="4" align="center">
                 <u-grid-item v-for="(baseListItem,baseListIndex) in baseList"
-                    :key="baseListIndex" :customStyle="{width:150+'rpx',height:200+'rpx'}">
+                    :key="baseListIndex" :customStyle="{width:150+'rpx',height:200+'rpx',margin:10+'rpx'}">
                     <u-icon class="grid-icon"
-                        :name="baseListItem.name" :size="22"></u-icon>
+                        :name="baseListItem.iconSrc" :size="50"></u-icon>
                     <text class="grid-text">{{baseListItem.title}}</text>
                 </u-grid-item>
             </u-grid>
         </view>
-        <u-divider lineColor="#333"></u-divider>
         <u-row justify="center" >
             <view class="box-1">
-                <text class="u-flex u-m-t-10 u-m-l-10">当前预约</text>
+                <up-text class="u-flex u-m-t-10 u-m-l-10" text="当前预约" color="#fff" size="18"></up-text>
                 <view>
                     <u-row justify="center" class="u-flex-x">
                         <u-col justify="center" span="5">
@@ -69,7 +68,7 @@ onShow(() => {
                     </u-col>
                     <u-col span="2"></u-col>
                     <u-col justify="end" span="3">
-                        <u-button type="primary" text="再次预约"></u-button>
+                        <u-button type="primary" plain shape="circle" text="再次预约"></u-button>
                     </u-col>
                 </u-row>
             </view>
@@ -78,18 +77,28 @@ onShow(() => {
 </template>
 
 <style lang="scss" scoped>
-// page{
-// 	background-color: #ededed;
-// }
+page {
+	height: 100%;
+}
+.box-0 {
+    background-color: #fff;
+	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
 .box-1{
     background-color: rgb(201, 201, 201);
-    width: 350px;
+	border-radius: 5px;
+	margin-top: 20px;
+	padding: 2%;
+    width: 90%;
     height: 100px;
 }
 
 .box-2{
     border: #ededed solid 1px;;
-    // background-color: white;
+    background-color: white;
+	border-radius: 5px;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	margin: 10px auto;
     width: 350px;
     height: 100px;
 }
