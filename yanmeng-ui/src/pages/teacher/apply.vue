@@ -44,8 +44,8 @@ const init = () => {
                         <up-avatar class="avatar" :src="authInfo.avatar"></up-avatar>
                     </view>
                     <view class="row">
-                        <up-avatar class="avatar" src="http://yanmeng.huinao.top:19000/yanmeng/avatar/teacher.png"></up-avatar>
-                        <up-text class="text" :text="item.reply"></up-text>
+                        <up-avatar class="avatar" src="http://120.25.125.227:19000/yanmeng/avatar/teacher.png"></up-avatar>
+                        <ua-markdown :source="item.reply" class="text" />
                     </view>
                 </up-list-item>
             </up-list>

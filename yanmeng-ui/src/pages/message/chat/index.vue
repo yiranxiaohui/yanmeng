@@ -73,7 +73,7 @@ const send = () => {
                         <view class="right-left">
                             <view class="time">
                                 <!-- <up-text :size="10" align="right" :text="item.sendTime"></up-text> -->
-								<uni-dateformat :date="item.sendTime" style="font-size: 10px;text-align: right;"></uni-dateformat>
+								                <uni-dateformat :date="item.sendTime" style="font-size: 10px;margin-left: auto;"></uni-dateformat>
                             </view>
                             <view class="text">
                                 <view class="back">

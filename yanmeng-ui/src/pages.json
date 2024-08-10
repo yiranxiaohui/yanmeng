@@ -65,7 +65,7 @@
 		{
 			"path": "pages/teacher/apply",
 			"style": {
-				"navigationBarTitleText": "助教推荐"
+				"navigationBarTitleText": "AI择校"
 			}
 		},
 		{

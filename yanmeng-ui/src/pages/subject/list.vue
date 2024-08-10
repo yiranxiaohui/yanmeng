@@ -67,16 +67,15 @@ const toExec = (i : Subject) => {
     .item {
         padding: 3%;
         margin-top: 3%;
-        background-color: rgba(13, 212, 185, 0.63);
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         border-radius: 10px;
         .row {
             display: flex;
         }
         .row2 {
-            border: 2px rgba(53, 165, 156, 0.178) solid;
-            padding-left: 3%;
-            padding-top: 2%;
-            padding-bottom: 2%;
+            border-top: 2px rgba(0, 0, 0, 0.1) solid;
+            padding: 2% 0 2% 5%;
             margin: 1%;
         }
     }

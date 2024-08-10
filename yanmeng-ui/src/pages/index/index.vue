@@ -19,7 +19,7 @@ const baseList = ref([
   { url: '/pages/rese/rese', iconSrc: '/static/home/study-room.png', title: '自习室' },
   { url: '/pages/question/index', iconSrc: '/static/home/review-questions.png', title: '刷题' },
   { url: '/pages/search/question', iconSrc: '/static/home/search-questions.png', title: 'AI搜题' },
-  { url: '/pages/teacher/apply', iconSrc: '/static/home/senior.png', title: '1对1' },
+  { url: '/pages/teacher/apply', iconSrc: '/static/home/senior.png', title: 'AI择校' },
   { url: '/pages/school/forecast', iconSrc: '/static/home/apply.png', title: '分数预测' },
 ])
 const courseList = ref([

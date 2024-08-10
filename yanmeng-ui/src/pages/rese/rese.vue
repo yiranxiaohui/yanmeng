@@ -78,17 +78,17 @@ onShow(() => {
 
 <style lang="scss" scoped>
 page {
-	height: 100%;
+	  height: 100%;
 }
 .box-0 {
     background-color: #fff;
-	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+	  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 .box-1{
     background-color: rgb(201, 201, 201);
-	border-radius: 5px;
-	margin-top: 20px;
-	padding: 2%;
+	  border-radius: 5px;
+	  margin-top: 20px;
+	  padding: 2%;
     width: 90%;
     height: 100px;
 }
@@ -96,9 +96,9 @@ page {
 .box-2{
     border: #ededed solid 1px;;
     background-color: white;
-	border-radius: 5px;
-	box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-	margin: 10px auto;
+	  border-radius: 5px;
+	  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	  margin: 10px auto;
     width: 350px;
     height: 100px;
 }
