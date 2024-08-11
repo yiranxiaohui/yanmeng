@@ -25,7 +25,7 @@
             <artifactId>yanmeng-common</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.yiran</groupId>
+            <groupId>com.yanmeng</groupId>
             <artifactId>yanmeng-prediction</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>

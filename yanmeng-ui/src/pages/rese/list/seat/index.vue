@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { onLoad } from '@dcloudio/uni-app';
-import { getStudyRoom } from '@/api/st/st';
+import { getStudyRoom } from '@/api/st/index';
 import SelectState from "@/pages/template/select-state.vue";
-
 import { ref } from 'vue';
 import type { StudyRoom } from '@/api/st/types';
+import { onLoad } from '@dcloudio/uni-app';
+
 const stData = ref({} as StudyRoom);
 const date = ref('')
 const sub = ref(true)
@@ -19,11 +19,13 @@ const select = (stId: number) => {
 const submit = () => {
     show.value = true;
 }
+const stId = ref(0)
 
 onLoad((data) => {
-    const st = data as StudyRoom
-    getStudyRoom(st.stId).then((data) => {
-        stData.value = data as StudyRoom
+    const id = (data as StudyRoom).stId
+    stId.value = id;
+    getStudyRoom(stId.value).then((res) => {
+        stData.value = res as StudyRoom
     })
 })
 </script>
@@ -145,4 +147,4 @@ page{
             justify-content: space-between;
         }
     }
-</style>
+</style>@/api/st

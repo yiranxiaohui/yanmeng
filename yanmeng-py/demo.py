@@ -1,36 +1,36 @@
-import pandas as pd
-from surprise import Dataset, Reader, KNNBasic
-from surprise.model_selection import train_test_split
+import fastapi
+import uvicorn
 
-# 假设我们有一些帖子的点赞数据，用户ID为user_id，帖子ID为post_id，点赞为like
-data = {
-    'user_id': [1, 2, 1, 2, 3],
-    'post_id': [101, 101, 102, 103, 102],
-    'like': [1, 1, 1, 1, 1]
-}
+from data_processing import get_user_item_matrix
+from database.mysql.db import get_likes_data_from_database
+from recommend import get_recommendations
+from similarity import calculate_user_similarity
 
-df = pd.DataFrame(data)
+app = fastapi.FastAPI()
 
-# 使用Surprise的Reader类处理数据范围
-reader = Reader(rating_scale=(0, 1))
 
-# 加载数据为surprise的Dataset格式
-data = Dataset.load_from_df(df[['user_id', 'post_id', 'like']], reader)
+def get(user_id):
+    # 假设已经有数据库连接并提取了数据
+    likes_df = get_likes_data_from_database()
 
-# 分割数据为训练集和测试集
-trainset, testset = train_test_split(data, test_size=.25)
+    # 数据处理
+    user_item_matrix = get_user_item_matrix(likes_df)
 
-# 使用基于用户的协同过滤算法
-algo = KNNBasic(sim_options={'user_based': True})
+    # 计算用户相似度
+    user_similarity_df = calculate_user_similarity(user_item_matrix)
 
-# 训练模型
-algo.fit(trainset)
+    # 获取推荐
+    # user_id = 72466355294703616  # 示例用户ID
+    recommendations = get_recommendations(user_id, user_similarity_df, user_item_matrix)
+    print(f"Recommended items for user {user_id}: {recommendations}")
+    return recommendations
 
-# 对测试集进行预测
-# predictions = algo.test(testset)
-predictions = algo.predict(trainset)
 
-# 打印出预测结果
-for pred in predictions:
-    print(pred)
+@app.get("/article/recommend")
+def get_article_list(user_id: int):
+    list = get(user_id)
+    return {"list": list}
 
+
+if __name__ == '__main__':
+    uvicorn.run(app)

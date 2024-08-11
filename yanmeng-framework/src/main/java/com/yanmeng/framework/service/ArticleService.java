@@ -11,4 +11,6 @@ public interface ArticleService {
     UserDTO getUserDTO(Long articleId);
 
     UserArticleDTO getInfo(Long articleId);
+
+    void getRecommendList();
 }

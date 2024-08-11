@@ -16,6 +16,7 @@ import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.mapstruct.mapper.ArticleMapper;
 import com.yanmeng.common.mapstruct.mapper.UserMapper;
 import com.yanmeng.common.utils.SnowflakeUtils;
+import com.yanmeng.framework.domain.dto.ArticleListDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.ArticleService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,6 +24,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ObjectUtils;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
+
+import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -84,5 +90,20 @@ public class ArticleServiceImpl implements ArticleService {
             userArticleDTO.setUser(userDTO);
         }
         return userArticleDTO;
+    }
+
+    @Override
+    public void getRecommendList() {
+        Long userId = (Long) request.getAttribute("userId");
+        WebClient webClient = WebClient.create();
+        Mono<ArticleListDTO> mono = webClient.get()
+                .uri("http://localhost:8000/article/recommend?user_id=" + userId)
+                .retrieve()
+                .bodyToMono(ArticleListDTO.class);
+        ArticleListDTO block = mono.block();
+        if (block != null) {
+            List<TArticle> tArticleList = articleBaseService.listByIds(block.getList());
+            System.out.println("tArticleList = " + tArticleList);
+        }
     }
 }

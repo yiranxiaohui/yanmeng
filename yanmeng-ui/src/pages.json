@@ -51,7 +51,7 @@
 			}
 		},
 		{
-			"path": "pages/rese/list/seat/seat",
+			"path": "pages/rese/list/seat/index",
 			"style": {
 				"navigationBarTitleText": "座位列表"
 			}
@@ -71,7 +71,8 @@
 		{
 			"path": "pages/community/list",
 			"style": {
-				"navigationBarTitleText": "社区"
+				"navigationBarTitleText": "社区",
+				"navigationStyle": "custom"
 			}
 		},
 		{

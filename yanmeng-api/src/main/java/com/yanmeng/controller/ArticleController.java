@@ -27,4 +27,10 @@ public class ArticleController {
         return Result.ok(Status.SUCCESS, userArticleDTO);
     }
 
+    @GetMapping("/recommend/list")
+    public Result<String> getArticleRecommend() {
+        articleService.getRecommendList();
+        return Result.ok();
+    }
+
 }

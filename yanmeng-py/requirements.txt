@@ -1,6 +1,7 @@
 pandas
 surprise
 mysql-connector-python
-
+fastapi
+uvicorn
 # scikit-surprise
 # pyproject.toml-based

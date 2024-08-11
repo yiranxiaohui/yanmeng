@@ -16,7 +16,9 @@
         <module>yanmeng-framework</module>
         <module>yanmeng-crawler</module>
         <module>yanmeng-prediction</module>
+        <module>yanmeng-hadoop</module>
     </modules>
+
     <properties>
         <java.version>17</java.version>
         <spring-boot.version>3.3.0</spring-boot.version>

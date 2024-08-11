@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
-import { getStudyRoomList } from '@/api/st/st';
-import type { StudyRoom } from '@/types/data';
+import { getStudyRoomList } from '@/api/st/index';
+import type { StudyRoom } from '@/api/st/types';
 
 const dataList = ref(Array<StudyRoom>());
 
@@ -14,7 +14,7 @@ onShow(() => {
 
 const navTo = (stId : number) => {
     uni.navigateTo({
-        url: '/pages/rese/list/seat/seat' + '?stId=' + stId
+        url: '/pages/rese/list/seat/index?stId='+stId
     })
 }
 
@@ -76,4 +76,4 @@ page{
     width: 50px;
     height: 50px;
 }
-</style>
+</style>@/api/st
