@@ -3,6 +3,7 @@ import type { User } from "@/api/user/types";
 export type UserArticle = {
     user: User;
     article: Article;
+    reviewList: ReviewList[];
 }
 
 export type Article = {
@@ -12,5 +13,17 @@ export type Article = {
     createTime: string;
     lastTime: string;
     theme: string;
+    isLike: boolean;
     likeNum: number;
+}
+
+export type ReviewList = {
+    review: Review;
+    user: User;
+}
+
+export type Review = {
+    id: string;
+    content: string;
+    time: string;
 }

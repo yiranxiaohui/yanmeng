@@ -10,6 +10,32 @@ export const getArticleInfo = (articleId: string) => {
     })
 }
 
+export const getArticleReview = (articleId: string) => {
+    return request({
+        url: '/article/review/list',
+        method: 'GET',
+        data: {
+            articleId: articleId
+        }
+    })
+}
+
+// post /article/review/publish
+export const postArticleReview = (articleId: string, content: string) => {
+    return request({
+        url: '/article/review/publish',
+        method: 'POST',
+        data: {
+            article: {
+                id: articleId
+            },
+            review: {
+                content: content
+            }
+        }
+    })
+}
+
 export const getArticleRecommendList = () => {
     return request({
         url: '/article/recommend/list',

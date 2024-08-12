@@ -14,7 +14,7 @@ const toArticleInfo = (article: CommunityArticle) => {
 
 <template>
     <view class="content-article">
-        <view v-for="(item, index) in articleList">
+        <view v-for="(item, index) in articleList" :key="index">
             <view class="article">
                 <view class="u-p-r-5"><up-avatar :src="item.user.avatar"></up-avatar></view>
                 <view class="right">
@@ -52,7 +52,8 @@ const toArticleInfo = (article: CommunityArticle) => {
         flex-direction: row;
         margin: 3%;
         border-radius: 15px;
-        padding: 3%;
+        padding: 3% 3% 1%;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
         background-color: white;
         .right{
             display: flex;
