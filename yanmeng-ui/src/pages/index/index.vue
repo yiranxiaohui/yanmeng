@@ -50,13 +50,11 @@ onShow(() => {
 		<view class="search">
 			<u-search placeholder="请输入你要查询的内容" v-model="keyword"></u-search>
 		</view>
-		<u-swiper
-			class="swiper"
-			:list="listSwiper"
-			imgMode="aspectFill"
-		></u-swiper>
+		<view class="swiper">
+			<u-swiper :list="listSwiper" imgMode="aspectFill"></u-swiper>
+		</view>
 		<u-divider text="分割线" :dot="true"></u-divider>
-		<view class="content">
+		<view class="content-grid">
 			<u-grid :border="false" @click="click" col="4">
 				<u-grid-item class="u-p-b-30" v-for="(baseListItem,baseListIndex) in baseList"
 					:key="baseListIndex">
@@ -91,23 +89,26 @@ page {
 	height: 100%;
 }
 .body {
-	// height: 100%;
+	height: 100%;
 	background-color: whitesmoke;
 	display: flex;
 	flex-direction: column;
+	overflow-y: auto;
 	.search {
+		display: flex;
+		align-items: center;
+		height: 4%;
 		padding: 2%;
-		margin-top: 1%;
-		margin-left: 3%;
-		margin-right: 3%;
+		margin: 3%;
 		border-radius: 15px;
 		background-color: white;
 	}
 	.swiper {
-		padding: 1%;
-		padding-top: 3%;
+		padding-left: 3%;
+		padding-right: 3%;
+		border-radius: 15px;
 	}
-	.content {
+	.content-grid {
 		background-color: white;
 		margin-left: 3%;
 		margin-right: 3%;
@@ -117,8 +118,8 @@ page {
 		margin: 3%;
 		border-radius: 10px;
 		background-color: white;
-		padding-bottom: 3%;
-		margin-bottom: 3%;
+		// padding-bottom: 3%;
+		// margin-bottom: 3%;
 		.item {
 			border-radius: 10px;
 			display: flex;
