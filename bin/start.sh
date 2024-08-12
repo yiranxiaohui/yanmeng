@@ -1,4 +1,4 @@
-#! /bin/bash
+#!/bin/bash
 cd ..
 git pull
 mvn clean package
