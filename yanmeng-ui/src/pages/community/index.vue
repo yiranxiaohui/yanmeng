@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { onLoad, onShow } from '@dcloudio/uni-app';
-import type { Community, Label } from '@/api/community/types';
+import type { Community, CommunityArticle, Label } from '@/api/community/types';
 import { ref } from 'vue';
-import { getCommunityLabelList } from '@/api/community';
+import { getCommunityArticleList, getCommunityLabelList } from '@/api/community';
 import articleList from '@/pages/community/components/article-list.vue'
 
 const searchValue = ref('');
 const labelData = ref([] as Label[]);
 const communityId = ref('');
-const articleListRef = ref();
+const article = ref([] as CommunityArticle[]);
 
 onLoad((option) =>{
     let communityData = option as Community;
@@ -21,7 +21,7 @@ onShow(() => {
             labelData.value = data as Label[];
             console.log(labelData.value);
             if(labelData.value?.length > 0){
-                articleListRef.value.getArticle(communityId.value, labelData.value[0].id);
+                getArticle(communityId.value, labelData.value[0].id);
             }
         })
 })
@@ -30,8 +30,16 @@ const back = () => {
 }
 
 const selectLabelChange = (item: any) => {
-    articleListRef.value.getArticle(communityId.value, item.id);
+    getArticle(communityId.value, item.id);
 }
+
+const getArticle = (communityId: string, articleId: string) => {
+    getCommunityArticleList(communityId, articleId)
+        .then((data) => {
+            article.value = data as CommunityArticle[];
+        })
+}
+
 const editNavTo = () => {
     uni.navigateTo({
         url: '/pages/community/edit?communityId=' + communityId.value
@@ -51,7 +59,7 @@ const editNavTo = () => {
         <view class="tabs">
             <up-tabs :list="labelData" @click="selectLabelChange"></up-tabs>
         </view>
-        <article-list ref="articleListRef"></article-list>
+        <article-list v-model="article"></article-list>
         <u-icon class="fixed-button" @click="editNavTo()" name="edit-pen-fill" size="32" color="#ffffff"></u-icon>
     </view>
 </template>

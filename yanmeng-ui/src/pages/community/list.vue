@@ -2,6 +2,9 @@
 import { ref } from 'vue';
 import communityList from '@/pages/community/components/community-list.vue'
 import articleList from '@/pages/community/components/article-list.vue'
+import { onShow } from '@dcloudio/uni-app';
+import { getArticleRecommendList } from '@/api/community/article';
+import type { CommunityArticle } from '@/api/community/types';
 
 const index = ref(0);
 
@@ -10,9 +13,21 @@ const list = ref([
     { name: '社区'}
 ])
 
+const article = ref([] as CommunityArticle[])
+
 const click = (item: any) => {
     index.value = item.index;
 }
+
+onShow(() => {
+    if(index.value == 0){
+        getArticleRecommendList()
+            .then((res) => {
+                console.log(res);
+                article.value = res as CommunityArticle[];
+            })
+    }
+})
 
 </script>
 
@@ -21,7 +36,7 @@ const click = (item: any) => {
         <view class="head">
             <up-tabs :list="list" @click="click"></up-tabs>
         </view>
-        <article-list v-if="index == 0" :is-recommend="true"></article-list>
+        <article-list v-model="article" v-if="index == 0"></article-list>
         <view class="body" v-else-if="index == 1">
             <community-list></community-list>
         </view>

@@ -1,29 +1,8 @@
 <script setup lang="ts">
-import { getArticleRecommendList } from '@/api/community/article';
 import type { CommunityArticle } from '@/api/community/types';
-import { onShow } from '@dcloudio/uni-app';
-import { ref } from 'vue';
 import yLike from '@/pages/community/components/y-like.vue'
-import { getCommunityArticleList } from '@/api/community';
 
-const articleList = ref([] as CommunityArticle[])
-
-const props = defineProps({
-    isRecommend: {
-        type: Boolean,
-        default: false
-    }
-})
-
-onShow(() => {
-    if(props.isRecommend) {
-        getArticleRecommendList()
-            .then((res) => {
-                console.log(res);
-                articleList.value = res as CommunityArticle[];
-            })
-    }
-})
+const articleList = defineModel({type: Array<CommunityArticle>})
 
 const toArticleInfo = (article: CommunityArticle) => {
     uni.navigateTo({
@@ -31,16 +10,6 @@ const toArticleInfo = (article: CommunityArticle) => {
     })
 }
 
-const getArticle = (communityId: string, labelId: string) => {
-    getCommunityArticleList(communityId, labelId)
-        .then((data) => {
-            articleList.value = data as CommunityArticle[];
-        })
-}
-
-defineExpose({
-    getArticle
-})
 </script>
 
 <template>
