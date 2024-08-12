@@ -33,4 +33,4 @@ def get_article_list(user_id: int):
 
 
 if __name__ == '__main__':
-    uvicorn.run(app)
+    uvicorn.run(app=app, host="0.0.0.0", port=16800)
