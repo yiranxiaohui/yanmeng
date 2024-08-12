@@ -35,6 +35,8 @@ page{
 }
 .content {
     height: 100%;
+    display: flex;
+    flex-direction: column;
     .head {
         display: flex;
         justify-content: center;
