@@ -11,11 +11,11 @@ import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.dto.UserInfo;
 import com.yanmeng.common.domain.entity.TUserFollow;
 import com.yanmeng.common.exception.GlobalException;
-import com.yanmeng.common.mapstruct.mapper.UserMapper;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.common.utils.PasswordUtils;
 import com.yanmeng.common.domain.entity.TRole;
 import com.yanmeng.common.domain.entity.TUser;
+import com.yanmeng.framework.mapper.UserMapper;
 import com.yanmeng.framework.service.SchoolService;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.common.domain.entity.TUserRole;
@@ -199,6 +199,12 @@ public class UserServiceImpl implements UserService {
         set.addAll(nickname);
         List<TUser> tUsers = new ArrayList<>(set);
         return UserMapper.INSTANCE.toUserDTOList(tUsers);
+    }
+
+    @Override
+    public UserDTO getUserDTO(Long userId) {
+        TUser tUser = userBaseService.getById(userId);
+        return UserMapper.INSTANCE.toUserDTO(tUser);
     }
 
     public Page<User> toPageUser(Page<TUser> tUserPage){

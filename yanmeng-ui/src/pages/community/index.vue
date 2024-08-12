@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onLoad, onShow } from '@dcloudio/uni-app';
-import type { Community, CommunityArticle, Label } from '@/api/community/types';
+import type { Community, Label } from '@/api/community/types';
 import { ref } from 'vue';
 import { getCommunityLabelList } from '@/api/community';
 import articleList from '@/pages/community/components/article-list.vue'
@@ -44,11 +44,11 @@ const editNavTo = () => {
         <view class="head">
             <view class="row">
                 <u-icon name="arrow-left" size="28" @click="back()"></u-icon>
-                <u-search placeholder="请输入你输入的内容" v-model="searchValue" :showAction="false"></u-search>
+                <up-search placeholder="请输入你输入的内容" v-model="searchValue" :showAction="false"></up-search>
                 <u-icon name="list" size="28"></u-icon>
             </view>
         </view>
-        <view>
+        <view class="tabs">
             <up-tabs :list="labelData" @click="selectLabelChange"></up-tabs>
         </view>
         <article-list ref="articleListRef"></article-list>
@@ -64,9 +64,9 @@ page{
     display: flex;
     flex-direction: column;
     height: 100%;
+    background-color: whitesmoke;
     .head{
         margin-top: var(--status-bar-height);
-        background-color: whitesmoke;
         .row {
             display: flex;
             flex-direction: row;
@@ -74,6 +74,12 @@ page{
             justify-content: center;
             padding: 3%;
         }
+    }
+    .tabs {
+        border-radius: 15px;
+        margin-left: 3%;
+        margin-right: 3%;
+        background-color: white;
     }
     .fixed-button {
         position: fixed; /* 固定定位 */

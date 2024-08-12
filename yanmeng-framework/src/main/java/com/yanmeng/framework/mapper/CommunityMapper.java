@@ -1,4 +1,4 @@
-package com.yanmeng.common.mapstruct.mapper;
+package com.yanmeng.framework.mapper;
 
 import com.yanmeng.common.domain.dto.CommunityDTO;
 import com.yanmeng.common.domain.entity.TCommunity;

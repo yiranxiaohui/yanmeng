@@ -1,24 +1,21 @@
 package com.yanmeng.framework.service.impl;
 
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.base.service.ArticleBaseService;
-import com.yanmeng.common.base.service.ArticleLikeBaseService;
-import com.yanmeng.common.base.service.UserArticleBaseService;
-import com.yanmeng.common.base.service.UserBaseService;
+import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.common.domain.entity.TArticle;
-import com.yanmeng.common.domain.entity.TArticleLike;
-import com.yanmeng.common.domain.entity.TUser;
-import com.yanmeng.common.domain.entity.TUserArticle;
+import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
-import com.yanmeng.common.mapstruct.mapper.ArticleMapper;
-import com.yanmeng.common.mapstruct.mapper.UserMapper;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.ArticleListDTO;
+import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
+import com.yanmeng.framework.domain.dto.ReviewDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
+import com.yanmeng.framework.mapper.ArticleMapper;
+import com.yanmeng.framework.mapper.UserMapper;
 import com.yanmeng.framework.service.ArticleService;
+import com.yanmeng.framework.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,10 +25,9 @@ import org.springframework.util.ObjectUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -41,6 +37,9 @@ public class ArticleServiceImpl implements ArticleService {
     private final HttpServletRequest request;
     private final UserArticleBaseService userArticleBaseService;
     private final UserBaseService userBaseService;
+    private final ArticleReviewBaseService articleReviewBaseService;
+    private final ReviewBaseService reviewBaseService;
+    private final UserService userService;
 
     /**
      * 点赞
@@ -70,11 +69,10 @@ public class ArticleServiceImpl implements ArticleService {
     }
 
     @Override
-    public UserDTO getUserDTO(Long articleId) {
+    public UserDTO getUserDTOByArticleId(Long articleId) {
         TUserArticle tUserArticle = userArticleBaseService.getOne(new QueryWrapper().eq("article_id", articleId));
         if(!ObjectUtils.isEmpty(tUserArticle)){
-            TUser tUser = userBaseService.getById(tUserArticle.getUserId());
-            return UserMapper.INSTANCE.toUserDTO(tUser);
+            return userService.getUserDTO(tUserArticle.getUserId());
         }
         return null;
     }
@@ -87,10 +85,9 @@ public class ArticleServiceImpl implements ArticleService {
         userArticleDTO.setArticle(articleDTO);
         TUserArticle tUserArticle = userArticleBaseService.getOne(new QueryWrapper().eq("article_id", articleId));
         articleDTO.setLikeNum(getLikeNum(articleId));
+//        userArticleDTO.setReview(getReviewDTO(articleId));
         if(!ObjectUtils.isEmpty(tUserArticle)){
-            TUser tUser = userBaseService.getById(tUserArticle.getUserId());
-            UserDTO userDTO = UserMapper.INSTANCE.toUserDTO(tUser);
-            userArticleDTO.setUser(userDTO);
+            userArticleDTO.setUser(userService.getUserDTO(tUserArticle.getUserId()));
         }
         return userArticleDTO;
     }
@@ -106,8 +103,7 @@ public class ArticleServiceImpl implements ArticleService {
         ArticleListDTO block = mono.block();
         if (block != null) {
             List<TArticle> tArticleList = articleBaseService.listByIds(block.getList());
-            List<UserArticleDTO> userArticleDTOList = getUserArticleDTOList(tArticleList);
-            return userArticleDTOList;
+            return getUserArticleDTOList(tArticleList);
         }
         return null;
     }
@@ -116,7 +112,7 @@ public class ArticleServiceImpl implements ArticleService {
         List<UserArticleDTO> userArticleDTOList = new ArrayList<>();
         if(!CollectionUtils.isEmpty(tArticleList)) {
             tArticleList.forEach(tArticle -> {
-                UserDTO userDTO = getUserDTO(tArticle.getId());
+                UserDTO userDTO = getUserDTOByArticleId(tArticle.getId());
                 ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
                 articleDTO.setLikeNum(getLikeNum(articleDTO.getId()));
                 articleDTO.setIsLike(checkIsLike(userDTO.getId(), articleDTO.getId()));
@@ -130,7 +126,49 @@ public class ArticleServiceImpl implements ArticleService {
         }else return null;
     }
 
+    @Override
+    public List<ArticleReviewDTO> getArticleReviewList(Long articleId) {
+        List<TArticleReview> articleReviewList = articleReviewBaseService.list(new QueryWrapper().eq("article_id", articleId));
+        if(CollectionUtils.isEmpty(articleReviewList)) throw new GlobalException(Status.ARTICLEREVIEWNOTFOUND);
+        List<ArticleReviewDTO> articleReviewDTOList = new ArrayList<>();
+        articleReviewList.forEach(articleReview -> {
+            UserDTO userDTO = userService.getUserDTO(articleReview.getUserId());
+            TReview tReview = reviewBaseService.getById(articleReview.getReviewId());
+            ReviewDTO reviewDTO = ArticleMapper.INSTANCE.toReviewDTO(tReview);
+            articleReviewDTOList.add(ArticleReviewDTO.builder()
+                            .user(userDTO)
+                            .review(reviewDTO)
+                    .build());
+        });
+        return articleReviewDTOList;
+    }
+
+    @Transactional
+    @Override
+    public void publishArticleReview(ArticleReviewDTO articleReviewDTO) {
+        Long userId = (Long) request.getAttribute("userId");
+        TReview tReview = ArticleMapper.INSTANCE.toTReview(articleReviewDTO.getReview());
+        tReview.setId(SnowflakeUtils.createId());
+        tReview.setTime(LocalDateTime.now());
+        tReview.setIsDel(false);
+        boolean saveArticleReview = articleReviewBaseService.save(TArticleReview.builder()
+                .id(SnowflakeUtils.createId())
+                .articleId(articleReviewDTO.getArticle().getId())
+                .userId(userId)
+                .reviewId(tReview.getId())
+                .build());
+        boolean saveReview = reviewBaseService.save(tReview);
+        if(!saveArticleReview || !saveReview) throw new GlobalException(Status.ARTICLEREVIEPUBLISHERROR);
+    }
+
     public Boolean checkIsLike(Long userId, Long articleId) {
         return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId).eq("article_id", articleId));
+    }
+
+    public List<ReviewDTO> getReviewDTO(Long articleId) {
+        List<TArticleReview> articleReviewList = articleReviewBaseService.list(new QueryWrapper().eq("article_id", articleId));
+        if(articleReviewList.isEmpty()) return null;
+        List<TReview> tReviews = reviewBaseService.listByIds(articleReviewList.stream().map(TArticleReview::getReviewId).toList());
+        return ArticleMapper.INSTANCE.toReviewDTOList(tReviews);
     }
 }

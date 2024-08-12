@@ -189,7 +189,7 @@
 			}
 		},
 		{
-			"path": "pages/community/info",
+			"path": "pages/community/article/info/index",
 			"style": {
 				"navigationBarTitleText": "文章详情"
 			}

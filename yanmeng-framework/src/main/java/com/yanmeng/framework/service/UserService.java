@@ -49,4 +49,6 @@ public interface UserService {
     void followUser(Long followee);
 
     List<UserDTO> searchUser(String keyword);
+
+    UserDTO getUserDTO(Long userId);
 }

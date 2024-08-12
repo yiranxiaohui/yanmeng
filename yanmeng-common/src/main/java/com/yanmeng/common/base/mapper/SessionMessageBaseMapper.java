@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TSessionMessage;
  * 会话消息表 映射层。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-08-12
  */
 public interface SessionMessageBaseMapper extends BaseMapper<TSessionMessage> {
 

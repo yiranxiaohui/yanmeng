@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserQuestionError;
  * 用户错题本 映射层。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-08-12
  */
 public interface UserQuestionErrorBaseMapper extends BaseMapper<TUserQuestionError> {
 

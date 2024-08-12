@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.ArticleService;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +34,18 @@ public class ArticleController {
     public Result<List<UserArticleDTO>> getArticleRecommend() {
         List<UserArticleDTO> recommendList = articleService.getRecommendList();
         return Result.ok(Status.SUCCESS, recommendList);
+    }
+
+    @GetMapping("/review/list")
+    public Result<List<ArticleReviewDTO>> getArticleReviewList(@RequestParam("articleId") Long articleId) {
+        List<ArticleReviewDTO> articleReviewList = articleService.getArticleReviewList(articleId);
+        return Result.ok(Status.SUCCESS, articleReviewList);
+    }
+
+    @PostMapping("/review/publish")
+    public Result<String> publishArticleReview(@RequestBody ArticleReviewDTO articleReviewDTO) {
+        articleService.publishArticleReview(articleReviewDTO);
+        return Result.ok(Status.ARTICLEREVIEPUBLISHSUCCESS);
     }
 
 }

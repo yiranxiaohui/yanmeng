@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TQuestionSearch;
  * 搜题记录 映射层。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-08-12
  */
 public interface QuestionSearchBaseMapper extends BaseMapper<TQuestionSearch> {
 

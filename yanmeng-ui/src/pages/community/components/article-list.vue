@@ -27,7 +27,7 @@ onShow(() => {
 
 const toArticleInfo = (article: CommunityArticle) => {
     uni.navigateTo({
-        url: '/pages/community/info?articleId=' + article.article.id
+        url: '/pages/community/article/info/index?articleId=' + article.article.id
     })
 }
 
@@ -74,12 +74,17 @@ defineExpose({
 
 <style scoped lang="scss">
 .content-article {
+    height: 100%;
+    background-color: whitesmoke;
     // height: 750px;
     overflow-y: auto; /* 根据需要显示垂直滚动条 */
     .article{
         display: flex;
         flex-direction: row;
-        padding: 10px;
+        margin: 3%;
+        border-radius: 15px;
+        padding: 3%;
+        background-color: white;
         .right{
             display: flex;
             flex-direction: column;

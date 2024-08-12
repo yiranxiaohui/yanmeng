@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * DATETIME: 2024/2/14 10:43
@@ -21,4 +22,5 @@ import java.time.LocalDateTime;
 public class UserArticleDTO {
     private UserDTO user;
     private ArticleDTO article;
+    private List<ReviewDTO> review;
 }

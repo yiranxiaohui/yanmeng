@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { getArticleInfo } from '@/api/community/article';
 import type { UserArticle } from '@/api/community/article/types';
-import { like } from '@/store/article';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 import yLike from '@/pages/community/components/y-like.vue'
@@ -27,14 +26,9 @@ onShow(() => {
 })
 const init = () => {
     getArticleInfo(articleId.value)
-    .then((res) => {
-        // console.log(res)
-        userArticle.value = res as UserArticle;
-    })
-        
-}
-const likeArticle = () => {
-    like(userArticle.value.article);
+        .then((res) => {
+            userArticle.value = res as UserArticle;
+        })
 }
 </script>
 

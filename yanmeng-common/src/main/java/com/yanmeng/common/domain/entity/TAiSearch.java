@@ -1,19 +1,20 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Table;
+import java.io.Serializable;
+import java.sql.Timestamp;
+
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
-import java.sql.Timestamp;
-
 /**
- * 搜题记录 实体类。
+ * ai搜索记录 实体类。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-08-12
  */
 @Data
 @Builder
@@ -29,14 +30,8 @@ public class TAiSearch implements Serializable {
      */
     private Long id;
 
-    /**
-     * 问题
-     */
     private String question;
 
-    /**
-     * 回答
-     */
     private String answer;
 
     /**

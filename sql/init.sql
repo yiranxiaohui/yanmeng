@@ -106,6 +106,7 @@ insert into t_perm values (null, 'crawler', '/crawler', 2, '0', '0', now(), 1001
 insert into t_perm values (null, 'user:search', '/user/search', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'user:follow', '/user/follow', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'upload/image', '/upload/image', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'article', '/article', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -173,6 +174,7 @@ insert into t_role_perm values (null, 2, 57);
 insert into t_role_perm values (null, 2, 58);
 insert into t_role_perm values (null, 2, 59);
 insert into t_role_perm values (null, 2, 59);
+insert into t_role_perm values (null, 2, 62);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -616,3 +618,19 @@ create table t_ai_search
 )comment 'ai搜索记录';
 INSERT INTO t_perm (perm_name, path, level, status, del_flag, create_time, create_by, remark) VALUES ('upload:image', '/upload/image', 2, '0', '0', null, 1001, '小辉创建的');
 INSERT INTO t_role_perm (role_id, perm_id) VALUES (2, 60);
+
+drop table if exists t_review;
+create table t_review (
+    id bigint primary key comment '评论ID',
+    content text comment '内容',
+    time datetime comment '时间',
+    is_del boolean comment '是否删除'
+) engine = InnoDB charset = utf8mb4 comment '评论表';
+
+drop table if exists t_article_review;
+create table t_article_review (
+    id bigint primary key comment 'ID',
+    article_id bigint comment '文章ID',
+    user_id bigint comment '用户ID',
+    review_id bigint comment '评论ID'
+) engine = InnoDB charset = utf8mb4 comment '文章评论表';
