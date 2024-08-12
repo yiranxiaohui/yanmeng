@@ -106,7 +106,6 @@ public class CommunityServiceImpl implements CommunityService {
     public void articleEdit(CommunityArticleDTO communityArticleDTO) {
         boolean status;
         Long userId = (Long) request.getAttribute("userId");
-//        communityArticleDTO.getArticle().setAuthor(userId);
         TArticle article = communityArticleDTO.getArticle();
         if(article.getId() == null){
             article.setId(SnowflakeUtils.createId());
@@ -126,6 +125,7 @@ public class CommunityServiceImpl implements CommunityService {
                     .articleId(article.getId())
                     .build();
             status = status ? userArticleBaseService.save(tUserArticle) : status;
+            articleService.like(article.getId(), 33493272689250304L);
             if(!status) throw new GlobalException(Status.SAVEERROR);
         }else {
             status = articleBaseService.updateById(article);

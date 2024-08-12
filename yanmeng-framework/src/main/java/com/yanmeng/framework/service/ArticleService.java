@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface ArticleService {
     void like(Long articleId);
+    void like(Long articleId, Long userId);
 
     Integer getLikeNum(Long articleId);
 

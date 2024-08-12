@@ -63,6 +63,21 @@ public class ArticleServiceImpl implements ArticleService {
     }
 
     @Override
+    public void like(Long articleId, Long userId) {
+        TArticleLike tArticleLike = TArticleLike.builder()
+                .liker(userId)
+                .articleId(articleId)
+                .id(SnowflakeUtils.createId())
+                .build();
+        boolean exists = articleLikeBaseService.exists(new QueryWrapper().eq("article_id", articleId).eq("liker", userId));
+        if(exists) {
+            throw new GlobalException(Status.LIKEERROR);
+        }else {
+            articleLikeBaseService.save(tArticleLike);
+        }
+    }
+
+    @Override
     public Integer getLikeNum(Long articleId) {
         long count = articleLikeBaseService.count(new QueryWrapper().eq("article_id", articleId));
         return Math.toIntExact(count);
