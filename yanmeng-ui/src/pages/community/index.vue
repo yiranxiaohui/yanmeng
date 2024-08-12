@@ -17,8 +17,10 @@ onLoad((option) =>{
 onShow(() => {
     getCommunityLabelList(communityId.value)
         .then((data) => {
+            if(data == null) return;
             labelData.value = data as Label[];
-            if(labelData.value.length > 0){
+            console.log(labelData.value);
+            if(labelData.value?.length > 0){
                 articleListRef.value.getArticle(communityId.value, labelData.value[0].id);
             }
         })
@@ -40,17 +42,11 @@ const editNavTo = () => {
 <template>
     <view class="body">
         <view class="head">
-            <up-row class="u-p-t-20 u-p-b-20">
-                <up-col span="1">
-                    <u-icon name="arrow-left" size="28" @click="back()"></u-icon>
-                </up-col>
-                <up-col span="10">
-                    <u-search placeholder="请输入你输入的内容" v-model="searchValue" :showAction="false"></u-search>
-                </up-col>
-                <up-col span="1">
-                    <u-icon name="list" size="28"></u-icon>
-                </up-col>
-            </up-row>
+            <view class="row">
+                <u-icon name="arrow-left" size="28" @click="back()"></u-icon>
+                <u-search placeholder="请输入你输入的内容" v-model="searchValue" :showAction="false"></u-search>
+                <u-icon name="list" size="28"></u-icon>
+            </view>
         </view>
         <view>
             <up-tabs :list="labelData" @click="selectLabelChange"></up-tabs>
@@ -70,8 +66,14 @@ page{
     height: 100%;
     .head{
         margin-top: var(--status-bar-height);
-        background-color: #fafafa;
-        height: 60px;
+        background-color: whitesmoke;
+        .row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            padding: 3%;
+        }
     }
     .fixed-button {
         position: fixed; /* 固定定位 */
