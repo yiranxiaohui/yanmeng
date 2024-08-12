@@ -21,7 +21,7 @@ const click = (item: any) => {
         <view class="head">
             <up-tabs :list="list" @click="click"></up-tabs>
         </view>
-        <article-list v-if="index == 0"></article-list>
+        <article-list v-if="index == 0" :is-recommend="true"></article-list>
         <view class="body" v-else-if="index == 1">
             <community-list></community-list>
         </view>

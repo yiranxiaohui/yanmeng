@@ -1,4 +1,4 @@
-def get_recommendations(user_id, user_similarity_df, user_item_matrix, top_n=5):
+def get_recommendations(user_id, user_similarity_df, user_item_matrix, top_n=7):
     similar_users = user_similarity_df[user_id].sort_values(ascending=False).index[1:]
     recommended_items = set()
 
