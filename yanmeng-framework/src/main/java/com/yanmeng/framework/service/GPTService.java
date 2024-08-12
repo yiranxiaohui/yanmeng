@@ -12,6 +12,7 @@ import java.util.List;
 public interface GPTService {
 
     Flux<String> chat(String txt);
+
     Mono<String> clearChat();
 
     Flux<String> chatWithImage(ChatImageRequestDTO chatImageRequest);

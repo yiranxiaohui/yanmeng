@@ -100,7 +100,7 @@ public class GPTServiceImpl implements GPTService {
                         try{
                             JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
                             String content = jo.getString("content");
-//                        log.info(content);
+                        log.info(content);
                             if(content != null){
                                 return content;
                             }
@@ -199,7 +199,7 @@ public class GPTServiceImpl implements GPTService {
                         try {
                             JSONObject jo = JSON.parseObject(s).getJSONArray("choices").getJSONObject(0).getJSONObject("delta");
                             String content = jo.getString("content");
-//                            log.info(content);
+                            log.info(content);
                             if (content != null) {
                                 answer.append(content);
                                  //拼接字符串
@@ -222,7 +222,11 @@ public class GPTServiceImpl implements GPTService {
                     log.info("完成");
                     //插入数据库
                     tQuestionSearch.setAnswer(answer.toString());
+                    if(tQuestionSearch.getId()==null){
+                        log.info("id为空");
+                    } else {
                     tQuestionSearchMapper.insert(tQuestionSearch);
+                    }
                 }); //请求完成后;
     }
 
@@ -272,6 +276,7 @@ public class GPTServiceImpl implements GPTService {
 
                             if (answer1 != null) {
                                 answer.append(answer1);
+                                log.info(answer1);
                                 return answer1;
                             }
                         } catch (Exception ignored) {
@@ -284,7 +289,11 @@ public class GPTServiceImpl implements GPTService {
                     log.info(answer.toString());
                     //插入数据库
                     tAiSearch.setAnswer(answer.toString());
-                    tAiSearchMapper.insert(tAiSearch);
+                    if (tAiSearch.getId()==null){
+                        log.info("id为空");
+                    } else {
+                        tAiSearchMapper.insert(tAiSearch);
+                    }
                 });
     }
 

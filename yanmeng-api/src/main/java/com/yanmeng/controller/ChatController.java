@@ -3,6 +3,7 @@ package com.yanmeng.controller;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.ChatDTO;
+import com.yanmeng.common.domain.dto.ChatImageRequestDTO;
 import com.yanmeng.common.domain.dto.ChatRequestDTO;
 import com.yanmeng.common.domain.dto.ChatResponseDTO;
 import com.yanmeng.framework.service.ChatService;
@@ -124,5 +125,62 @@ public class ChatController {
         ChatResponseDTO response = chatService.chatWithDatabase(sessionId, chatRequestDTO.getContent());
 
         return Result.ok(Status.SUCCESS, response);
+    }
+
+    /**
+     *
+     * @param q
+     * @return
+     * @throws InterruptedException
+     */
+    @PostMapping("/quiz/search")
+    public Result<String> getChatWithSearchSocketMessage(@RequestParam("q") String q) throws InterruptedException {
+        Long userId = (Long) request.getAttribute("userId");
+        Flux<String> chat = gptService.chatWithSearch(q);
+        Object lock = new Object();
+        synchronized (lock) {
+            WebSocket.sendMessage(""+userId, "START");
+            chat.subscribe(message -> {
+                System.out.println("message = " + message);
+                WebSocket.sendMessage(""+userId, message);
+            },(error) -> {
+                log.error("出现错误{}", error.toString());
+            },() -> {
+                WebSocket.sendMessage(""+userId, "END");
+                synchronized(lock){
+                    lock.notify();
+                }
+            });
+            lock.wait();
+        }
+        return Result.ok();
+    }
+    /**
+     *
+     * @param chatImageRequest
+     * @return
+     * @throws InterruptedException
+     */
+    @PostMapping("/quiz/image")
+    public Result<String> getChatWithImageSocketMessage(@RequestBody ChatImageRequestDTO chatImageRequest) throws InterruptedException {
+        Long userId = (Long) request.getAttribute("userId");
+        Flux<String> chat = gptService.chatWithImage(chatImageRequest);
+        Object lock = new Object();
+        synchronized (lock) {
+            WebSocket.sendMessage(""+userId, "START");
+            chat.subscribe(message -> {
+//                System.out.println("message = " + message);
+                WebSocket.sendMessage(""+userId, message);
+            },(error) -> {
+                log.error("出现错误{}", error.toString());
+            },() -> {
+                WebSocket.sendMessage(""+userId, "END");
+                synchronized(lock){
+                    lock.notify();
+                }
+            });
+            lock.wait();
+        }
+        return Result.ok();
     }
 }
