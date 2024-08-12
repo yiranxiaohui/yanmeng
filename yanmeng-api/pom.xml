@@ -78,7 +78,7 @@
 <!--                    <layout>ZIP</layout>-->
                     <mainClass>com.yanmeng.YanmengApplication</mainClass>
 <!--                    <layout>jar</layout>-->
-                    <outputDirectory>../target/</outputDirectory>
+                    <outputDirectory>../bin/</outputDirectory>
                 </configuration>
                 <executions>
                     <execution>
