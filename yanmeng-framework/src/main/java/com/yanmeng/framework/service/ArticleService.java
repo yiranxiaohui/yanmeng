@@ -1,7 +1,10 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.UserDTO;
+import com.yanmeng.common.domain.entity.TArticle;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
+
+import java.util.List;
 
 public interface ArticleService {
     void like(Long articleId);
@@ -12,5 +15,7 @@ public interface ArticleService {
 
     UserArticleDTO getInfo(Long articleId);
 
-    void getRecommendList();
+    List<UserArticleDTO> getRecommendList();
+
+    List<UserArticleDTO> getUserArticleDTOList(List<TArticle> tArticleList);
 }

@@ -75,7 +75,6 @@ const toArticleInfo = (article: CommunityArticle) => {
                             <view class="a-head"  >
                                 <view class="info">
                                     <up-text :text="item.user.nickname"></up-text>
-                                    <!-- <up-text :text="item.article.createTime" size="10"></up-text> -->
 									<uni-dateformat :date="item.article.createTime" style="font-size: 10px;"></uni-dateformat>
                                 </view>
                                 <u-icon class="icon" name="arrow-down"></u-icon>

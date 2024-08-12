@@ -42,6 +42,11 @@ public class ArticleDTO {
     private Integer likeNum;
 
     /**
+     * 是否喜欢
+     */
+    private Boolean isLike;
+
+    /**
      * 评论数
      */
     private Integer discussNum;

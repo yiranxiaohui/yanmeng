@@ -94,14 +94,7 @@ public class CommunityServiceImpl implements CommunityService {
             List<Long> articleIdList = communityLabelArticleList.stream().map(TCommunityLabelArticle::getArticleId).toList();
             // 获取文章列表
             List<TArticle> tArticleList = articleBaseService.listByIds(articleIdList);
-            List<UserArticleDTO> userArticleDTOList = new ArrayList<>();
-            for(TArticle tArticle : tArticleList){
-                UserDTO userDTO = articleService.getUserDTO(tArticle.getId());
-                ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
-                articleDTO.setLikeNum(articleService.getLikeNum(articleDTO.getId()));
-                userArticleDTOList.add(UserArticleDTO.builder().user(userDTO).article(articleDTO).build());
-            }
-            return userArticleDTOList;
+            return articleService.getUserArticleDTOList(tArticleList);
         }
         return null;
     }

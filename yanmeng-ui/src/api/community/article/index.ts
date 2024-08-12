@@ -9,3 +9,10 @@ export const getArticleInfo = (articleId: string) => {
         }
     })
 }
+
+export const getArticleRecommendList = () => {
+    return request({
+        url: '/article/recommend/list',
+        method: 'GET',
+    })
+}

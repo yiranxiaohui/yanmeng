@@ -23,10 +23,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -93,7 +96,7 @@ public class ArticleServiceImpl implements ArticleService {
     }
 
     @Override
-    public void getRecommendList() {
+    public List<UserArticleDTO> getRecommendList() {
         Long userId = (Long) request.getAttribute("userId");
         WebClient webClient = WebClient.create();
         Mono<ArticleListDTO> mono = webClient.get()
@@ -103,7 +106,31 @@ public class ArticleServiceImpl implements ArticleService {
         ArticleListDTO block = mono.block();
         if (block != null) {
             List<TArticle> tArticleList = articleBaseService.listByIds(block.getList());
-            System.out.println("tArticleList = " + tArticleList);
+            List<UserArticleDTO> userArticleDTOList = getUserArticleDTOList(tArticleList);
+            return userArticleDTOList;
         }
+        return null;
+    }
+
+    public List<UserArticleDTO> getUserArticleDTOList(List<TArticle> tArticleList) {
+        List<UserArticleDTO> userArticleDTOList = new ArrayList<>();
+        if(!CollectionUtils.isEmpty(tArticleList)) {
+            tArticleList.forEach(tArticle -> {
+                UserDTO userDTO = getUserDTO(tArticle.getId());
+                ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
+                articleDTO.setLikeNum(getLikeNum(articleDTO.getId()));
+                articleDTO.setIsLike(checkIsLike(userDTO.getId(), articleDTO.getId()));
+                UserArticleDTO userArticleDTO = UserArticleDTO.builder()
+                        .user(userDTO)
+                        .article(articleDTO)
+                        .build();
+                userArticleDTOList.add(userArticleDTO);
+            });
+            return userArticleDTOList;
+        }else return null;
+    }
+
+    public Boolean checkIsLike(Long userId, Long articleId) {
+        return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId).eq("article_id", articleId));
     }
 }

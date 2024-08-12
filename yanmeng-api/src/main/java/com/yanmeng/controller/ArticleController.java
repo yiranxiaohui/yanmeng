@@ -9,6 +9,8 @@ import com.yanmeng.framework.service.ArticleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/article")
@@ -28,9 +30,9 @@ public class ArticleController {
     }
 
     @GetMapping("/recommend/list")
-    public Result<String> getArticleRecommend() {
-        articleService.getRecommendList();
-        return Result.ok();
+    public Result<List<UserArticleDTO>> getArticleRecommend() {
+        List<UserArticleDTO> recommendList = articleService.getRecommendList();
+        return Result.ok(Status.SUCCESS, recommendList);
     }
 
 }
