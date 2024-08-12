@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service;
 
+import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.TArticle;
 import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
@@ -24,4 +25,6 @@ public interface ArticleService {
     List<ArticleReviewDTO> getArticleReviewList(Long articleId);
 
     void publishArticleReview(ArticleReviewDTO articleReviewDTO);
+
+    List<ArticleDTO> getArticleList();
 }

@@ -21,4 +21,6 @@ public interface ArticleMapper {
     TReview toTReview(ReviewDTO reviewDTO);
 
     List<ReviewDTO> toReviewDTOList(List<TReview> tReviewList);
+
+    List<ArticleDTO> toArticleDTOList(List<TArticle> tArticleList);
 }

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.ArticleService;
@@ -22,6 +23,12 @@ public class ArticleController {
     public Result<String> articleLike(@PathVariable("articleId") Long articleId){
         articleService.like(articleId);
         return Result.ok();
+    }
+
+    @GetMapping("/list")
+    public Result<List<ArticleDTO>> getArticleList() {
+        List<ArticleDTO> articleList = articleService.getArticleList();
+        return Result.ok(Status.SUCCESS, articleList);
     }
 
     @GetMapping("/info")

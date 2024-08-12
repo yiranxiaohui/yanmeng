@@ -13,7 +13,6 @@ import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
 import com.yanmeng.framework.domain.dto.ReviewDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.mapper.ArticleMapper;
-import com.yanmeng.framework.mapper.UserMapper;
 import com.yanmeng.framework.service.ArticleService;
 import com.yanmeng.framework.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -174,6 +173,23 @@ public class ArticleServiceImpl implements ArticleService {
                 .build());
         boolean saveReview = reviewBaseService.save(tReview);
         if(!saveArticleReview || !saveReview) throw new GlobalException(Status.ARTICLEREVIEPUBLISHERROR);
+    }
+
+    @Override
+    public List<ArticleDTO> getArticleList() {
+        Long userId = (Long) request.getAttribute("userId");
+        List<TUserArticle> tUserArticleList = userArticleBaseService.list(new QueryWrapper().eq("user_id", userId));
+        if(CollectionUtils.isEmpty(tUserArticleList)) throw new GlobalException(Status.ARTICLENOTFOUND);
+        List<TArticle> tArticleList = articleBaseService.listByIds(tUserArticleList.stream().map(TUserArticle::getArticleId).toList());
+        if(CollectionUtils.isEmpty(tArticleList)) throw new GlobalException(Status.ARTICLENOTFOUND);
+        List<ArticleDTO> articleDTOList = new ArrayList<>();
+        tArticleList.forEach(tArticle -> {
+            ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
+            articleDTO.setIsLike(checkIsLike(userId, articleDTO.getId()));
+            articleDTO.setLikeNum(getLikeNum(articleDTO.getId()));
+            articleDTOList.add(articleDTO);
+        });
+        return articleDTOList;
     }
 
     public Boolean checkIsLike(Long userId, Long articleId) {
