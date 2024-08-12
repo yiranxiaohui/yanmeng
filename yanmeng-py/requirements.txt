@@ -3,5 +3,8 @@ surprise
 mysql-connector-python
 fastapi
 uvicorn
+scikit-learn
+similarity
+#sklearn
 # scikit-surprise
 # pyproject.toml-based
