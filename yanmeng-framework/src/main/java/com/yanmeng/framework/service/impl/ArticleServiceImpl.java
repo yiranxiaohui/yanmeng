@@ -30,8 +30,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-import static jdk.javadoc.internal.doclets.formats.html.markup.HtmlStyle.block;
-
 @Service
 @RequiredArgsConstructor
 public class ArticleServiceImpl implements ArticleService {
