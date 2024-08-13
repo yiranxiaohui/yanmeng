@@ -35,9 +35,13 @@ const init = () => {
       })
 }
 function sendReview() {
-  init()
   postArticleReview(articleId.value, common.value)
+      .catch((err) => {
+        init();
+        common.value = '';
+      })
 }
+
 </script>
 
 <template>
@@ -69,7 +73,10 @@ function sendReview() {
       </view>
       <view class="common">
         <view>
-          <up-text text="评论" style="margin-bottom: 10px"></up-text>
+          <view style="display: flex; align-items: center; margin-bottom: 10px;">
+            <up-text text="评论"></up-text>
+            <up-text v-if="userArticle.reviewList" :text="'共有' + userArticle.reviewList.length + '条评论'" align="right" color="#999"></up-text>
+          </view>
           <view class="reviewList" v-for="(item, index) in userArticle.reviewList" :key="index">
             <view class="u-p-r-5"><up-avatar :src="item.user.avatar"></up-avatar></view>
             <view class="right">
