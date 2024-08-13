@@ -194,7 +194,7 @@ public class ArticleServiceImpl implements ArticleService {
         return articleDTOList;
     }
 
-    public Boolean checkIsLike(Long userId, Long articleId) {
+    public boolean checkIsLike(Long userId, Long articleId) {
         return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId).eq("article_id", articleId));
     }
 
