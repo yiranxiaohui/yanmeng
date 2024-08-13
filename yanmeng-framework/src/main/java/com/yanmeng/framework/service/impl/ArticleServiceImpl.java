@@ -100,7 +100,7 @@ public class ArticleServiceImpl implements ArticleService {
         userArticleDTO.setArticle(articleDTO);
         TUserArticle tUserArticle = userArticleBaseService.getOne(new QueryWrapper().eq("article_id", articleId));
         articleDTO.setLikeNum(getLikeNum(articleId));
-        articleDTO.setIsLike(checkIsLike(userId, articleId));
+        articleDTO.setIsLike(checkIsLike(articleId));
 //        userArticleDTO.setReview(getReviewDTO(articleId));
         if(!ObjectUtils.isEmpty(tUserArticle)){
             userArticleDTO.setUser(userService.getUserDTO(tUserArticle.getUserId()));
@@ -131,7 +131,7 @@ public class ArticleServiceImpl implements ArticleService {
                 UserDTO userDTO = getUserDTOByArticleId(tArticle.getId());
                 ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
                 articleDTO.setLikeNum(getLikeNum(articleDTO.getId()));
-                articleDTO.setIsLike(checkIsLike(userDTO.getId(), articleDTO.getId()));
+                articleDTO.setIsLike(checkIsLike(articleDTO.getId()));
                 UserArticleDTO userArticleDTO = UserArticleDTO.builder()
                         .user(userDTO)
                         .article(articleDTO)
@@ -187,14 +187,15 @@ public class ArticleServiceImpl implements ArticleService {
         List<ArticleDTO> articleDTOList = new ArrayList<>();
         tArticleList.forEach(tArticle -> {
             ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
-            articleDTO.setIsLike(checkIsLike(userId, articleDTO.getId()));
+            articleDTO.setIsLike(checkIsLike(articleDTO.getId()));
             articleDTO.setLikeNum(getLikeNum(articleDTO.getId()));
             articleDTOList.add(articleDTO);
         });
         return articleDTOList;
     }
 
-    public boolean checkIsLike(Long userId, Long articleId) {
+    public boolean checkIsLike(Long articleId) {
+        Long userId = (Long) request.getAttribute("userId");
         return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId).eq("article_id", articleId));
     }
 

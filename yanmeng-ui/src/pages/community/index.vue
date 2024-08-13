@@ -76,6 +76,7 @@ page{
     .head{
         margin-top: var(--status-bar-height);
         .row {
+            background-color: white;
             display: flex;
             flex-direction: row;
             align-items: center;
@@ -84,9 +85,6 @@ page{
         }
     }
     .tabs {
-        border-radius: 15px;
-        margin-left: 3%;
-        margin-right: 3%;
         background-color: white;
     }
     .fixed-button {
