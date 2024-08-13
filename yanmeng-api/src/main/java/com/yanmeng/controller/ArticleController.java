@@ -8,6 +8,7 @@ import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
 import com.yanmeng.framework.domain.dto.UserArticleDTO;
 import com.yanmeng.framework.service.ArticleService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,10 +19,12 @@ import java.util.List;
 @RequestMapping("/article")
 public class ArticleController {
     private final ArticleService articleService;
+    private final HttpServletRequest request;
 
     @PostMapping("/like/{articleId}")
     public Result<String> articleLike(@PathVariable("articleId") Long articleId){
-        articleService.like(articleId);
+        Long userId = (Long) request.getAttribute("userId");
+        articleService.like(articleId, userId);
         return Result.ok();
     }
 

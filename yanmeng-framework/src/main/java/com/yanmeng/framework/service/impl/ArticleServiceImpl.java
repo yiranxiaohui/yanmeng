@@ -37,7 +37,6 @@ public class ArticleServiceImpl implements ArticleService {
     private final ArticleLikeBaseService articleLikeBaseService;
     private final HttpServletRequest request;
     private final UserArticleBaseService userArticleBaseService;
-    private final UserBaseService userBaseService;
     private final ArticleReviewBaseService articleReviewBaseService;
     private final ReviewBaseService reviewBaseService;
     private final UserService userService;
@@ -48,22 +47,6 @@ public class ArticleServiceImpl implements ArticleService {
      */
     @Override
     @Transactional
-    public void like(Long articleId) {
-        Long userId = (Long) request.getAttribute("userId");
-        TArticleLike tArticleLike = TArticleLike.builder()
-                .liker(userId)
-                .articleId(articleId)
-                .id(SnowflakeUtils.createId())
-                .build();
-        boolean exists = articleLikeBaseService.exists(new QueryWrapper().eq("article_id", articleId).eq("liker", userId));
-        if(exists) {
-            throw new GlobalException(Status.LIKEERROR);
-        }else {
-            articleLikeBaseService.save(tArticleLike);
-        }
-    }
-
-    @Override
     public void like(Long articleId, Long userId) {
         TArticleLike tArticleLike = TArticleLike.builder()
                 .liker(userId)
@@ -95,7 +78,6 @@ public class ArticleServiceImpl implements ArticleService {
 
     @Override
     public UserArticleDTO getInfo(Long articleId) {
-        Long userId = (Long) request.getAttribute("userId");
         UserArticleDTO userArticleDTO = UserArticleDTO.builder().build();
         TArticle tArticle = articleBaseService.getById(articleId);
         ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
