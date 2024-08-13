@@ -93,13 +93,14 @@ public class ArticleServiceImpl implements ArticleService {
 
     @Override
     public UserArticleDTO getInfo(Long articleId) {
+        Long userId = (Long) request.getAttribute("userId");
         UserArticleDTO userArticleDTO = UserArticleDTO.builder().build();
         TArticle tArticle = articleBaseService.getById(articleId);
         ArticleDTO articleDTO = ArticleMapper.INSTANCE.toArticleDTO(tArticle);
         userArticleDTO.setArticle(articleDTO);
         TUserArticle tUserArticle = userArticleBaseService.getOne(new QueryWrapper().eq("article_id", articleId));
         articleDTO.setLikeNum(getLikeNum(articleId));
-        articleDTO.setIsLike(checkIsLike(tUserArticle.getUserId(), articleId));
+        articleDTO.setIsLike(checkIsLike(userId, articleId));
 //        userArticleDTO.setReview(getReviewDTO(articleId));
         if(!ObjectUtils.isEmpty(tUserArticle)){
             userArticleDTO.setUser(userService.getUserDTO(tUserArticle.getUserId()));

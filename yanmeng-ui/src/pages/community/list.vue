@@ -53,6 +53,7 @@ page{
     display: flex;
     flex-direction: column;
     .head {
+        margin-top: var(--status-bar-height);
         display: flex;
         justify-content: center;
         height: 6%;
