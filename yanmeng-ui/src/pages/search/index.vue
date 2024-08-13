@@ -6,6 +6,8 @@ import { sendSearchMessage, getSearchMessage } from '@/api/ai';
 import type { SearchHistory } from '@/api/ai/types';
 import { onLoad } from '@dcloudio/uni-app';
 import UaMarkdown from "@/components/ua-markdown/ua-markdown.vue";
+import { ip } from "@/config/server";
+import type { AuthInfo } from '@/api/auth/types';
 
 const input = ref('');
 const inputHistory = ref('');
@@ -41,84 +43,41 @@ async function getHistoryList() {
 }
 
 //发送搜索请求
-async function handleInputSubmit() {
-	output.value = '';
-	ending.value = false;
-	loading.value = true;
-	createTime.value = '';
-	inputHistory.value = input.value;
-	if (input.value.trim()) {
-		try {
-			// const reader = await sendSearchMessage(inputHistory.value);
-			// if (reader) {
-			// 	while (true) {
-			// 		const { value, done } = await reader.read();
-			// 		if (done) {
-			// 			writing.value = false;
-			// 			if (output.value.trim()) {
-			// 				ending.value = true;
-			// 			}
-			// 			break;
-			// 		} else {
-			// 			const chunk = new TextDecoder().decode(value);
-			// 			let lines = chunk.split('\n');
-			// 			let skipNextLine = false;
-			// 			for (let i = 0; i < lines.length; i++) {
-			// 				if (skipNextLine) {
-			// 					skipNextLine = false;
-			// 					continue;
-			// 				}
-			// 				if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
-			// 					output.value += lines[i].slice(5) + '  \n';
-			// 					skipNextLine = true;
-			// 				} else {
-			// 					output.value += lines[i].replace('data:', '');
-			// 				}
-			// 			}
-			// 			if (output.value) {
-			// 				loading.value = false;
-			// 				writing.value = true;
-			// 			}
-			// 		}
-			// 	}
-			// }
-			const res = await sendSearchMessage(input.value);
-			if (res) {
-			    let lines = res.split('\n');
-			    let skipNextLine = false;
-				
-			    const processLine = (i: number) => {
-			        if (i >= lines.length) {
-			            writing.value = false;
-			            if (output.value.trim()) {
-			                ending.value = true;
-			            }
-			            return;
-			        }
-			        if (skipNextLine) {
-			            skipNextLine = false;
-			            setTimeout(() => processLine(i + 1), 100);
-			            return;
-			        }
-			        if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
-			            output.value += lines[i].slice(5) + '  \n';
-			            skipNextLine = true;
-			        } else {
-			            output.value += lines[i].replace('data:', '');
-			        }
-			
-			        if (output.value) {
-			            loading.value = false;
-			            writing.value = true;
-			        }
-			        setTimeout(() => processLine(i + 1), 10);
-			    };
-			    processLine(0);
-			}
-		} catch (error) {
-			console.error('Error:', error);
-		}
-	}
+function handleInputSubmit() {
+  output.value = '';
+  ending.value = false;
+  loading.value = true;
+  createTime.value = '';
+  inputHistory.value = input.value;
+  const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
+  var socketTask = uni.connectSocket({
+    url: 'ws://' + ip + '/chat/websocket/' + authInfo.userId,
+    complete: ()=> {},
+    fail: () => {
+      console.log('连接失败');
+    }
+  });
+  socketTask.onOpen(function (res) {
+    sendSearchMessage(input.value);
+    input.value = '';
+  })
+  socketTask.onMessage(function (res) {
+    if(res.data === 'END'){
+      socketTask.close({});
+      writing.value = false;
+      ending.value = true;
+    }else if(res.data === 'START'){
+    }else{
+      output.value += res.data;
+      if (output.value) {
+        loading.value = false;
+        writing.value = true;
+      }
+    }
+  })
+  socketTask.onError(function (res) {
+    console.log('WebSocket连接打开失败，请检查！');
+  });
 }
 
 //点击发送按钮
@@ -143,22 +102,11 @@ onMounted(() => {
 	onEvent('messageClicked', handleItemClicked);
 });
 
-//格式化时间
-const formatDate = (dateString: string) => {
-	const options: Intl.DateTimeFormatOptions = {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-		hour: '2-digit',
-		minute: '2-digit',
-		second: '2-digit'
-	};
-	return new Date(dateString).toLocaleDateString('zh-CN', options);
-};
-
 //点击历史记录
 function handleItemClicked(item: any) {
 	show.value = false;
+  loading.value = false;
+  writing.value = false;
 	ending.value = true;
 	input.value = item.question;
 	inputHistory.value = item.question;
@@ -189,7 +137,9 @@ function handleItemClicked(item: any) {
 			<div v-if="loading" class="state">正在努力为您搜索中...</div>
 			<div v-if="writing" class="state">回答中...</div>
 			<div v-if="ending && !createTime" class="state">已完成</div>
-			<div v-if="ending && createTime" class="state">创建时间：{{ formatDate(createTime) }}</div>
+      <div v-if="ending && createTime" class="state">创建时间：
+        <uni-dateformat :date="createTime"></uni-dateformat>
+      </div>
 			<div v-show="writing || ending" class="response">
 				<up-text :text="inputHistory"></up-text>
 				<up-divider :dot="true" lineColor="#409eff"></up-divider>

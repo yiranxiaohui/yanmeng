@@ -8,6 +8,8 @@ import history from './history.vue';
 import type { SearchImage } from '@/api/ai/types';
 import { onMounted, ref, watch } from 'vue';
 import UaMarkdown from "@/components/ua-markdown/ua-markdown.vue";
+import type {AuthInfo} from "@/api/auth/types";
+import {ip} from "@/config/server";
 
 const imageSrc = ref('');
 const input = ref({ questionUrl: '', prompt: '' } as SearchImage);
@@ -17,7 +19,8 @@ const createTime = ref('');
 const loading = ref(false);
 const writing = ref(false);
 const ending = ref(false);
-const show = ref(false);
+const showImage = ref(false);
+const showHistory = ref(false);
 
 //加载历史记录
 onLoad(async () => {
@@ -26,7 +29,7 @@ onLoad(async () => {
 });
 
 //监听历史记录
-watch(show, async (newVal) => {
+watch(showHistory, async (newVal) => {
 	if (newVal) {
 		await getHistoryList();
 	}
@@ -47,11 +50,28 @@ function openCamera() {
 		sourceType: ['camera', 'album'],
 		success: (res) => {
 			imageSrc.value = res.tempFilePaths[0];
+      showImage.value = true;
 		},
 		fail: (err) => {
 			console.error('Error:', err);
 		}
 	});
+}
+
+//裁剪图片
+function openCrop() {
+  showImage.value = true;
+}
+
+//裁剪图片完成
+function handleCrop(e: any) {
+  showImage.value = false;
+  imageSrc.value = e.path;
+}
+
+//取消裁剪
+function cancelCrop() {
+  showImage.value = false;
 }
 
 //处理图片提交
@@ -72,7 +92,7 @@ async function handleImageSubmit() {
 			}
 			if (input.value.questionUrl) {
 				createTime.value = '';
-				await handleInputSubmit();
+        handleInputSubmit();
 			} else {
 				await uni.showToast({
 					title: '上传图片失败，请重试',
@@ -87,87 +107,48 @@ async function handleImageSubmit() {
 }
 
 //发送搜索请求
-async function handleInputSubmit() {
-	try {
-		// const reader = await sendSearchImage(input.value);
-		// if (reader) {
-		// 	while (true) {
-		// 		const { value, done } = await reader.read();
-		// 		if (done) {
-		// 			writing.value = false;
-		// 			if (output.value.trim()) {
-		// 				ending.value = true;
-		// 			}
-		// 			break;
-		// 		} else {
-		// 			const chunk = new TextDecoder().decode(value);
-		// 			let lines = chunk.split('\n');
-		// 			let skipNextLine = false;
-		// 			for (let i = 0; i < lines.length; i++) {
-		// 				if (skipNextLine) {
-		// 					skipNextLine = false;
-		// 					continue;
-		// 				}
-		// 				if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
-		// 					output.value += lines[i].slice(5) + '  \n';
-		// 					skipNextLine = true;
-		// 				} else {
-		// 					output.value += lines[i].replace('data:', '');
-		// 				}
-		// 			}
-		// 			if (output.value) {
-		// 				loading.value = false;
-		// 				writing.value = true;
-		// 			}
-		// 		}
-		// 	}
-		// }
-		const res = await sendSearchImage(input.value);
-		if (res) {
-		    let lines = res.split('\n');
-		    let skipNextLine = false;
-			
-		    const processLine = (i: number) => {
-		        if (i >= lines.length) {
-		            writing.value = false;
-		            if (output.value.trim()) {
-		                ending.value = true;
-		            }
-		            return;
-		        }
-		        if (skipNextLine) {
-		            skipNextLine = false;
-		            setTimeout(() => processLine(i + 1), 100);
-		            return;
-		        }
-		        if (lines[i].startsWith('data:') && i + 1 < lines.length && lines[i + 1].startsWith('data:')) {
-		            output.value += lines[i].slice(5) + '  \n';
-		            skipNextLine = true;
-		        } else {
-		            output.value += lines[i].replace('data:', '');
-		        }
-		
-		        if (output.value) {
-		            loading.value = false;
-		            writing.value = true;
-		        }
-		        setTimeout(() => processLine(i + 1), 10);
-		    };
-		    processLine(0);
-		}
-	} catch (error) {
-		console.error('Error:', error);
-	}
+function handleInputSubmit() {
+  const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
+  var socketTask = uni.connectSocket({
+    url: 'ws://' + ip + '/chat/websocket/' + authInfo.userId,
+    complete: ()=> {},
+    fail: () => {
+      console.log('连接失败');
+    }
+  });
+  socketTask.onOpen(function (res) {
+    if (!input.value.prompt) {
+      input.value.prompt = '请解答这道题目或者说明这张图片';
+    }
+    sendSearchImage(input.value);
+  })
+  socketTask.onMessage(function (res) {
+    if(res.data === 'END'){
+      socketTask.close({});
+      writing.value = false;
+      ending.value = true;
+    }else if(res.data === 'START'){
+    }else{
+      output.value += res.data;
+      if (output.value) {
+        loading.value = false;
+        writing.value = true;
+      }
+    }
+  })
+  socketTask.onError(function (res) {
+    console.log('WebSocket连接打开失败，请检查！');
+  });
 }
 
 //点击历史记录
 function open() {
-	show.value = true;
+	showHistory.value = true;
 }
 
 //关闭历史记录
 function close() {
-	show.value = false;
+	showHistory.value = false;
 }
 
 //监听历史记录点击
@@ -175,22 +156,11 @@ onMounted(() => {
 	onEvent('imageClicked', handleItemClicked);
 });
 
-//格式化时间
-const formatDate = (dateString: string) => {
-	const options: Intl.DateTimeFormatOptions = {
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-		hour: '2-digit',
-		minute: '2-digit',
-		second: '2-digit'
-	};
-	return new Date(dateString).toLocaleDateString('zh-CN', options);
-};
-
 //点击历史记录
 function handleItemClicked(item: any) {
-	show.value = false;
+	showHistory.value = false;
+  loading.value = false;
+  writing.value = false;
 	ending.value = true;
 	imageSrc.value = item.questionUrl;
 	input.value.prompt = item.question;
@@ -204,6 +174,9 @@ function handleItemClicked(item: any) {
 		<div class="selectImage" @click="openCamera" v-if="!imageSrc">
 			<up-icon class="plus" name="plus" color="#2979ff" size="40"></up-icon>
 		</div>
+    <up-overlay :show="showImage">
+      <ksp-cropper mode="free" :width="200" :height="140" :url="imageSrc" @cancel="cancelCrop" @ok="handleCrop"></ksp-cropper>
+    </up-overlay>
 		<up-image class="image" v-if="imageSrc" :src="imageSrc" height="200px" mode="aspectFit">
 			<template v-slot:loading>
 				<up-loading-icon color="#2979ff"></up-loading-icon>
@@ -214,10 +187,30 @@ function handleItemClicked(item: any) {
 				@keydown.enter="handleInputSubmit" maxlength="1000"></textarea>
 		</div>
 		<div class="operate" v-if="imageSrc">
-			<up-button class="button" :disabled="loading" :loading="loading" loadingText="加载中"
-				@click="openCamera">重新选择</up-button>
-			<up-button class="button" type="primary" :disabled="loading" :loading="loading" loadingText="加载中"
-				@click="handleImageSubmit">开始搜题</up-button>
+			<up-button
+          class="button"
+          :disabled="loading||writing"
+          :loading="loading||writing"
+          loadingText="加载中"
+          @click="openCamera"
+      >重新选择
+      </up-button>
+      <up-button class="button"
+          :disabled="loading||writing"
+          :loading="loading||writing"
+          loadingText="加载中"
+          @click="openCrop"
+      >裁剪图片
+      </up-button>
+			<up-button
+          class="button"
+          type="primary"
+          :disabled="loading||writing"
+          :loading="loading||writing"
+          loadingText="加载中"
+          @click="handleImageSubmit"
+      >开始搜题
+      </up-button>
 		</div>
 		<div class="aiResponse">
 			<div v-if="loading" class="load">
@@ -229,7 +222,9 @@ function handleItemClicked(item: any) {
 			<div v-if="loading" class="state">正在努力为您搜索中...</div>
 			<div v-if="writing" class="state">回答中...</div>
 			<div v-if="ending && !createTime" class="state">已完成</div>
-			<div v-if="ending && createTime" class="state">创建时间：{{ formatDate(createTime) }}</div>
+			<div v-if="ending && createTime" class="state">创建时间：
+        <uni-dateformat :date="createTime"></uni-dateformat>
+      </div>
 			<div v-show="writing || ending" class="response">
 				<ua-markdown :source="output" />
 			</div>
@@ -239,7 +234,7 @@ function handleItemClicked(item: any) {
 				<span>历史记录</span>
 			</button>
 		</div>
-		<up-popup :show="show" mode="right" @close="close" @open="open" closeable>
+		<up-popup :show="showHistory" mode="right" @close="close" @open="open" closeable>
 			<history :historyList="historyList" />
 		</up-popup>
 	</div>
