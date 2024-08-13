@@ -211,6 +211,12 @@
 			"style": {
 				"navigationBarTitleText": "聊天"
 			}
+		},
+		{
+			"path": "pages/my/article/list/index",
+			"style": {
+				"navigationBarTitleText": "我的帖子"
+			}
 		}
 	],
 	"tabBar": {

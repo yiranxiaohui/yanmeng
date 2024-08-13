@@ -42,3 +42,10 @@ export const getArticleRecommendList = () => {
         method: 'GET',
     })
 }
+
+export const getArticleList = () => {
+    return request({
+        url: '/article/list',
+        method: 'GET',
+    })
+}

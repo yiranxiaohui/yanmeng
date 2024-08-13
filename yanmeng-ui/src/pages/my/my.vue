@@ -12,13 +12,22 @@ const showVersion = ref(false)
 onShow(() => {
 
 })
+
+const navTo = (index: number) => {
+	if(index == 1) {
+		uni.navigateTo({
+			url: '/pages/my/article/list/index'
+		});
+	}
+}
+
 </script>
 
 <template>
   <view class="content">
 	<yInfo></yInfo>
 	<view class="user">
-		<y-icon name="tiezi" :size="28" text="帖子"></y-icon>
+		<y-icon name="tiezi" :size="28" text="帖子" @click="navTo(1)"></y-icon>
 		<y-icon name="pinglun" :size="28" text="评论"></y-icon>
 		<y-icon name="shoucangjia" :size="28" text="收藏"></y-icon>
 		<y-icon name="zanguo" :size="28" text="赞过"></y-icon>

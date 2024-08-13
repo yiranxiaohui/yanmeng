@@ -99,6 +99,7 @@ public class ArticleServiceImpl implements ArticleService {
         userArticleDTO.setArticle(articleDTO);
         TUserArticle tUserArticle = userArticleBaseService.getOne(new QueryWrapper().eq("article_id", articleId));
         articleDTO.setLikeNum(getLikeNum(articleId));
+        articleDTO.setIsLike(checkIsLike(tUserArticle.getUserId(), articleId));
 //        userArticleDTO.setReview(getReviewDTO(articleId));
         if(!ObjectUtils.isEmpty(tUserArticle)){
             userArticleDTO.setUser(userService.getUserDTO(tUserArticle.getUserId()));
