@@ -4,3 +4,23 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+sqlx = { version = "0.6.3", features = [
+    "runtime-tokio-native-tls",
+    "mysql",
+    "chrono",
+    "json",
+    "macros",
+    "decimal"
+] }
+tokio = { version = "1.39.2", features = ["full"] }
+chrono = { version = "0.4.38", features = ["serde"] }
+serde = { version = "1.0.207", features = ["derive"] }
+serde_json = "1.0.124"
+toml = "0.8.19"
+linfa = "0.6.1"
+ndarray = "0.15.6"
+ndarray-linalg = "0.15.0"
+sprs = "0.11.1"
+
+[target.'cfg(unix)'.dependencies]
+openssl = { version = "0.10.66", features = ["vendored"] }

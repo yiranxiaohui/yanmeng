@@ -1,0 +1,6 @@
+[mysql]
+username = "yanmeng"
+password = "yanmeng"
+url = "120.25.125.227"
+port = "3307"
+database = "yanmeng"
