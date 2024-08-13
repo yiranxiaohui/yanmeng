@@ -26,7 +26,11 @@ import reactor.core.publisher.Mono;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
+
+import static jdk.javadoc.internal.doclets.formats.html.markup.HtmlStyle.block;
 
 @Service
 @RequiredArgsConstructor
@@ -111,15 +115,29 @@ public class ArticleServiceImpl implements ArticleService {
     @Override
     public List<UserArticleDTO> getRecommendList() {
         Long userId = (Long) request.getAttribute("userId");
-        WebClient webClient = WebClient.create();
-        Mono<ArticleListDTO> mono = webClient.get()
-                .uri("http://120.25.125.227:16800/article/recommend?user_id=" + userId)
-                .retrieve()
-                .bodyToMono(ArticleListDTO.class);
-        ArticleListDTO block = mono.block();
-        if (block != null) {
-            List<TArticle> tArticleList = articleBaseService.listByIds(block.getList());
-            return getUserArticleDTOList(tArticleList);
+        if(checkUserIsLike(userId)) {
+            WebClient webClient = WebClient.create();
+            Mono<ArticleListDTO> mono = webClient.get()
+                    .uri("http://120.25.125.227:16800/article/recommend?user_id=" + userId)
+                    .retrieve()
+                    .bodyToMono(ArticleListDTO.class);
+            ArticleListDTO block = mono.block();
+            if (block != null) {
+                List<TArticle> tArticleList = articleBaseService.listByIds(block.getList());
+                return getUserArticleDTOList(tArticleList);
+            }
+        } else {
+            List<TArticle> list = articleBaseService.list();
+            if(!list.isEmpty()) {
+                List<Long> idList = list.stream().map(TArticle::getId).toList();
+                int size = list.size();
+                List<Long> longs = idList;
+                if(size > 5){
+                    longs = randomSelect(idList, 5);
+                }
+                List<TArticle> tArticleList = articleBaseService.listByIds(longs);
+                return getUserArticleDTOList(tArticleList);
+            }
         }
         return null;
     }
@@ -194,6 +212,11 @@ public class ArticleServiceImpl implements ArticleService {
         return articleDTOList;
     }
 
+    /**
+     * 检查用户是否喜欢该文章
+     * @param articleId 文章ID
+     * @return 判断值
+     */
     public boolean checkIsLike(Long articleId) {
         Long userId = (Long) request.getAttribute("userId");
         return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId).eq("article_id", articleId));
@@ -204,5 +227,30 @@ public class ArticleServiceImpl implements ArticleService {
         if(articleReviewList.isEmpty()) return null;
         List<TReview> tReviews = reviewBaseService.listByIds(articleReviewList.stream().map(TArticleReview::getReviewId).toList());
         return ArticleMapper.INSTANCE.toReviewDTOList(tReviews);
+    }
+
+    /**
+     * 检查用户是否点赞过文章
+     * @return 判断
+     */
+    public boolean checkUserIsLike(Long userId) {
+        return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId));
+    }
+
+    /**
+     * 在没有用户基础数据的时候，利用洗牌算法，进行随机推荐
+     * @param list 文章列表
+     * @return 随机推荐后的文章列表
+     */
+    public List<Long> randomSelect(List<Long> list, int n) {
+        Random random = new Random();
+        List<Long> tempList = new ArrayList<>(list);
+        // Fisher-Yates 洗牌算法应用在前 n 个元素
+        for (int i = 0; i < n; i++) {
+            int randomIndex = i + random.nextInt(tempList.size() - i);
+            Collections.swap(tempList, i, randomIndex);
+        }
+        // 返回前 n 个元素
+        return tempList.subList(0, n);
     }
 }
