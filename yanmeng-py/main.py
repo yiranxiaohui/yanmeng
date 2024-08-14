@@ -28,8 +28,11 @@ def get(user_id):
 
 @app.get("/article/recommend")
 def get_article_list(user_id: int):
-    list = get(user_id)
-    return {"list": list}
+    return {
+        "code": 200,
+        "msg": "获取成功！",
+        "data": get(user_id)
+    }
 
 
 if __name__ == '__main__':

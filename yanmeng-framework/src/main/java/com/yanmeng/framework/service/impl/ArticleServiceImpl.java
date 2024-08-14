@@ -1,7 +1,9 @@
 package com.yanmeng.framework.service.impl;
 
+import com.alibaba.fastjson2.JSON;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.*;
+import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
@@ -24,11 +26,9 @@ import org.springframework.util.ObjectUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -97,13 +97,13 @@ public class ArticleServiceImpl implements ArticleService {
         Long userId = (Long) request.getAttribute("userId");
         if(checkUserIsLike(userId)) {
             WebClient webClient = WebClient.create();
-            Mono<ArticleListDTO> mono = webClient.get()
+            Result<List<Long>> result = new Result<>();
+            Mono<String> mono = webClient.get()
                     .uri("http://120.25.125.227:16800/article/recommend?user_id=" + userId)
-                    .retrieve()
-                    .bodyToMono(ArticleListDTO.class);
-            ArticleListDTO block = mono.block();
-            if (block != null) {
-                List<TArticle> tArticleList = articleBaseService.listByIds(block.getList());
+                    .retrieve().bodyToMono(String.class);
+            Result<List<Long>> ids = JSON.parseObject(mono.block(), result.getClass().getGenericSuperclass());
+            if (ids != null) {
+                List<TArticle> tArticleList = articleBaseService.listByIds(ids.getData());
                 return getUserArticleDTOList(tArticleList);
             }
         } else {
