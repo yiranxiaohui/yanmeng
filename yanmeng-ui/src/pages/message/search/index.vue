@@ -42,13 +42,15 @@ const toChat = (id : string) => {
             <up-search @click="search" @search="search" @custom="search" placeholder="请输入你需要查找的关键字" bgColor="white" v-model="keyword"></up-search>
         </view>
         <view class="list">
-            <view class="item" v-for="(item, index) in userList" @click="toChat(item.id)">
-                <view class="avatar">
-                    <up-avatar :src="item.avatar"></up-avatar>
-                </view>
-                <view class="center">
-                    <up-text :text="item.nickname"></up-text>
-                    <up-text :text="item.username"></up-text>
+            <view class="item" v-for="(item, index) in userList">
+                <view class="left" @click="toChat(item.id)">
+                    <view class="avatar">
+                        <up-avatar :src="item.avatar"></up-avatar>
+                    </view>
+                    <view class="center">
+                        <up-text :text="item.nickname"></up-text>
+                        <up-text :text="item.username"></up-text>
+                    </view>
                 </view>
                 <view class="right">
                     <up-button @click="follow(item.id)" icon="plus" style="height: 42%; width: 90%;" :plain="true" type="primary" shape="circle" text="关注"></up-button>
@@ -64,6 +66,7 @@ page {
     width: 100%;
 }
 .content {
+    min-height: 100%;
     background-color: whitesmoke;
     width: 100%;
     display: flex;
@@ -88,17 +91,22 @@ page {
             height: 70px;
             display: flex;
             margin-bottom: 2%;
-            display: flex;
             border-radius: 15px;
-            .avatar {
-                width: 20%;
+            .left {
                 display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            .center {
-                width: 60%;
-                padding: 2%;
+                width: 75%;
+                .avatar {
+                    width: 20%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .center {
+                    display: flex;
+                    flex-direction: column;
+                    width: 60%;
+                    padding: 2%;
+                }
             }
             .right {
                 display: flex;

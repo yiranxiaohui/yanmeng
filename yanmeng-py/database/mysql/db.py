@@ -5,7 +5,7 @@ import pandas as pd
 def get_likes_data_from_database():
     conn = mysql.connector.connect(
         host="120.25.125.227",
-        port="3307",
+        port="16306",
         user="yanmeng",
         password="yanmeng",
         database="yanmeng"
