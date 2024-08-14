@@ -1,9 +1,7 @@
 package com.yanmeng.framework.domain.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import com.yanmeng.common.domain.Result;
+import lombok.*;
 
 import java.util.List;
 
@@ -12,7 +10,7 @@ import java.util.List;
 @NoArgsConstructor
 @ToString
 public class ArticleListDTO {
-
-    private List<Long> list;
-
+    private Integer code;
+    private String msg;
+    private List<Long> data;
 }

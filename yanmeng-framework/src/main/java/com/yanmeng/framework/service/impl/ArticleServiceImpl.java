@@ -97,13 +97,14 @@ public class ArticleServiceImpl implements ArticleService {
         Long userId = (Long) request.getAttribute("userId");
         if(checkUserIsLike(userId)) {
             WebClient webClient = WebClient.create();
-            Result<List<Long>> result = new Result<>();
-            Mono<String> mono = webClient.get()
+            Result<ArrayList<Long>> result = new Result<>();
+            Mono<ArticleListDTO> mono = webClient.get()
                     .uri("http://120.25.125.227:16800/article/recommend?user_id=" + userId)
-                    .retrieve().bodyToMono(String.class);
-            Result<List<Long>> ids = JSON.parseObject(mono.block(), result.getClass().getGenericSuperclass());
-            if (ids != null) {
-                List<TArticle> tArticleList = articleBaseService.listByIds(ids.getData());
+                    .retrieve()
+                    .bodyToMono(ArticleListDTO.class);
+            ArticleListDTO articleListDTO = mono.block();
+            if(!ObjectUtils.isEmpty(articleListDTO) && articleListDTO.getCode() == 200) {
+                List<TArticle> tArticleList = articleBaseService.listByIds(articleListDTO.getData());
                 return getUserArticleDTOList(tArticleList);
             }
         } else {
