@@ -302,9 +302,9 @@ insert into t_article values (1234568, '世界，你好3！', 'Flexbox布局也�
 
 drop table if exists t_user_article;
 create table t_user_article (
-    id bigint not null primary key comment 'ID',
-    user_id bigint not null comment '用户ID',
-    article_id bigint not null comment '文章ID'
+    id bigint primary key comment 'ID',
+    user_id bigint comment '用户ID',
+    article_id bigint comment '文章ID'
 ) engine = InnoDB default charset = utf8mb4 comment '用户文章表';
 
 drop table if exists t_article_like;
@@ -460,7 +460,8 @@ create table t_subject (
     id bigint not null primary key comment '题单ID',
     name varchar(64) not null comment '题单名',
     level int not null comment '级别',
-    parent_id bigint comment '父题单ID'
+    parent_id bigint comment '父题单ID',
+    picture varchar(255) comment '图片链接'
 ) engine = InnoDB charset = utf8mb4 comment '题单表';
 
 drop table if exists t_subject_question;

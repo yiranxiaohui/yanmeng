@@ -9,7 +9,7 @@ import com.yanmeng.common.domain.entity.TSchool;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.domain.School;
 import com.yanmeng.domain.SchoolInfo;
-import lombok.Data;
+import com.yanmeng.domain.SimpSchool;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,26 +55,25 @@ public class SchoolTest {
 
     @Test
     public void test02() throws IOException {
-//        for(int n = 1; n < 2; n++){
-//            String url = "https://api.kaoyanvip.cn/ytky/v2/school/?type=" + n;
-//            String body = HttpRequest.get(url).execute().body();
-//            Result result = JSON.parseObject(body, Result.class);
-//            String jsonString = JSON.toJSONString(result.getData());
-//            List<School> schoolList = JSON.parseArray(jsonString, School.class);
-//            schoolList.forEach(i -> {
-//                TSchool school = TSchool.builder()
-//                        .id(SnowflakeUtils.createId())
-//                        .level(i.level)
-//                        .name(i.name)
-//                        .alpha(i.alpha)
-//                        .type(i.get_level_display)
-//                        .build();
-//                long count = schoolBaseService.count(new QueryWrapper().eq("name", school.getName()));
-//                if(count < 1){
-//                    schoolBaseService.save(school);
-//                }
-//            });
-//        }
+        for(int n = 1; n < 2; n++){
+            String url = "https://api.kaoyanvip.cn/ytky/v2/school/?type=" + n;
+            String body = HttpRequest.get(url).execute().body();
+            SimpSchool school = JSON.parseObject(body, SimpSchool.class);
+            List<SimpSchool.DataDTO> data = school.getData();
+            data.forEach(i -> {
+                TSchool tSchool = TSchool.builder()
+                        .id(SnowflakeUtils.createId())
+                        .level(i.getLevel())
+                        .name(i.getName())
+                        .alpha(i.getAlpha())
+                        .type(i.getGet_level_display())
+                        .build();
+                long count = schoolBaseService.count(new QueryWrapper().eq("name", tSchool.getName()));
+                if(count < 1){
+                    schoolBaseService.save(tSchool);
+                }
+            });
+        }
     }
 
     @Test

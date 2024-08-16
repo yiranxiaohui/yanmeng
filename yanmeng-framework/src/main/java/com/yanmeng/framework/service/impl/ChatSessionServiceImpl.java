@@ -61,9 +61,11 @@ public class ChatSessionServiceImpl implements ChatSessionService {
             });
             sessionDTOList.sort(Comparator.comparing(o -> o.getLatestMessage().getSendTime()));
             return sessionDTOList;
-        } else {
-            throw new GlobalException(Status.GETERROR);
         }
+//        else {
+//            throw new GlobalException(Status.GETERROR);
+//        }
+        return null;
     }
 
     /**
