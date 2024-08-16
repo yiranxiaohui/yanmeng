@@ -36,6 +36,7 @@ public class ChatSessionServiceImpl implements ChatSessionService {
     @Override
     public List<SessionDTO> getSessionList() {
         Long userId = (Long) request.getAttribute("userId");
+        // 获取有关用户的会话列表，包括对方和我方
         List<TChatSession> sessionList = chatSessionBaseService.list(new QueryWrapper().eq("user_id", userId));
         sessionList.addAll(chatSessionBaseService.list(new QueryWrapper().eq("opposite_id", userId)));
         if(!ObjectUtils.isEmpty(sessionList)){
@@ -48,6 +49,7 @@ public class ChatSessionServiceImpl implements ChatSessionService {
                     tUser = userBaseService.getOne(new QueryWrapper().eq("id", i.getUserId()));
                 }
                 UserDTO userDTO = UserMapper.INSTANCE.toUserDTO(tUser);
+                // 获取会话
                 SessionDTO sessionDTO = SessionDTO.builder().sessionId(i.getSessionId()).opposite(userDTO).build();
                 TSessionMessage tSessionMessage = sessionMessageBaseService.getOne(new QueryWrapper()
                         .eq("session_id", i.getSessionId()).orderBy("send_time", false));
@@ -59,12 +61,10 @@ public class ChatSessionServiceImpl implements ChatSessionService {
                 }
                 sessionDTOList.add(sessionDTO);
             });
+            if (sessionDTOList.isEmpty()) return null;
             sessionDTOList.sort(Comparator.comparing(o -> o.getLatestMessage().getSendTime()));
             return sessionDTOList;
         }
-//        else {
-//            throw new GlobalException(Status.GETERROR);
-//        }
         return null;
     }
 
