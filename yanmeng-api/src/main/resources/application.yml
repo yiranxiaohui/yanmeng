@@ -105,3 +105,7 @@ yanmeng:
     access-key-secret: drdOFzEckbgDvT8MY3X0hsOuaMR15F
     # 阿里云oss的bucketName，新建的文件名称
     bucket-name: yanmengoss
+emqx:
+  broker: tcp://120.25.125.227:18182
+  username: Server
+  password: 123456

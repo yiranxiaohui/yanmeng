@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
  * 菜单表 实体类。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Data
 @Builder
@@ -62,7 +62,7 @@ public class TMenu implements Serializable {
     private Integer sort;
 
     /**
-     * 菜单是否显示
+     * 菜单是否隐藏
      */
     private Boolean hidden;
 

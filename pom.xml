@@ -156,7 +156,11 @@
                 <artifactId>okhttp</artifactId>
                 <version>4.9.3</version>
             </dependency>
-
+            <dependency>
+                <groupId>org.eclipse.paho</groupId>
+                <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
+                <version>1.2.2</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

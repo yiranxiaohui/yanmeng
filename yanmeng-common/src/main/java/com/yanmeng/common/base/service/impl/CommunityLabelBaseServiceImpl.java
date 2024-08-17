@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 社区标签表 服务层实现。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Service
 public class CommunityLabelBaseServiceImpl extends ServiceImpl<CommunityLabelBaseMapper, TCommunityLabel> implements CommunityLabelBaseService {

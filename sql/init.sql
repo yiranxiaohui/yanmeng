@@ -638,14 +638,14 @@ create table t_article_review (
 
 drop table if exists t_course;
 CREATE TABLE t_course (
-                          id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT '课程',
-                          course_name VARCHAR(255) COMMENT '课程名',
-                          description VARCHAR(255) COMMENT '课程描述',
-                          create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-                          update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间'
+    id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT COMMENT '课程',
+    name VARCHAR(255) COMMENT '课程名',
+    description VARCHAR(255) COMMENT '课程描述',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间'
 ) ENGINE = InnoDB CHARSET = utf8mb4 COMMENT '课程';
 
-INSERT INTO t_course (course_name, description)
+INSERT INTO t_course (name, description)
 VALUES
     ('1小时爆杀考研数学概念题', NULL),
     ('100句学完5500考研单词（真人带背串讲版）', NULL),

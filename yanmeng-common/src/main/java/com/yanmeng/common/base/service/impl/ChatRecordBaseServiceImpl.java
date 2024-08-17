@@ -7,10 +7,10 @@ import com.yanmeng.common.base.service.ChatRecordBaseService;
 import org.springframework.stereotype.Service;
 
 /**
- *  服务层实现。
+ * 对话记录 服务层实现。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Service
 public class ChatRecordBaseServiceImpl extends ServiceImpl<ChatRecordBaseMapper, TChatRecord> implements ChatRecordBaseService {

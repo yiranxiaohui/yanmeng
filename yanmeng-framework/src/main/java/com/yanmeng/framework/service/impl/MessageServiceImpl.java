@@ -33,6 +33,7 @@ public class MessageServiceImpl implements MessageService {
                 .isDel(false)
                 .build();
         sessionMessageBaseService.save(tSessionMessage);
+
     }
 
     @Override

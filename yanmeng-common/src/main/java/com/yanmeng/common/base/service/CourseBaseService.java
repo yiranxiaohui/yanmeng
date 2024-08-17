@@ -4,10 +4,10 @@ import com.mybatisflex.core.service.IService;
 import com.yanmeng.common.domain.entity.TCourse;
 
 /**
- * 课程表 服务层。
+ * 课程 服务层。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 public interface CourseBaseService extends IService<TCourse> {
 

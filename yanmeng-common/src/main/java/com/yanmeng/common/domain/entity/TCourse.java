@@ -1,6 +1,7 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -12,10 +13,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 课程表 实体类。
+ * 课程 实体类。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Data
 @Builder
@@ -27,38 +28,28 @@ public class TCourse implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 课程ID
+     * 课程
      */
-    @Id
+    @Id(keyType = KeyType.Auto)
     private Long id;
 
     /**
-     * 课程标题
+     * 课程名
      */
-    private String title;
+    private String courseName;
 
     /**
-     * 课程简介
+     * 课程描述
      */
     private String description;
 
     /**
-     * 视频封面地址
+     * 创建时间
      */
-    private String cover;
+    private LocalDateTime createTime;
 
     /**
-     * 课程地址
-     */
-    private String url;
-
-    /**
-     * 上传时间
-     */
-    private LocalDateTime uploadTime;
-
-    /**
-     * 最后更新时间
+     * 修改时间
      */
     private LocalDateTime updateTime;
 

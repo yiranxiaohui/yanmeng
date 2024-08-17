@@ -63,6 +63,7 @@
     "jest": "27.0.4",
     "jest-environment-node": "27.5.1",
     "moment": "^2.29.4",
+    "mqtt": "^5.10.0",
     "postcss": "^8.1.0",
     "sass": "^1.70.0",
     "sass-loader": "10",

@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TSchool;
  * 学校表 服务层。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 public interface SchoolBaseService extends IService<TSchool> {
 

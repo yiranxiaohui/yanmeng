@@ -1,5 +1,6 @@
 package com.yanmeng.framework.service.impl;
 
+import cn.hutool.core.date.DateTime;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.ChatSessionBaseService;
 import com.yanmeng.common.base.service.SessionMessageBaseService;
@@ -61,8 +62,12 @@ public class ChatSessionServiceImpl implements ChatSessionService {
                 }
                 sessionDTOList.add(sessionDTO);
             });
-            if (sessionDTOList.isEmpty()) return null;
-            sessionDTOList.sort(Comparator.comparing(o -> o.getLatestMessage().getSendTime()));
+            sessionDTOList.sort(Comparator.comparing(o -> {
+                if(o.getLatestMessage() == null || o.getLatestMessage().getSendTime() == null){
+                    return DateTime.now().toString();
+                }
+                return o.getLatestMessage().getSendTime();
+            }));
             return sessionDTOList;
         }
         return null;

@@ -41,6 +41,7 @@ onShow(() => {
 	getCourseList()
 		.then(res => {
 		    courseList.value = res as Course[]
+			console.log(courseList.value);
 		})
 })
 </script>
@@ -73,7 +74,7 @@ onShow(() => {
 					<u-image :src="item.cover" width="80" height="100"></u-image>
 				</view>
 				<view>
-					<up-text class="text" :text="item.title" :bold="true"></up-text>
+					<up-text class="text" :text="item.course_name" :bold="true"></up-text>
 					<up-text class="text" :text="item.description" type="info" size="12"></up-text>
 					<up-text class="text" text="￥0" type="success"></up-text>
 					<up-text class="text" text="10人参加" type="info"></up-text>
