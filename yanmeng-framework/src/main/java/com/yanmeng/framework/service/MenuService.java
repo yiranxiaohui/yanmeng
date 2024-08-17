@@ -10,5 +10,4 @@ public interface MenuService {
 
     List<Route> getMenuRouteList();
 
-
 }

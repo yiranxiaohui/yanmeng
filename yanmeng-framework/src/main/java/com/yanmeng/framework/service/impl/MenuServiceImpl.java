@@ -74,10 +74,12 @@ public class MenuServiceImpl implements MenuService {
                         .build();
                 routeMap.put(i.getId(), route);
                 List<Long> roleIdList = menuRoleBaseService.list(new QueryWrapper().eq("menu_id", i.getId())).stream().map(TMenuRole::getRoleId).toList();
-                List<TRole> roleList = roleBaseService.listByIds(roleIdList);
-                route.getMeta().getRoles().addAll(roleList.stream().map(TRole::getCode).toList());
-                Route parent = routeMap.get(i.getParentId());
-                if(!ObjectUtils.isEmpty(parent)) parent.getChildren().add(route);
+                if(!CollectionUtils.isEmpty(roleIdList)){//增加程序健壮性
+                    List<TRole> roleList = roleBaseService.listByIds(roleIdList);
+                    route.getMeta().getRoles().addAll(roleList.stream().map(TRole::getCode).toList());
+                    Route parent = routeMap.get(i.getParentId());
+                    if(!ObjectUtils.isEmpty(parent)) parent.getChildren().add(route);
+                }
             });
         }
         routeMap.forEach((k, v) -> {

@@ -105,3 +105,18 @@ yanmeng:
     access-key-secret: drdOFzEckbgDvT8MY3X0hsOuaMR15F
     # 阿里云oss的bucketName，新建的文件名称
     bucket-name: yanmengoss
+knife4j:
+  enable: true
+  openapi:
+    title: 用户管理接口文档
+    description: "用户管理接口文档"
+    email: 2113239898@qq.com
+    concat: OpenX
+    url: http://120.25.125.227
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.yanmeng.controller

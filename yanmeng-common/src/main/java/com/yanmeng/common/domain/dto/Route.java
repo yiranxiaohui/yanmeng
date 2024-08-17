@@ -11,6 +11,7 @@ import java.util.List;
 @Schema(description = "路由对象")
 public class Route {
 
+
     @Schema(description = "路由路径")
     private String path;
 
