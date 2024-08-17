@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import uni from "@dcloudio/vite-plugin-uni";
+import path from "path";
 // import alias from "@rollup/plugin-alias";
 // import path from "path";
 
@@ -15,6 +16,21 @@ export default defineConfig({
   // build:{
   //   rollupOptions:{
   //     external:['eventsource']
+  //   }
+  // }
+  build: {
+    rollupOptions: {
+      external: ['mqtt'],
+      output: {
+        globals: {
+          mqtt: 'mqtt'  // 这里明确指定 mqtt 模块的全局变量名
+        }
+      }
+    }
+  },
+  // resolve: {
+  //   alias: {
+  //     'mqtt': path.resolve(__dirname, 'node_modules/mqtt/dist/mqtt.js')
   //   }
   // }
 });
