@@ -748,3 +748,5 @@ VALUES
     ('9.01.函数与极限第五节极限运算法则（P9）', 'http://120.25.125.227:19000/yanmeng/video/%E8%80%83%E7%A0%94%E6%95%B0%E5%AD%A6%E6%AD%A6%E5%BF%A0%E7%A5%A5%20%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A60%E5%9F%BA%E7%A1%80%E8%AF%BE/9.01.%E5%87%BD%E6%95%B0%E4%B8%8E%E6%9E%81%E9%99%90%E7%AC%AC%E4%BA%94%E8%8A%82%20%E6%9E%81%E9%99%90%E8%BF%90%E7%AE%97%E6%B3%95%E5%88%99%28P9%29.mp4', 7);
 
 
+alter table t_course
+    add img_url varchar(1024) null comment '封面';
