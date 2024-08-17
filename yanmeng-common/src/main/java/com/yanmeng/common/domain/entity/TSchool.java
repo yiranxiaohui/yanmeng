@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 学校表 实体类。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Data
 @Builder
@@ -38,6 +38,16 @@ public class TSchool implements Serializable {
     private String name;
 
     /**
+     * 介绍
+     */
+    private String introduction;
+
+    /**
+     * 奖学金
+     */
+    private String scholarship;
+
+    /**
      * 排序
      */
     private Integer level;
@@ -56,6 +66,11 @@ public class TSchool implements Serializable {
      * 所在地
      */
     private String province;
+
+    /**
+     * 是否是考研院校
+     */
+    private Boolean isGraduateSchool;
 
     /**
      * 校徽路径
@@ -78,20 +93,5 @@ public class TSchool implements Serializable {
      * 是否是双一流
      */
     private Boolean isGood;
-
-    /**
-     * 是否是考研院校
-     */
-    private Boolean isGraduateSchool;
-
-    /**
-     * 介绍
-     */
-    private String introduction;
-
-    /**
-     * 奖学金
-     */
-    private String scholarship;
 
 }

@@ -40,6 +40,7 @@ const send = () => {
     sendChatMessage(
         input.value,
         sessionId.value,
+        oppositeId.value
     ).then(() => {
         input.value = '';
         getSessionMessageList(sessionId.value)

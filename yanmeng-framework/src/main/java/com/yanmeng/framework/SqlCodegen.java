@@ -12,7 +12,7 @@ import com.zaxxer.hikari.HikariDataSource;
 public class SqlCodegen {
     public static void main(String[] args) {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:mysql://120.25.125.227:3307/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
+        dataSource.setJdbcUrl("jdbc:mysql://120.25.125.227:16306/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
         dataSource.setUsername("yanmeng");
         dataSource.setPassword("yanmeng");
 

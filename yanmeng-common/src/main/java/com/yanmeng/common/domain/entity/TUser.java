@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
  * 用户表 实体类。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Data
 @Builder
@@ -73,7 +73,7 @@ public class TUser implements Serializable {
     private String email;
 
     /**
-     * 账号状态（1启用、1停用）
+     * 账号状态（1启用、0停用）
      */
     private Boolean status;
 

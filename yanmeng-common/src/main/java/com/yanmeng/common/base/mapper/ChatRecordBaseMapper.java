@@ -4,10 +4,10 @@ import com.mybatisflex.core.BaseMapper;
 import com.yanmeng.common.domain.entity.TChatRecord;
 
 /**
- *  映射层。
+ * 对话记录 映射层。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 public interface ChatRecordBaseMapper extends BaseMapper<TChatRecord> {
 

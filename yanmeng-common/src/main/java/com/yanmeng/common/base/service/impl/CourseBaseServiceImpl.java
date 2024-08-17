@@ -7,10 +7,10 @@ import com.yanmeng.common.base.service.CourseBaseService;
 import org.springframework.stereotype.Service;
 
 /**
- * 课程表 服务层实现。
+ * 课程 服务层实现。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 @Service
 public class CourseBaseServiceImpl extends ServiceImpl<CourseBaseMapper, TCourse> implements CourseBaseService {

@@ -1,3 +1,4 @@
+import type { AuthInfo } from "@/api/auth/types";
 
 export const checkLoginStatus = () => {
     const authInfo = uni.getStorageSync('authInfo');
@@ -17,5 +18,12 @@ export const getAuthInfo = () => {
     const authInfo = uni.getStorageSync('authInfo');
     if(Object.keys(authInfo).length != 0){
         return authInfo
+    }
+}
+
+export const getUserId = () => {
+    const authInfo = getAuthInfo() as AuthInfo;
+    if(authInfo != null) {
+        return authInfo.userId
     }
 }

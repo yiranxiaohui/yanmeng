@@ -4,10 +4,10 @@ import com.mybatisflex.core.BaseMapper;
 import com.yanmeng.common.domain.entity.TCourse;
 
 /**
- * 课程表 映射层。
+ * 课程 映射层。
  *
  * @author admin
- * @since 2024-08-12
+ * @since 2024-08-17
  */
 public interface CourseBaseMapper extends BaseMapper<TCourse> {
 
