@@ -36,7 +36,7 @@ public class TCourse implements Serializable {
     /**
      * 课程名
      */
-    private String courseName;
+    private String name;
 
     /**
      * 课程描述

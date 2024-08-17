@@ -1,9 +1,8 @@
 export type Course = {
     id: number,
-    course_name: string,
+    name: string,
     description: string,
     cover: string,
-    url: string,
-    uploadTime: string,
+    createTime: string,
     updateTime: string
 }

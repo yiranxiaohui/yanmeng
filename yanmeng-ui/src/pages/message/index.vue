@@ -47,11 +47,11 @@ const init = () => {
                         </view>
                         <view class="center">
                             <up-text :text="item.opposite.nickname" :bold="true"></up-text>
-                            <up-text :text="item.latestMessage.content"></up-text>
+                            <up-text v-if="item.latestMessage != null" :text="item.latestMessage.content"></up-text>
                         </view>
                         <view class="right">
-                            <!-- <up-text :text="item.latestMessage.sendTime"></up-text> -->
-							<uni-dateformat :date="item.latestMessage.sendTime"></uni-dateformat>
+                            <up-text v-if="item.latestMessage != null" :text="''+item.latestMessage.sendTime"></up-text>
+							<!-- <uni-dateformat :date="item.latestMessage.sendTime==null"></uni-dateformat> -->
                         </view>
                     </view>
                     <up-line></up-line>
@@ -107,7 +107,10 @@ page {
                     align-items: center;
                 }
                 .center {
-                    width: 70%;
+                    width: 60%;
+                }
+                .right {
+                    width: 20%;
                 }
             }
         }

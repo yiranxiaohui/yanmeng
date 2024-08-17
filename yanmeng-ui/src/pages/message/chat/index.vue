@@ -137,13 +137,13 @@ page {
                     }
                     .text {
                         display: flex;
+                        justify-content: flex-start;
                         .back {
                             width: fit-content;
                             background-color: white;
                             padding: 3%;
                             border-radius: 15px;
                         }
-                        justify-content: flex-start;
                     }
                 }
                 .avatar {
@@ -168,13 +168,13 @@ page {
                     }
                     .text {
                         display: flex;
+                        justify-content: flex-end;
                         .back {
                             width: fit-content;
                             background-color: white;
                             padding: 3%;
                             border-radius: 15px;
                         }
-                        justify-content: flex-end;
                     }
                 }
                 .avatar {
