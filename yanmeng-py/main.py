@@ -1,9 +1,13 @@
+import json
+import string
+
 import fastapi
 import uvicorn
 
 from data_processing import get_user_item_matrix
 from database.mysql.db import get_likes_data_from_database
 from recommend import get_recommendations
+from school_predict import school_predict
 from similarity import calculate_user_similarity
 
 app = fastapi.FastAPI()
@@ -33,6 +37,13 @@ def get_article_list(user_id: int):
         "msg": "获取成功！",
         "data": get(user_id)
     }
+
+
+@app.get("/school/predict")
+def get_school_predict(school_name: str, special_name: str):
+    res = school_predict(school_name, special_name)
+    # return json.load(res)
+    return res
 
 
 if __name__ == '__main__':
