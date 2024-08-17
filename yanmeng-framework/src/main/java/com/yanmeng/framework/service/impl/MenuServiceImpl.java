@@ -79,7 +79,10 @@ public class MenuServiceImpl implements MenuService {
                     route.getMeta().getRoles().addAll(roleList.stream().map(TRole::getCode).toList());
                     Route parent = routeMap.get(i.getParentId());
                     if(!ObjectUtils.isEmpty(parent)) parent.getChildren().add(route);
+                }else{
+                    log.warn("菜单[{}]未配置角色", i.getName());
                 }
+
             });
         }
         routeMap.forEach((k, v) -> {
