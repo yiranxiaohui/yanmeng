@@ -4,5 +4,6 @@ export type Course = {
     description: string,
     cover: string,
     createTime: string,
-    updateTime: string
+    updateTime: string,
+    imgUrl: string
 }
