@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TCourse;
  * 课程 映射层。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 public interface CourseBaseMapper extends BaseMapper<TCourse> {
 

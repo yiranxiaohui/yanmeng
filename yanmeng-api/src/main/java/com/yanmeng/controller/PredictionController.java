@@ -35,28 +35,7 @@ public class PredictionController {
                 .uri("http://120.25.125.227:16800/school/predict?school_name="+schoolName+"&special_name="+specialName)
                 .retrieve()
                 .bodyToMono(PredictResult.class);
-
-//        StringBuilder response = new StringBuilder();
-//        try {
-//            ProcessBuilder builder = new ProcessBuilder("python", "predict.py", "school_data.json", schoolName, specialName);
-//            builder.redirectErrorStream(true);
-//            Process process = builder.start();
-//
-//            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-//            String line;
-//            while ((line = reader.readLine()) != null) {
-//                response.append(line).append("\n");
-//            }
-//            int exitCode = process.waitFor();
-//            if (exitCode != 0) {
-//                throw new RuntimeException("执行Python脚本出错");
-//            }
-//        } catch (IOException | InterruptedException e) {
-//            throw new GlobalException(Status.GETERROR);
-//        }
-//        PredictResult predictResult = JSON.parseObject(response.toString(), PredictResult.class);
         PredictResult predictResult = mono.block();
         return Result.ok("获取成功！", predictResult);
-//        return Result.ok();
     }
 }
