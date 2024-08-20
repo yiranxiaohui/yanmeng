@@ -58,7 +58,8 @@ public enum Status {
     USERFOLLOWERROR(6010, "您已经关注该用户，不能再次关注！"),
     USERFOLLOWEMYRROR(6011, "您不能关注自己！"),
     CREATESESSIONERROR(6030, "创建失败，您已有会话！"),
-    GETERROR(550, "获取失败！");
+    GETERROR(550, "获取失败！"),
+    UNAUTHORIZED(551, "未授权！");
 
     private final Integer code;
     private final String msg;

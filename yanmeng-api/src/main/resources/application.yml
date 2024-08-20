@@ -10,10 +10,6 @@ spring:
       port: 16379
       database: 2
       password: myRedis
-  springdoc:
-    api-docs:
-      path: /api-docs
-      default-language: zh-CN # 设置Springdoc-OpenAPI-UI的语言为中文
   neo4j:
     authentication:
       password: yanmeng
@@ -58,6 +54,8 @@ safety:
       - /api-docs/**
       - /v3/**
       - /swagger-ui/**
+      - /swagger-ui.html/**
+      - /v3/api-docs/**
       - /error
       - HttpMethod.OPTIONS
       - /chat/websocket/**
@@ -67,6 +65,7 @@ safety:
       - /ai/**
       - /ai/image/**
       - /*/chat/websocket
+      - /doc.html/**
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:
@@ -110,3 +109,29 @@ emqx:
   broker: tcp://120.25.125.227:18182
   username: Server
   password: 123456
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.yanmeng.controller
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  documents:
+    - group: 1.0
+      name: yanmeng接口文档
+      locations: classpath:sign/*.md
+  setting:
+    language: zh_cn
+  cors: false # 是否开启跨域
+  basic:
+    enable: false # 是否开启基础认证
+    username: test
+    password: 12313

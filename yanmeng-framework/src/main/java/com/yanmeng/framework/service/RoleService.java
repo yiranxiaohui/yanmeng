@@ -26,5 +26,7 @@ public interface RoleService {
 
     void setRoleToUser(Long userId);
 
+    void seRoleToAdmin(Long userId);
+
     List<RoleOption> getRoleOptions();
 }

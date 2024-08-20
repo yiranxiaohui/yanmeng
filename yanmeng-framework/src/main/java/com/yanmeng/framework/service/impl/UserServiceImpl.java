@@ -1,30 +1,35 @@
 package com.yanmeng.framework.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.base.service.*;
+import com.yanmeng.common.base.service.RoleBaseService;
+import com.yanmeng.common.base.service.UserBaseService;
+import com.yanmeng.common.base.service.UserFollowBaseService;
+import com.yanmeng.common.base.service.UserRoleBaseService;
 import com.yanmeng.common.config.MinioConfiguration;
+import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
-import com.yanmeng.common.domain.dto.PageList;
-import com.yanmeng.common.domain.dto.User;
-import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.common.domain.dto.UserInfo;
+import com.yanmeng.common.domain.dto.*;
+import com.yanmeng.common.domain.entity.TRole;
+import com.yanmeng.common.domain.entity.TUser;
 import com.yanmeng.common.domain.entity.TUserFollow;
+import com.yanmeng.common.domain.entity.TUserRole;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.ObjectUtils;
 import com.yanmeng.common.utils.PasswordUtils;
-import com.yanmeng.common.domain.entity.TRole;
-import com.yanmeng.common.domain.entity.TUser;
+import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.mapper.UserMapper;
+import com.yanmeng.framework.service.RoleService;
 import com.yanmeng.framework.service.SchoolService;
 import com.yanmeng.framework.service.UserService;
-import com.yanmeng.common.domain.entity.TUserRole;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 /**
@@ -36,6 +41,8 @@ import java.util.*;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
+
+
     private final UserBaseService userBaseService;
     private final MinioConfiguration minioConfig;
     private final UserRoleBaseService userRoleBaseService;
@@ -43,6 +50,9 @@ public class UserServiceImpl implements UserService {
     private final SchoolService schoolService;
     private final HttpServletRequest request;
     private final UserFollowBaseService userFollowBaseService;
+    private final SnowflakeUtils snowflakeUtils;
+    private final MinioConfiguration minioConfiguration;
+    private final RoleService roleService;
 
     @Override
     public void setUserAavtar(TUser user) {
@@ -205,6 +215,45 @@ public class UserServiceImpl implements UserService {
     public UserDTO getUserDTO(Long userId) {
         TUser tUser = userBaseService.getById(userId);
         return UserMapper.INSTANCE.toUserDTO(tUser);
+    }
+
+    @Override
+    public TUser addUser(UserAddRequest user) {
+        TUser temp = getUserInfoByUsername(user.getUsername());
+        //检查用户是否存在
+        if(!org.springframework.util.ObjectUtils.isEmpty(temp)) throw new GlobalException(Status.USERALREADYFOUND);
+        TUser tUser = BeanUtil.copyProperties(user, TUser.class);
+        long id = snowflakeUtils.nextId();
+        try{
+            tUser.setId(id);
+            // 设置用户加密后的密码
+            tUser.setPassword(PasswordUtils.encrypt(tUser.getPassword()));
+            // 设置用户盐值
+            tUser.setSalt(PasswordUtils.getSalt(tUser.getPassword()));
+            // 设置用户创建时间
+            tUser.setCreateTime(LocalDateTime.now());
+            // 设置用户默认头像
+            tUser.setAvatar(minioConfiguration.getUrl() + "/avatar/psc.jpg");
+        } catch (Exception e){
+            throw new GlobalException(Status.USERPARAMERROR);
+        }
+        userBaseService.save(tUser);
+        // 设置用户角色为USER
+        roleService.setRoleToUser(tUser.getId());
+        return tUser;
+    }
+
+    @Override
+    public Status updateRole(Long userId, String role) {
+        if ("USER".equalsIgnoreCase(role)) {
+            roleService.setRoleToUser(userId);
+            return Status.UPDATESUCCESS;
+        } else if ("ADMIN".equalsIgnoreCase(role)) {
+            roleService.seRoleToAdmin(userId);
+            return Status.UPDATESUCCESS;
+        } else {
+            return Status.UPDATEERROR;
+        }
     }
 
     public Page<User> toPageUser(Page<TUser> tUserPage){
