@@ -59,13 +59,6 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
-    public void seRoleToAdmin(Long userId) {
-        TRole role = roleBaseService.getOne(new QueryWrapper().eq("code", "ADMIN"));
-        boolean save = userRoleBaseService.save(TUserRole.builder().userId(userId).roleId(role.getId()).build());
-        if(!save) throw new RuntimeException();
-    }
-
-    @Override
     public List<RoleOption> getRoleOptions() {
         List<RoleOption> roleOptionList = new ArrayList<>();
         List<TRole> list = roleBaseService.list();
@@ -73,6 +66,16 @@ public class RoleServiceImpl implements RoleService {
             roleOptionList.add(RoleOption.builder().label(i.getName()).value(i.getId()).build());
         });
         return roleOptionList;
+    }
+
+    @Override
+    public boolean updateRole(Long userId, String role) {
+        QueryWrapper wrapper = new QueryWrapper().eq("user_id", userId);
+        TUserRole userRole = userRoleBaseService.getOne(wrapper);
+        if(userRole == null) return false;
+        userRole.setRoleId(roleBaseService.getOne(new QueryWrapper().eq("code", role)).getId());
+        userRoleBaseService.update(userRole, wrapper);
+        return true;
     }
 
 

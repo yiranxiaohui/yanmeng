@@ -66,6 +66,7 @@ safety:
       - /ai/image/**
       - /*/chat/websocket
       - /doc.html/**
+      - /doc.html#/**
 mybatis-flex:
   mapper-locations: classpath:mapper/*/*Mapper.xml
 chatgpt:
@@ -121,7 +122,7 @@ springdoc:
     - group: 'default'
       paths-to-match: '/**'
       packages-to-scan: com.yanmeng.controller
-# knife4j的增强配置，不需要增强可以不配
+# knife4j接口文档配置，访问地址：http://localhost:16888/doc.html
 knife4j:
   enable: true
   documents:

@@ -245,11 +245,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public Status updateRole(Long userId, String role) {
-        if ("USER".equalsIgnoreCase(role)) {
-            roleService.setRoleToUser(userId);
-            return Status.UPDATESUCCESS;
-        } else if ("ADMIN".equalsIgnoreCase(role)) {
-            roleService.seRoleToAdmin(userId);
+        if (roleService.updateRole(userId,role)){
             return Status.UPDATESUCCESS;
         } else {
             return Status.UPDATEERROR;
