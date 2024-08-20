@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 课程视频 实体类。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 @Data
 @Builder

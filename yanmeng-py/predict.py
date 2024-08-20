@@ -4,7 +4,6 @@ import pandas as pd
 import numpy as np
 from scipy.stats import zscore
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import train_test_split
 
 
 def clean_rank(rank):
@@ -22,11 +21,10 @@ def clean_rank(rank):
         return int(rank)
 
 
-def predict_scores(path, school_name, special_name):
+def predict_scores(path: str, school_name: str, special_name: str):
     data_path = path
     data = pd.read_json(data_path)
-
-    target_school = data[data['school_name'] == school_name].iloc[0]
+    target_school = data[data["school_name"] == school_name].iloc[0]
     type_name = target_school['type_name']
     is_985 = target_school['is_985']
     is_211 = target_school['is_211']
@@ -81,13 +79,5 @@ def predict_scores(path, school_name, special_name):
             predicted_subject_scores = {}
             for col in subject_columns:
                 predicted_subject_scores[col] = subject_models[col].predict(X_pred)[0]
-                
-            return json.dumps(predicted_subject_scores)#解释成json格式
-
-
-if __name__ == "__main__":
-    if len(sys.argv) > 3:
-        output = predict_scores(sys.argv[1],sys.argv[2],sys.argv[3])
-        print(output)
-    else:
-       print("Usage: python script.py data <school_name> <special_name>")
+            return predicted_subject_scores
+            # return json.dumps(predicted_subject_scores)  # 解释成json格式

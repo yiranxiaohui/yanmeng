@@ -9,7 +9,7 @@ export type Message = {
     sessionId: string,
     content: string,
     sender: string,
-    sendTime: string,
+    sendTime: String,
 }
 
 export type Session = {

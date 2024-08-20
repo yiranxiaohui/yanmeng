@@ -1,7 +1,9 @@
-pandas
+pandas~=2.2.2
 surprise
-mysql-connector-python
-fastapi
-uvicorn
-scikit-learn
-similarity
+mysql-connector-python~=9.0.0
+fastapi~=0.112.0
+uvicorn~=0.30.5
+scikit-learn~=1.5.1
+similarity~=0.0.1
+numpy~=1.26.4
+scipy~=1.14.0

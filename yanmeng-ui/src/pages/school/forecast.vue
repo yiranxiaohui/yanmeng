@@ -69,13 +69,13 @@ onShow(() => {
 <style scoped lang="scss">
 .content {
     .head {
-        .text {
-            padding: 3%;
-        }
         display: flex;
         flex-direction: column;
         padding-left: 5%;
         padding-right: 5%;
+        .text {
+            padding: 3%;
+        }
     }
     .button {
         padding-top: 3%;

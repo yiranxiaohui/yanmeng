@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TMenuRole;
  * 菜单角色表 映射层。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 public interface MenuRoleBaseMapper extends BaseMapper<TMenuRole> {
 

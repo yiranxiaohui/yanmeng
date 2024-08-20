@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 课程视频 服务层实现。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 @Service
 public class CourseVideoBaseServiceImpl extends ServiceImpl<CourseVideoBaseMapper, TCourseVideo> implements CourseVideoBaseService {

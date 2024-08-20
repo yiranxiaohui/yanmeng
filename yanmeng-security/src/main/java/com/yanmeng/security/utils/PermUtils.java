@@ -17,6 +17,7 @@ public class PermUtils {
                 for(int p = 0; p < perm.length; p++) {
                     if(split.length <= p) break;
                     if(split[p].equals(perm[p])) status++;
+                    else if(split[p].equals("**")) status++;
                 }
                 if(status == perm.length) return true;
             }

@@ -23,7 +23,7 @@ const baseList = ref([
   { url: '/pages/school/forecast', iconSrc: '/static/home/apply.png', title: '分数预测' },
 ])
 const courseList = ref([
-	{id:1, title: ''}
+	{id:1, name: ''}
 ] as Course[])
 const click = (index : number) => {
 	uni.navigateTo({
@@ -41,7 +41,7 @@ onShow(() => {
 	getCourseList()
 		.then(res => {
 		    courseList.value = res as Course[]
-			console.log(courseList.value);
+			// console.log(courseList.value);
 		})
 })
 </script>
@@ -71,10 +71,10 @@ onShow(() => {
 			<up-text style="padding-left: 3%; padding-top: 3%;" text="推荐课程列表" size="17" :bold="true"></up-text>
 			<view class="item" v-for="(item, index) in courseList">
 				<view class="left">
-					<u-image :src="item.cover" width="80" height="100"></u-image>
+					<u-image :src="item.imgUrl" width="80" height="100"></u-image>
 				</view>
 				<view>
-					<up-text class="text" :text="item.course_name" :bold="true"></up-text>
+					<up-text class="text" :text="item.name" :bold="true"></up-text>
 					<up-text class="text" :text="item.description" type="info" size="12"></up-text>
 					<up-text class="text" text="￥0" type="success"></up-text>
 					<up-text class="text" text="10人参加" type="info"></up-text>

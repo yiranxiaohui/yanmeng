@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TArticleLike;
  * 文章点赞表 映射层。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 public interface ArticleLikeBaseMapper extends BaseMapper<TArticleLike> {
 

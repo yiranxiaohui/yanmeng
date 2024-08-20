@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TAppVersion;
  * APP版本表 映射层。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 public interface AppVersionBaseMapper extends BaseMapper<TAppVersion> {
 

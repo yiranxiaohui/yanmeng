@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 课程 实体类。
  *
  * @author admin
- * @since 2024-08-17
+ * @since 2024-08-19
  */
 @Data
 @Builder
@@ -36,7 +36,7 @@ public class TCourse implements Serializable {
     /**
      * 课程名
      */
-    private String courseName;
+    private String name;
 
     /**
      * 课程描述
@@ -52,5 +52,10 @@ public class TCourse implements Serializable {
      * 修改时间
      */
     private LocalDateTime updateTime;
+
+    /**
+     * 封面
+     */
+    private String imgUrl;
 
 }

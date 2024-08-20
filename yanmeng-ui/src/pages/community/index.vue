@@ -19,7 +19,7 @@ onShow(() => {
         .then((data) => {
             if(data == null) return;
             labelData.value = data as Label[];
-            console.log(labelData.value);
+            // console.log(labelData.value);
             if(labelData.value?.length > 0){
                 getArticle(communityId.value, labelData.value[0].id);
             }
