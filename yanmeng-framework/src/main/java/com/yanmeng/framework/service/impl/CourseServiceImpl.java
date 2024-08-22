@@ -1,10 +1,18 @@
 package com.yanmeng.framework.service.impl;
 
+import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.CourseBaseService;
+import com.yanmeng.common.base.service.UserViewingHistoryBaseService;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.entity.TUserViewingHistory;
+import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.utils.RecommendUtils;
 import com.yanmeng.framework.service.CourseService;
 import com.yanmeng.common.domain.entity.TCourse;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.util.List;
 
@@ -12,6 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CourseServiceImpl implements CourseService {
     private final CourseBaseService courseBaseService;
+    private final UserViewingHistoryBaseService userViewingHistoryBaseService;
+    private final HttpServletRequest request;
     @Override
     public List<TCourse> getCourseList() {
         List<TCourse> list = courseBaseService.list();
@@ -19,7 +29,15 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    public void getRecommend() {
-
+    public List<TCourse> getRecommend() {
+        Long userId = (Long) request.getAttribute("userId");
+        List<TUserViewingHistory> tUserViewingHistoryList = userViewingHistoryBaseService.list(new QueryWrapper().eq("user_id", userId));
+        if(CollectionUtils.isEmpty(tUserViewingHistoryList)){
+            List<TCourse> list = courseBaseService.list();
+            if(CollectionUtils.isEmpty(list)) throw new GlobalException(Status.COURSENOTFOUND);
+            List<Long> ids = RecommendUtils.randomSelect(list.stream().map(TCourse::getId).toList(), 2);
+            return courseBaseService.listByIds(ids);
+        }
+        return null;
     }
 }

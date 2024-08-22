@@ -108,6 +108,7 @@ insert into t_perm values (null, 'user:follow', '/user/follow', 2, '0', '0', now
 insert into t_perm values (null, 'upload/image', '/upload/image', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'article', '/article', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, '**:chat:websocket', '/**/chat/websocket', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'course:recommend', '/course/recommend', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -177,6 +178,7 @@ insert into t_role_perm values (null, 2, 59);
 insert into t_role_perm values (null, 2, 59);
 insert into t_role_perm values (null, 2, 62);
 insert into t_role_perm values (null, 2, 63);
+insert into t_role_perm values (null, 2, 67);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
@@ -659,7 +661,7 @@ INSERT INTO yanmeng.t_course (id, name, cover, description, create_time, update_
 drop table if exists t_user_viewing_history;
 create table t_user_viewing_history (
     id bigint primary key comment 'ID',
-    use_id bigint comment '用户ID',
+    user_id bigint comment '用户ID',
     course bigint comment '课程ID',
     video bigint comment '视频ID',
     time datetime comment '时间'

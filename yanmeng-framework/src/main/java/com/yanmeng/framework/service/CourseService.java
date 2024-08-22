@@ -12,5 +12,5 @@ public interface CourseService {
      */
     List<TCourse> getCourseList();
 
-    void getRecommend();
+    List<TCourse> getRecommend();
 }
