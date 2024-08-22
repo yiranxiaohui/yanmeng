@@ -656,10 +656,14 @@ INSERT INTO yanmeng.t_course (id, name, cover, description, create_time, update_
 INSERT INTO yanmeng.t_course (id, name, cover, description, create_time, update_time) VALUES (6, '考研数学公式速题班', 'https://obsidian-oss-openx.oss-cn-guangzhou.aliyuncs.com/img/DM_20240817215342_001.jpg', null, '2024-08-16 22:31:22', '2024-08-17 22:00:21');
 INSERT INTO yanmeng.t_course (id, name, cover, description, create_time, update_time) VALUES (7, '考研数学武忠祥 高等数学0基础课', 'https://obsidian-oss-openx.oss-cn-guangzhou.aliyuncs.com/img/DM_20240817215242_001.jpg', null, '2024-08-16 22:31:22', '2024-08-17 22:00:21');
 
-# drop table if exists t_user_viewing_history;
-# create table t_user_viewing_history (
-#
-# ) engine = InnoDB charset = utf8mb4 comment '用户观看记录表';
+drop table if exists t_user_viewing_history;
+create table t_user_viewing_history (
+    id bigint primary key comment 'ID',
+    use_id bigint comment '用户ID',
+    course bigint comment '课程ID',
+    video bigint comment '视频ID',
+    time datetime comment '时间'
+) engine = InnoDB charset = utf8mb4 comment '用户观看记录表';
 
 drop table if exists t_course_video;
 CREATE TABLE t_course_video (
