@@ -41,7 +41,7 @@ onShow(() => {
 	getCourseList()
 		.then(res => {
 		    courseList.value = res as Course[]
-			// console.log(courseList.value);
+			console.log(courseList.value);
 		})
 })
 </script>
