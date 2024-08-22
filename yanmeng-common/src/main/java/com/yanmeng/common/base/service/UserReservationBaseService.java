@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserReservation;
  * 用户预约记录表 服务层。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 public interface UserReservationBaseService extends IService<TUserReservation> {
 

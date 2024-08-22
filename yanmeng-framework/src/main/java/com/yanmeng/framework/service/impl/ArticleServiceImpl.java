@@ -9,6 +9,7 @@ import com.yanmeng.common.domain.dto.ArticleDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
+import com.yanmeng.common.utils.RecommendUtils;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.ArticleListDTO;
 import com.yanmeng.framework.domain.dto.ArticleReviewDTO;
@@ -114,7 +115,7 @@ public class ArticleServiceImpl implements ArticleService {
                 int size = list.size();
                 List<Long> longs = idList;
                 if(size > 5){
-                    longs = randomSelect(idList, 5);
+                    longs = RecommendUtils.randomSelect(idList, 5);
                 }
                 List<TArticle> tArticleList = articleBaseService.listByIds(longs);
                 return getUserArticleDTOList(tArticleList);
@@ -216,22 +217,5 @@ public class ArticleServiceImpl implements ArticleService {
      */
     public boolean checkUserIsLike(Long userId) {
         return articleLikeBaseService.exists(new QueryWrapper().eq("liker", userId));
-    }
-
-    /**
-     * 在没有用户基础数据的时候，利用洗牌算法，进行随机推荐
-     * @param list 文章列表
-     * @return 随机推荐后的文章列表
-     */
-    public List<Long> randomSelect(List<Long> list, int n) {
-        Random random = new Random();
-        List<Long> tempList = new ArrayList<>(list);
-        // Fisher-Yates 洗牌算法应用在前 n 个元素
-        for (int i = 0; i < n; i++) {
-            int randomIndex = i + random.nextInt(tempList.size() - i);
-            Collections.swap(tempList, i, randomIndex);
-        }
-        // 返回前 n 个元素
-        return tempList.subList(0, n);
     }
 }

@@ -26,4 +26,9 @@ public class CourseController {
         return Result.ok(Status.SUCCESS, courseList);
     }
 
+    public Result<List<TCourse>> getRecommendCourse() {
+        courseService.getRecommend();
+        return Result.ok();
+    }
+
 }

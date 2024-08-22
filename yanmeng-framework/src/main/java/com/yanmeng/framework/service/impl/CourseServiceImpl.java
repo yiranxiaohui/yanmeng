@@ -17,4 +17,9 @@ public class CourseServiceImpl implements CourseService {
         List<TCourse> list = courseBaseService.list();
         return list;
     }
+
+    @Override
+    public void getRecommend() {
+
+    }
 }

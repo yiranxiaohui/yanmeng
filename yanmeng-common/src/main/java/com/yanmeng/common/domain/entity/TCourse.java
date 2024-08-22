@@ -3,6 +3,8 @@ package com.yanmeng.common.domain.entity;
 import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
+
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -16,7 +18,7 @@ import lombok.NoArgsConstructor;
  * 课程 实体类。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 @Data
 @Builder
@@ -25,10 +27,11 @@ import lombok.NoArgsConstructor;
 @Table("t_course")
 public class TCourse implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**
-     * 课程
+     * 课程ID
      */
     @Id(keyType = KeyType.Auto)
     private Long id;
@@ -37,6 +40,11 @@ public class TCourse implements Serializable {
      * 课程名
      */
     private String name;
+
+    /**
+     * 封面
+     */
+    private String cover;
 
     /**
      * 课程描述
@@ -52,10 +60,5 @@ public class TCourse implements Serializable {
      * 修改时间
      */
     private LocalDateTime updateTime;
-
-    /**
-     * 封面
-     */
-    private String imgUrl;
 
 }
