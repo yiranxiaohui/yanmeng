@@ -1,10 +1,8 @@
 package com.yanmeng.framework.service;
 
 import com.mybatisflex.core.paginate.Page;
-import com.yanmeng.common.domain.dto.PageList;
-import com.yanmeng.common.domain.dto.User;
-import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.common.domain.dto.UserInfo;
+import com.yanmeng.common.domain.Status;
+import com.yanmeng.common.domain.dto.*;
 import com.yanmeng.common.domain.entity.TUser;
 
 import java.util.List;
@@ -51,4 +49,8 @@ public interface UserService {
     List<UserDTO> searchUser(String keyword);
 
     UserDTO getUserDTO(Long userId);
+
+    TUser addUser(UserAddRequest userAddRequest);
+
+    Status updateRole(Long userId, String role);
 }

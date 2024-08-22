@@ -2,14 +2,13 @@ package com.yanmeng.controller;
 
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
-import com.yanmeng.common.domain.dto.PageList;
-import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.common.domain.dto.UserInfo;
+import com.yanmeng.common.domain.dto.*;
 import com.yanmeng.framework.service.UserService;
 import com.yanmeng.common.domain.entity.TUser;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.apache.ibatis.annotations.Update;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -99,5 +98,21 @@ public class UserController {
     public Result<List<UserDTO>> searchUser(@RequestParam("keyword") String keyword){
         List<UserDTO> userDTOList = userService.searchUser(keyword);
         return Result.ok(Status.SUCCESS, userDTOList);
+    }
+
+    @PostMapping("/add")
+    public Result<TUser> addUser(@RequestBody UserAddRequest userAddRequest){
+        TUser tUser = userService.addUser(userAddRequest);
+        return Result.ok(Status.REGISTERSUCCESS, tUser);
+    }
+
+    @PutMapping("/updateRole")
+    public Result<String> updateRole(@RequestParam("userId") Long userId, @RequestParam("role") String role) {
+        Status status = userService.updateRole(userId, role);
+        if (status.getCode() == 200) {
+            return Result.ok(status.getMsg());
+        } else {
+            return Result.fail(status.getMsg());
+        }
     }
 }

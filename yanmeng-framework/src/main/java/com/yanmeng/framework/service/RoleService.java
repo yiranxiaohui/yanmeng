@@ -27,4 +27,6 @@ public interface RoleService {
     void setRoleToUser(Long userId);
 
     List<RoleOption> getRoleOptions();
+
+    boolean updateRole(Long userId, String role);
 }
