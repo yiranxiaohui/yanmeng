@@ -1,15 +1,18 @@
 package com.yanmeng.framework.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.PermBaseService;
 import com.yanmeng.common.base.service.RolePermBaseService;
 import com.yanmeng.common.base.service.UserPermBaseService;
+import com.yanmeng.common.domain.dto.AddPermRequest;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.framework.service.PermService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -53,6 +56,36 @@ public class PermServiceImpl implements PermService {
         List<Integer> permIdList = tRolePermList.stream().map(TRolePerm::getPermId).toList();
         List<TPerm> tPermList = permBaseService.listByIds(permIdList);
         return tPermList.stream().map(TPerm::getPermName).collect(Collectors.toSet());
+    }
+
+    @Override
+    public List<TPerm> list() {
+        return permBaseService.list();
+    }
+
+    @Override
+    public void add(AddPermRequest addPermRequest) {
+        TPerm perm = BeanUtil.copyProperties(addPermRequest, TPerm.class);
+        perm.setStatus("1");
+        perm.setDelFlag("0");
+        perm.setCreateTime(LocalDateTime.now());
+        perm.setCreateBy(1001L);
+        permBaseService.save(perm);
+    }
+
+    @Override
+    public boolean deleteById(Integer id) {
+        return permBaseService.removeById(id);
+    }
+
+    @Override
+    public TPerm getById(Integer id) {
+        return permBaseService.getById(id);
+    }
+
+    @Override
+    public boolean update(TPerm tPerm) {
+        return permBaseService.update(tPerm, new QueryWrapper().eq("perm_id", tPerm.getPermId()));
     }
 
 }
