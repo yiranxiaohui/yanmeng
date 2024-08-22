@@ -15,7 +15,6 @@
         <module>yanmeng-security</module>
         <module>yanmeng-framework</module>
         <module>yanmeng-crawler</module>
-        <module>yanmeng-prediction</module>
     </modules>
 
     <properties>
