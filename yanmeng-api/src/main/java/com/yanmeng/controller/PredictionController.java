@@ -1,10 +1,7 @@
 package com.yanmeng.controller;
 
-import com.alibaba.fastjson2.JSON;
 import com.yanmeng.common.domain.Result;
-import com.yanmeng.common.domain.Status;
-import com.yanmeng.common.exception.GlobalException;
-import com.yanmeng.prediction.domain.PredictResult;
+import com.yanmeng.framework.domain.dto.PredictResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ResourceLoader;
@@ -15,9 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 @RestController
@@ -25,7 +19,6 @@ import java.util.ArrayList;
 @RequestMapping("/school")
 @RequiredArgsConstructor
 public class PredictionController {
-    private final ResourceLoader resourceLoader;
 
     @GetMapping("/predict")
     public Result<PredictResult> callPythonScript(@RequestParam("schoolName") String schoolName, @RequestParam("specialName") String specialName) {
