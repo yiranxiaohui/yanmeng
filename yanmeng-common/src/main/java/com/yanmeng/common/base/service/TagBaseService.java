@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TTag;
  * 标签表 服务层。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 public interface TagBaseService extends IService<TTag> {
 

@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TDict;
  * 字典表 服务层。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 public interface DictBaseService extends IService<TDict> {
 

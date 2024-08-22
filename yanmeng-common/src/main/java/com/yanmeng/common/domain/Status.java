@@ -59,7 +59,8 @@ public enum Status {
     USERFOLLOWEMYRROR(6011, "您不能关注自己！"),
     CREATESESSIONERROR(6030, "创建失败，您已有会话！"),
     GETERROR(550, "获取失败！"),
-    UNAUTHORIZED(551, "未授权！");
+    UNAUTHORIZED(551, "未授权！"),
+    COURSENOTFOUND(7010, "课程为空");
 
     private final Integer code;
     private final String msg;

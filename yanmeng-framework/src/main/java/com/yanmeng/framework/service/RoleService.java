@@ -1,6 +1,7 @@
 package com.yanmeng.framework.service;
 
 import com.yanmeng.common.domain.dto.RoleOption;
+import com.yanmeng.framework.domain.dto.RolePermDTO;
 
 import java.util.List;
 import java.util.Set;
@@ -29,4 +30,6 @@ public interface RoleService {
     List<RoleOption> getRoleOptions();
 
     boolean updateRole(Long userId, String role);
+
+    void addRolePerm(RolePermDTO rolePerm);
 }

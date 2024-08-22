@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TSchool;
  * 学校表 映射层。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 public interface SchoolBaseMapper extends BaseMapper<TSchool> {
 

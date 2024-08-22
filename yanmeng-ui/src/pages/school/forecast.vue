@@ -54,8 +54,8 @@ onShow(() => {
         </view>
         <view class="school">
             <up-text text="院校分数预测" :bold="true" align="center" size="22"></up-text>
-            <view v-if="data.isShow">
-                <up-avatar :src="data.badge" :size="200"></up-avatar>
+            <view class="show" v-if="data.isShow">
+                <up-avatar align="center" :src="data.badge" :size="200"></up-avatar>
                 <view>
                     <up-text :text="data.name" align="center" size="22"></up-text>
                     <up-text :text="data.major" type="info" align="center" size="18"></up-text>
@@ -89,6 +89,12 @@ onShow(() => {
         justify-content: center;
         padding: 5%;
         align-items: center;
+        .show {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
     }
 }
 </style>

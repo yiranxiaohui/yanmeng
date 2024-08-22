@@ -26,4 +26,10 @@ public class CourseController {
         return Result.ok(Status.SUCCESS, courseList);
     }
 
+    @GetMapping("/recommend")
+    public Result<List<TCourse>> getRecommendCourse() {
+        List<TCourse> recommend = courseService.getRecommend();
+        return Result.ok(Status.SUCCESS, recommend);
+    }
+
 }

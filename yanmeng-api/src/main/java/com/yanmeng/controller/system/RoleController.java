@@ -3,13 +3,12 @@ package com.yanmeng.controller.system;
 import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.RoleOption;
+import com.yanmeng.framework.domain.dto.RolePermDTO;
 import com.yanmeng.framework.service.RoleService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,6 +25,16 @@ public class RoleController {
     public Result<List<RoleOption>> getRoleOptions(){
         List<RoleOption> roleOptions = roleService.getRoleOptions();
         return Result.ok(Status.SUCCESS, roleOptions);
+    }
+
+    /**
+     * 添加角色权限
+     * @return 成功
+     */
+    @PostMapping("/perm/add")
+    public Result<String> addRolePerm(@RequestBody RolePermDTO rolePerm) {
+        roleService.addRolePerm(rolePerm);
+        return Result.ok();
     }
 
 }

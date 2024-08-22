@@ -6,6 +6,7 @@ import com.yanmeng.common.base.service.UserRoleBaseService;
 import com.yanmeng.common.domain.dto.RoleOption;
 import com.yanmeng.common.domain.entity.TRole;
 import com.yanmeng.common.domain.entity.TUserRole;
+import com.yanmeng.framework.domain.dto.RolePermDTO;
 import com.yanmeng.framework.service.RoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -76,6 +77,11 @@ public class RoleServiceImpl implements RoleService {
         userRole.setRoleId(roleBaseService.getOne(new QueryWrapper().eq("code", role)).getId());
         userRoleBaseService.update(userRole, wrapper);
         return true;
+    }
+
+    @Override
+    public void addRolePerm(RolePermDTO rolePerm) {
+
     }
 
 

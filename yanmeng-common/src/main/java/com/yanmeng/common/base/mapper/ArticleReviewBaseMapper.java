@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TArticleReview;
  * 文章评论表 映射层。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 public interface ArticleReviewBaseMapper extends BaseMapper<TArticleReview> {
 

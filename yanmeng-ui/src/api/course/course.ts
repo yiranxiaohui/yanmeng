@@ -6,3 +6,10 @@ export const getCourseList = () => {
         method: 'GET'
     })
 }
+
+export const getCourseRecommend = () => {
+    return request({
+        url: '/course/recommend',
+        method: 'GET'
+    })
+}

@@ -4,7 +4,6 @@ import com.mybatisflex.annotation.Id;
 import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
-import java.time.LocalDateTime;
 
 
 import lombok.AllArgsConstructor;
@@ -13,10 +12,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * 课程视频 实体类。
+ * 课程视频表 实体类。
  *
  * @author admin
- * @since 2024-08-19
+ * @since 2024-08-22
  */
 @Data
 @Builder
@@ -28,34 +27,19 @@ public class TCourseVideo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 课程视频id
+     * ID
      */
     @Id(keyType = KeyType.Auto)
     private Long id;
 
     /**
-     * 课程id
+     * 课程ID
      */
     private Long courseId;
 
     /**
-     * 课程视频名
+     * 视频ID
      */
-    private String courseVideo;
-
-    /**
-     * 课程地址
-     */
-    private String courseVideoUrl;
-
-    /**
-     * 创建时间
-     */
-    private LocalDateTime createTime;
-
-    /**
-     * 修改时间
-     */
-    private LocalDateTime updateTime;
+    private Long videoId;
 
 }
