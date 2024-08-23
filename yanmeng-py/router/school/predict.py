@@ -1,5 +1,3 @@
-import sys
-import json
 import pandas as pd
 import numpy as np
 from scipy.stats import zscore
@@ -81,3 +79,8 @@ def predict_scores(path: str, school_name: str, special_name: str):
                 predicted_subject_scores[col] = subject_models[col].predict(X_pred)[0]
             return predicted_subject_scores
             # return json.dumps(predicted_subject_scores)  # 解释成json格式
+
+
+def school_predict(school_name: str, special_name: str):
+    pr = predict_scores("./data/school_data.json", school_name, special_name)
+    return pr

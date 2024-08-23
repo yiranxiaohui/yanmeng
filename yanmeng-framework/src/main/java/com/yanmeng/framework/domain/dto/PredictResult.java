@@ -1,4 +1,4 @@
-package com.yanmeng.prediction.domain;
+package com.yanmeng.framework.domain.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
