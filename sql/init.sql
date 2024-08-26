@@ -38,7 +38,7 @@ insert into t_role values (2, '用户','USER', '0', '0', now(), 1001, '小辉创
 
 drop table if exists t_perm;
 create table t_perm (
-    perm_id int not null auto_increment primary key comment '权限ID',
+    perm_id bigint not null auto_increment primary key comment '权限ID',
     perm_name varchar(64) comment '权限名称',
     path varchar(64) comment '路径',
     level int comment '权限级别',
@@ -112,9 +112,9 @@ insert into t_perm values (null, 'course:recommend', '/course/recommend', 2, '0'
 
 drop table if exists t_role_perm;
 create table t_role_perm (
-    id int not null auto_increment primary key,
+    id bigint auto_increment primary key comment 'ID',
     role_id bigint(64) comment '角色ID',
-    perm_id int comment '权限ID'
+    perm_id bigint comment '权限ID'
 ) engine InnoDB default charset = utf8mb4 comment '角色权限表';
 
 insert into t_role_perm values (null, 1, 1);
@@ -182,7 +182,7 @@ insert into t_role_perm values (null, 2, 67);
 
 drop table if exists t_user_perm;
 create table t_user_perm (
-    id int not null auto_increment primary key comment 'ID',
+    id bigint auto_increment primary key comment 'ID',
     user_id bigint(64) comment '用户ID',
     perm_id int comment '权限ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户权限表';
@@ -196,7 +196,7 @@ insert into t_user_perm values (null, 33493272689250304, 3);
 
 drop table if exists t_user_role;
 create table t_user_role (
-    id int not null auto_increment primary key,
+    id bigint auto_increment primary key,
     user_id bigint(64) comment '用户ID',
     role_id bigint(64) comment '角色ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户角色表';
@@ -206,11 +206,11 @@ insert into t_user_role values (null, 45714692509696, 2);
 
 drop table if exists t_reservation_log;
 create table t_reservation_log (
-    re_id int not null auto_increment primary key comment 'ID',
-    seat_id int comment '座位ID',
+    id bigint auto_increment primary key comment '预约记录ID',
+    seat_id bigint comment '座位ID',
     location varchar(255) comment '位置',
     time datetime comment '预约时间',
-    is_used varchar(1) comment '是否使用(1：使用，0：未使用，-1：已取消)'
+    is_used boolean comment '是否使用(1：使用，0：未使用，-1：已取消)'
 ) engine InnoDB default charset = utf8mb4 comment '预约记录表';
 
 insert into  t_reservation_log values (null, 1, '图书馆-五楼501-计算机类图书阅览室', now(), '0');
@@ -220,9 +220,9 @@ insert into  t_reservation_log values (null, 1, '图书馆-五楼503-综合类�
 
 drop table if exists t_user_reservation;
 create table t_user_reservation (
-    id int not null auto_increment primary key comment 'ID',
+    id bigint auto_increment primary key comment 'ID',
     user_id bigint(64) comment '用户ID',
-    reservation_id int comment '预约记录ID'
+    reservation_id bigint comment '预约记录ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户预约记录表';
 
 insert into  t_user_reservation values (null, 1001, 1);
@@ -264,7 +264,6 @@ create table t_community (
     image varchar(255) comment '社区图片地址',
     del_flag boolean default 0 comment '删除标志（0存在、1删除）',
     create_time datetime comment '创建时间',
-#     create_by bigint(64) comment '创建者ID',
     remark varchar(500) default null comment '备注'
 ) engine InnoDB default charset = utf8mb4 comment '社区表';
 
@@ -292,7 +291,6 @@ insert into t_community_label values (1008, 1, 100009);
 drop table if exists t_article;
 create table t_article (
     id bigint(64) not null primary key comment '文章ID',
-#     author bigint(64) not null comment '作者ID',
     theme varchar(255) comment '文章主题',
     content longtext comment '文章内容',
     create_time datetime not null comment '创建时间',
@@ -302,7 +300,6 @@ create table t_article (
 insert into t_article values (123456, '世界，你好1！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 insert into t_article values (1234567, '世界，你好2！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 insert into t_article values (1234568, '世界，你好3！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
-# insert into t_article values (1234569, 45714692509696, '世界，你好4！', 'Flexbox布局也叫Flex布局，弹性盒子布局。它的目标是提供一个更有效地布局、对齐方式，并且能够使父元素在子元素的大小未知或动态变化情况下仍然能够分配好子元素之间的间隙。主要思想是使父元素能够调整子元素的宽度、高度、排列方式，从而更好的适应可用的布局空间。设定为flex布局的元素能够放大子元素使之尽可能填充可用空间，也可以收缩子元素使之不溢出。\nFlex布局更适合小规模的布局，可以简便、完整、响应式的实现各种页面布局。但是，设为Flex布局以后，其子元素的float、clear和vertical-align属性将失效。Flex弹性盒模型的优势在于只需声明布局应该具有的⾏为，⽽不需要给出具体的实现⽅式，浏览器负责完成实际布局，当布局涉及到不定宽度，分布对⻬的场景时，就要优先考虑弹性盒布局。\nFlex布局是一个完整的模块，它包括了一套完整的属性。其中采用 Flex 布局的元素，称为 Flex 容器，简称"容器"。它的所有子元素就是容器成员，称为 Flex 项目，简称"项目"。', now(), now());
 
 drop table if exists t_user_article;
 create table t_user_article (
@@ -363,18 +360,6 @@ create table t_user_article (
     article_id bigint not null comment '文章ID'
 ) engine InnoDB default charset = utf8mb4 comment '用户文章表';
 
-# insert into t_user_article values (null, 45714692509696, 123456);
-
-# drop table if exists t_community_article;
-# create table t_community_article (
-#                                      id int not null auto_increment primary key comment 'ID',
-#                                      community_id bigint not null comment '社区ID',
-#                                      article_id bigint not null  comment '文章ID'
-#
-#
-#
-# ) engine InnoDB default charset = utf8mb4 comment '社区文章表';
-# insert into t_community_article values (null, 1, 123456);
 
 drop table if exists t_community_article;
 create table t_community_article (
@@ -482,7 +467,7 @@ create table t_user_question_error (
     question_id bigint not null comment '题目ID',
     option_id bigint not null comment '选项ID',
     time datetime not null comment '日期时间'
-) engine = InnoDB charset = utf8mb4 comment '用户错题本';
+) engine = InnoDB charset = utf8mb4 comment '用户错题表';
 
 drop table if exists t_tag;
 create table t_tag (
@@ -545,15 +530,6 @@ create table t_school (
     is_good boolean comment '是否是双一流'
 ) engine = InnoDB charset = utf8mb4 comment '学校表';
 
-# alter table t_school add column province varchar(255) comment '所在地';
-# alter table t_school add column badge_url varchar(255) comment '校徽路径';
-# alter table t_school add column is_985 boolean comment '是否是985';
-# alter table t_school add column is_211 boolean comment '是否是211';
-# alter table t_school add column is_good boolean comment '是否是双一流';
-# alter table t_school add column is_graduate_school boolean comment '是否是考研院校';
-# alter table t_school add column introduction text comment '介绍';
-# alter table t_school add column scholarship text comment '奖学金';
-
 drop table if exists t_user_school;
 create table t_user_school (
     user_id bigint not null primary key comment '用户ID',
@@ -580,7 +556,7 @@ create table t_app_version (
 
 drop table if exists t_user_follow;
 create table t_user_follow (
-    id bigint primary key auto_increment comment 'ID',
+    id bigint primary key auto_increment comment '关注ID',
     user_id bigint comment '用户ID',
     followee bigint comment '被关注者ID',
     is_del boolean default false comment '是否删除'
@@ -608,8 +584,8 @@ create table t_question_search
 (
     id           bigint        not null comment '用户id',
     question_url varchar(1024) not null comment '图片地址',
-    answer       varchar(4096) null,
-    question     varchar(1024) null,
+    answer       text null comment '回答',
+    question     varchar(1024) null comment '问题',
     create_time  timestamp     null comment '创建时间'
 )comment '搜题记录';
 
@@ -648,7 +624,7 @@ CREATE TABLE t_course (
     description VARCHAR(255) COMMENT '课程描述',
     create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间'
-) ENGINE = InnoDB CHARSET = utf8mb4 COMMENT '课程';
+) ENGINE = InnoDB CHARSET = utf8mb4 COMMENT '课程表';
 
 INSERT INTO yanmeng.t_course (id, name, cover, description, create_time, update_time) VALUES (1, '25考研1小时爆杀考研数学概念题', 'https://obsidian-oss-openx.oss-cn-guangzhou.aliyuncs.com/img/DM_20240817215010_001.png', null, '2024-08-16 22:31:22', '2024-08-17 22:00:21');
 INSERT INTO yanmeng.t_course (id, name, cover, description, create_time, update_time) VALUES (2, '100句学完5500考研单词（真人带背串讲版）', 'https://obsidian-oss-openx.oss-cn-guangzhou.aliyuncs.com/img/DM_20240817215039_001.jpg', null, '2024-08-16 22:31:22', '2024-08-17 22:00:21');
@@ -662,8 +638,8 @@ drop table if exists t_user_viewing_history;
 create table t_user_viewing_history (
     id bigint primary key comment 'ID',
     user_id bigint comment '用户ID',
-    course bigint comment '课程ID',
-    video bigint comment '视频ID',
+    course_id bigint comment '课程ID',
+    video_id bigint comment '视频ID',
     time datetime comment '时间'
 ) engine = InnoDB charset = utf8mb4 comment '用户观看记录表';
 
