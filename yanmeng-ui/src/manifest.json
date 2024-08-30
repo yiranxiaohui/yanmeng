@@ -1,9 +1,9 @@
 {
-    "name" : "智学帮",
+    "name" : "考研优帮",
     "appid" : "__UNI__C7780E7",
     "description" : "",
-    "versionName" : "1.2.3",
-    "versionCode" : 10203,
+    "versionName" : "1.2.6",
+    "versionCode" : 10206,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,
@@ -15,10 +15,7 @@
             "autoclose" : true,
             "delay" : 0
         },
-		"orientation": [
-		      "landscape-primary",
-		      "landscape-secondary"
-		    ],
+        "orientation" : [ "landscape-primary", "landscape-secondary" ],
         "modules" : {
             "VideoPlayer" : {},
             "Camera" : {}

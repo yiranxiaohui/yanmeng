@@ -7,7 +7,6 @@ import { ref } from 'vue';
 
 const tagList = ref([] as Tag[])
 const tagId = ref('')
-const subjectId = ref('')
 const index = ref(0)
 const style = ref([] as ViewCss[])
 const subjectList = ref([] as Subject[])
@@ -18,34 +17,13 @@ const toExec = (item : Subject) => {
   })
 }
 
-const select = (index : number) => {
-  init();
-  tagId.value = tagList.value.at(index)?.id as string;
-  style.value[index].backgroundColor = '#1fc757';
-  style.value[index].borderRadius = '10px';
-}
-
 onShow(() => {
-  getQuestionTagList()
-      .then((res) => {
-        tagList.value = res as Tag[];
-        tagId.value = tagList.value.at(0)?.id as string;
-        init();
-        style.value[index.value].backgroundColor = '#1fc757';
-        style.value[index.value].borderRadius = '10px';
-      })
   getSubjectList()
       .then((res) => {
         subjectList.value = res as Subject[];
       })
 })
 
-const init = () => {
-  style.value = []
-  tagList.value.forEach(i => {
-    style.value.push({backgroundColor: '#ffffff'} as ViewCss)
-  })
-}
 const keyword = ref('')
 </script>
 

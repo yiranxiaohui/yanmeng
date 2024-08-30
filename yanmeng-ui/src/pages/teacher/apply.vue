@@ -15,7 +15,11 @@ const size = ref(1)
 
 const submit = () => {
     chat.value.push({quiz: quiz.value, reply: '···'});
-    inquiry({sessionId: session.value, content: quiz.value})
+    inquiry({
+        sessionId: session.value, content: quiz.value,
+        sender: '',
+        sendTime: ''
+    })
         .then((res) => {
             console.log(res);
             const {sessionId, content} = res as Message;
@@ -51,15 +55,13 @@ const init = () => {
             </up-list>
         </view>
         <view class="bottom">
-            <!-- <view> -->
-                <y-icon class="icon" name="yuyin" :size="32"></y-icon>
-                <view class="input">
-                    <up-input v-model="quiz" style="border-radius: 10px;" @confirm="submit()"
-                        placeholder="请输入内容" border="surround"></up-input>
-                </view>
-                <y-icon class="icon" name="biaoqing" :size="32"></y-icon>
-                <y-icon class="icon" name="tianjia" :size="32"></y-icon>
-            <!-- </view> -->
+            <y-icon class="icon" name="yuyin" :size="32" color=""></y-icon>
+            <view class="input">
+                <up-input v-model="quiz" style="border-radius: 10px;" @confirm="submit()"
+                    placeholder="请输入内容" border="surround"></up-input>
+            </view>
+            <y-icon class="icon" name="biaoqing" :size="32" color=""></y-icon>
+            <y-icon class="icon" name="tianjia" :size="32" color=""></y-icon>
         </view>
     </view>
 </template>

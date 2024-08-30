@@ -353,30 +353,13 @@ insert into t_label  values (100007, 'Community', true, '打卡');
 insert into t_label  values (100008, 'Community', true, '文件');
 insert into t_label  values (100009, 'Community', true, '图片');
 
-drop table if exists t_user_article;
-create table t_user_article (
-    id int not null auto_increment primary key comment 'ID',
-    user_id bigint not null comment '用户ID',
-    article_id bigint not null comment '文章ID'
-) engine InnoDB default charset = utf8mb4 comment '用户文章表';
-
-
-drop table if exists t_community_article;
-create table t_community_article (
-    id int not null auto_increment primary key comment 'ID',
-    community_id bigint not null key comment '社区ID',
-    article_id bigint not null key comment '文章ID'
-) engine InnoDB default charset = utf8mb4 comment '社区文章表';
-
-insert into t_community_article values (null, 1, 123456);
-
 drop table if exists t_community_label_article;
 create table t_community_label_article (
     id bigint not null auto_increment primary key comment 'ID',
     community_id bigint not null comment '社区ID',
     label_id bigint not null comment '标签ID',
     article_id bigint not null comment '文章ID'
-) engine InnoDB default charset = utf8mb4 comment '社区文章表';
+) engine InnoDB default charset = utf8mb4 comment '社区标签文章表';
 
 drop table if exists t_menu;
 create table t_menu (
@@ -407,22 +390,21 @@ insert into t_menu_role values (null, 1, 1);
 insert into t_menu_role values (null, 2, 1);
 
 
-drop table if exists t_course;
-create table t_course (
-    id bigint not null primary key comment '课程ID',
-    title varchar(64) comment '课程标题',
-    picture varchar(255) comment '课程图片',
-    description varchar(255) comment '课程简介',
-    cover varchar(255) comment '视频封面地址',
-    url varchar(255) comment '课程地址',
-    upload_time datetime comment '上传时间',
-    update_time datetime comment '最后更新时间'
-) engine = InnoDB charset = utf8mb4 comment '课程表';
-
-insert into t_course values (1, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
-insert into t_course values (2, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
-insert into t_course values (3, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
-insert into t_course values (4, '高等数学（一）_同济大学_中国大学MOOC(慕课)','', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+# drop table if exists t_course;
+# create table t_course (
+#     id bigint not null primary key comment '课程ID',
+#     title varchar(64) comment '课程标题',
+#     description varchar(255) comment '课程简介',
+#     cover varchar(255) comment '视频封面地址',
+#     url varchar(255) comment '课程地址',
+#     upload_time datetime comment '上传时间',
+#     update_time datetime comment '最后更新时间'
+# ) engine = InnoDB charset = utf8mb4 comment '课程表';
+#
+# insert into t_course values (1, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+# insert into t_course values (2, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+# insert into t_course values (3, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
+# insert into t_course values (4, '高等数学（一）_同济大学_中国大学MOOC(慕课)', '很好', 'http://yanmeng.huinao.top:19000/yanmeng/video/cover/psc.jpg', 'http://yanmeng.huinao.top:19000/yanmeng/video/111111.mp4', now(), now());
 
 drop table if exists t_user_course;
 create table t_user_course (

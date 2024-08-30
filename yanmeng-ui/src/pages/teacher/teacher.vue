@@ -18,7 +18,10 @@ const isSend = ref(false)
 onShow(() => {
     const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     avatar.value = authInfo.avatar;
-    // data.value.push({quiz: '你好', reply: '**Hello,World**'});
+    data.value.push({
+        reply: '我是您的专属助教，请问您有什么需求吗',
+        quiz: '你会什么？'
+    });
     // markdownToHtml.value[data.value.length - 1] = marked(data.value[data.value.length - 1].reply).toString()
 })
 const scrollTo  = async (elementId : number) => {
