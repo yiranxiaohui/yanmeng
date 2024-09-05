@@ -136,3 +136,11 @@ knife4j:
     enable: false # 是否开启基础认证
     username: test
     password: 12313
+
+logging:
+  file:
+    name: ./log/main.log
+  level:
+    root: info
+    com:
+      yanmeng: DEBUG
