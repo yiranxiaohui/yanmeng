@@ -35,3 +35,5 @@ build/
 /yanmeng-admin/node_modules
 
 bin/*.jar
+
+!**/.hbuilderx

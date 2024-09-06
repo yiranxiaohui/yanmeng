@@ -23,3 +23,5 @@ dist
 .vscode
 
 yarn.lock
+
+.hbuilderx
