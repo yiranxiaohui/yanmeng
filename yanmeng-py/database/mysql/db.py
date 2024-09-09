@@ -4,10 +4,10 @@ import pandas as pd
 
 def connect_mysql():
     conn = mysql.connector.connect(
-        host="120.25.125.227",
-        port="16306",
-        user="yanmeng",
-        password="yanmeng",
+        host="localhost",
+        port="3306",
+        user="root",
+        password="my20030428.",
         database="yanmeng"
     )
     return conn
