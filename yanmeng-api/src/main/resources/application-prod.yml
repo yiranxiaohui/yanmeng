@@ -88,14 +88,6 @@ minio:
 dify:
   url: https://api.dify.ai/v1/chat-messages
   key: app-5dQ5zISSHN1e62FfaZhPuo0S
-#logging:
-#  level:
-#    org:
-#      springframework:
-#        security: DEBUG
-#  spring.data.neo4j.uri= bolt://localhost:7687
-#  spring.data.neo4j.username=neo4j
-#  spring.data.neo4j.password=123456
 yanmeng:
   alioss:
     # 阿里云oss的endpoint
@@ -106,10 +98,6 @@ yanmeng:
     access-key-secret: drdOFzEckbgDvT8MY3X0hsOuaMR15F
     # 阿里云oss的bucketName，新建的文件名称
     bucket-name: yanmengoss
-emqx:
-  broker: tcp://120.25.125.227:18182
-  username: Server
-  password: 123456
 # springdoc-openapi项目配置
 springdoc:
   swagger-ui:

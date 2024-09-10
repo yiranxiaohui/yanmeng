@@ -1,0 +1,14 @@
+[Unit]
+# 服务名称，可自定义
+Description = yanmeng
+After = network.target syslog.target
+Wants = network.target
+
+[Service]
+Type = simple
+User = root
+ExecStart = bash /opt/yanmeng/bin/start.sh
+
+[Install]
+WantedBy = multi-user.target
+
