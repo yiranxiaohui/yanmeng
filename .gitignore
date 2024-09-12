@@ -37,3 +37,4 @@ build/
 bin/*.jar
 
 !**/.hbuilderx
+/Server_7239953815607181312-ws120251252278083/.lck
