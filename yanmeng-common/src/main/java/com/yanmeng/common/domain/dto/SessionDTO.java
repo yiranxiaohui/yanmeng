@@ -22,7 +22,7 @@ public class SessionDTO {
     /**
      * 对方用户
      */
-    private UserDTO opposite;
+    private UserDTO userDTO;
 
     /**
      * 最新消息

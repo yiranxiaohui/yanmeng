@@ -2,21 +2,18 @@ package com.yanmeng.framework.service.impl;
 
 import cn.hutool.core.date.DateTime;
 import com.mybatisflex.core.query.QueryWrapper;
-import com.yanmeng.common.base.service.ChatSessionBaseService;
-import com.yanmeng.common.base.service.SessionMessageBaseService;
-import com.yanmeng.common.base.service.UserBaseService;
+import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.SessionDTO;
-import com.yanmeng.common.domain.dto.SessionMessageDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.common.domain.entity.TChatSession;
-import com.yanmeng.common.domain.entity.TSessionMessage;
-import com.yanmeng.common.domain.entity.TUser;
+import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.SnowflakeUtils;
 import com.yanmeng.framework.domain.dto.UserSessionDTO;
+import com.yanmeng.framework.mapper.MessageMapper;
 import com.yanmeng.framework.mapper.UserMapper;
 import com.yanmeng.framework.service.ChatSessionService;
+import com.yanmeng.framework.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,6 +21,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.ObjectUtils;
 
+import javax.management.Query;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -33,41 +32,33 @@ public class ChatSessionServiceImpl implements ChatSessionService {
     private final ChatSessionBaseService chatSessionBaseService;
     private final HttpServletRequest request;
     private final UserBaseService userBaseService;
+    private final UserService userService;
     private final SessionMessageBaseService sessionMessageBaseService;
+    private final UserSessionBaseService userSessionBaseService;
+    private final MessageBaseService messageBaseService;
+
     @Override
-    public List<SessionDTO> getSessionList() {
+    public List<SessionDTO> getSessionListByUserId() {
         Long userId = (Long) request.getAttribute("userId");
-        // 获取有关用户的会话列表，包括对方和我方
-        List<TChatSession> sessionList = chatSessionBaseService.list(new QueryWrapper().eq("user_id", userId));
-        sessionList.addAll(chatSessionBaseService.list(new QueryWrapper().eq("opposite_id", userId)));
-        if(!ObjectUtils.isEmpty(sessionList)){
+        // 获取当前用户的所有会话列表
+        QueryWrapper query1 = new QueryWrapper().select("session_id").from("t_user_session").eq("user_id", userId);
+        QueryWrapper query2 = new QueryWrapper().in("session_id", query1).notIn("user_id", userId);
+        List<TUserSession> userSessionList = userSessionBaseService.list(query2);
+        if(!ObjectUtils.isEmpty(userSessionList)){
             List<SessionDTO> sessionDTOList = new ArrayList<>();
-            sessionList.forEach(i -> {
-                TUser tUser;
-                if(Objects.equals(i.getUserId(), userId)) {
-                    tUser = userBaseService.getOne(new QueryWrapper().eq("id", i.getOppositeId()));
-                }else {
-                    tUser = userBaseService.getOne(new QueryWrapper().eq("id", i.getUserId()));
+            userSessionList.forEach(i -> {
+                UserDTO userDTO = userService.getUserDTO(i.getUserId());
+                QueryWrapper queryWrapper = new QueryWrapper().eq("session_id", i.getSessionId()).orderBy("send_time", true).limit(1);
+                TSessionMessage tSessionMessage = sessionMessageBaseService.getObjAs(queryWrapper, TSessionMessage.class);
+                TMessage tMessage = null;
+                if (!ObjectUtils.isEmpty(tSessionMessage)){
+                    tMessage = messageBaseService.getById(tSessionMessage.getMessageId());
+                    String format = tMessage.getSendTime().format(DateTimeFormatter.ofPattern("MM-dd HH:mm"));
+                    tMessage.setSendTime(LocalDateTime.parse(format));
                 }
-                UserDTO userDTO = UserMapper.INSTANCE.toUserDTO(tUser);
-                // 获取会话
-                SessionDTO sessionDTO = SessionDTO.builder().sessionId(i.getSessionId()).opposite(userDTO).build();
-                TSessionMessage tSessionMessage = sessionMessageBaseService.getOne(new QueryWrapper()
-                        .eq("session_id", i.getSessionId()).orderBy("send_time", false));
-                if (!ObjectUtils.isEmpty(tSessionMessage)) {
-                    String format = tSessionMessage.getSendTime().format(DateTimeFormatter.ofPattern("MM-dd HH:mm"));
-                    SessionMessageDTO sessionMessageDTO = SessionMessageDTO.builder()
-                            .content(tSessionMessage.getContent()).sendTime(format).build();
-                    sessionDTO.setLatestMessage(sessionMessageDTO);
-                }
+                SessionDTO sessionDTO = SessionDTO.builder().sessionId(i.getSessionId()).userDTO(userDTO).latestMessage(MessageMapper.INSTANCE.toSessionMessageDTO(tMessage)).build();
                 sessionDTOList.add(sessionDTO);
             });
-            sessionDTOList.sort(Comparator.comparing(o -> {
-                if(o.getLatestMessage() == null || o.getLatestMessage().getSendTime() == null){
-                    return DateTime.now().toString();
-                }
-                return o.getLatestMessage().getSendTime();
-            }));
             return sessionDTOList;
         }
         return null;
@@ -79,19 +70,29 @@ public class ChatSessionServiceImpl implements ChatSessionService {
      */
     @Override
     @Transactional
-    public Long chatSession(UserSessionDTO userSessionDTO) {
-        TChatSession one = chatSessionBaseService.getOne(new QueryWrapper().eq("opposite_id", userSessionDTO.getOppositeId()).eq("user_id", userSessionDTO.getUserId()));
-        TChatSession two = chatSessionBaseService.getOne(new QueryWrapper().eq("opposite_id", userSessionDTO.getUserId()).eq("user_id", userSessionDTO.getOppositeId()));
-        if(ObjectUtils.isEmpty(one) && ObjectUtils.isEmpty(two)) {
-            Long sessionId = SnowflakeUtils.createId();
-            chatSessionBaseService.save(TChatSession.builder()
-                            .sessionId(SnowflakeUtils.createId())
-                            .userId(userSessionDTO.getUserId())
-                            .oppositeId(userSessionDTO.getOppositeId())
-                            .build());
-            return sessionId;
-        } else {
-            return ObjectUtils.isEmpty(one) ? ObjectUtils.isEmpty(two) ? null : two.getSessionId() : one.getSessionId();
-        }
+    public Long createSession(UserSessionDTO userSessionDTO) {
+        List<Long> userList = userSessionDTO.getUserList();
+        if(CollectionUtils.isEmpty(userList)) throw new GlobalException(Status.CREATESESSIONERROR);;
+        Long sessionId = isExistSession(userList);
+        if(sessionId != null) return sessionId;
+        Long finalSessionId = SnowflakeUtils.createId();
+        userList.forEach(userId -> {
+            TUserSession tUserSession = TUserSession.builder().userId(userId).sessionId(finalSessionId).createTime(LocalDateTime.now()).build();
+            userSessionBaseService.save(tUserSession);
+        });
+        return finalSessionId;
+    }
+
+    public Long isExistSession(List<Long> userList) {
+        if (CollectionUtils.isEmpty(userList)) return null;
+        if (userList.size() != 2) return null;
+        QueryWrapper query = new QueryWrapper().select("a1.session_id AS session_id")
+                .from("t_user_session").as("a1")
+                .join("t_user_session").as("a2")
+                .on("a1.session_id = a2.session_id");
+        query.where("a1.user_id = " + userList.get(0)).and("a2.user_id = " + userList.get(1));
+        TUserSession tUserSession = userSessionBaseService.getOne(query);
+        if(ObjectUtils.isEmpty(tUserSession)) return null;
+        else return tUserSession.getSessionId();
     }
 }

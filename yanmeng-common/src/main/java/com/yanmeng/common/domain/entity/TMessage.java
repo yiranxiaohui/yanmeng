@@ -1,6 +1,7 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -15,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 消息表 实体类。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-09-11
  */
 @Data
 @Builder
@@ -29,8 +30,13 @@ public class TMessage implements Serializable {
     /**
      * 消息ID
      */
-    @Id
+    @Id(keyType = KeyType.Auto)
     private Long id;
+
+    /**
+     * 发送人
+     */
+    private Long sender;
 
     /**
      * 消息内容

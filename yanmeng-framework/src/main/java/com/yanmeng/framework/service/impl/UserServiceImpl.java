@@ -252,6 +252,12 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    @Override
+    public UserDTO getUserDTOByUserId(Long userId) {
+        TUser tUser = userBaseService.getById(userId);
+        return UserMapper.INSTANCE.toUserDTO(tUser);
+    }
+
     public Page<User> toPageUser(Page<TUser> tUserPage){
         if(tUserPage == null) return null;
         Page<User> userPage = new Page<>(tUserPage.getPageNumber(), tUserPage.getPageSize(), tUserPage.getTotalRow());

@@ -53,4 +53,6 @@ public interface UserService {
     TUser addUser(UserAddRequest userAddRequest);
 
     Status updateRole(Long userId, String role);
+
+    UserDTO getUserDTOByUserId(Long userId);
 }

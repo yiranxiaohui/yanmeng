@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import type { AuthInfo } from '@/api/auth/types';
-import { getSessionMessageList, sendChatMessage } from '@/api/chat';
-import type { Message } from '@/api/chat/types';
-import { getUserInfoById } from '@/api/user';
+import { sendChatMessage } from '@/api/chat';
+import type { Message, Session } from '@/api/chat/types';
 import type { User } from '@/api/user/types';
 import { getAuthInfo } from '@/store/user ';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 const sessionId = ref('');
-const oppositeId = ref('')
-const opposite = ref({} as User)
 const user = ref({} as AuthInfo)
 const messageList = ref([] as Message[])
 const input = ref('')
@@ -18,36 +15,22 @@ onShow(() => {
 })
 
 onLoad((data) => {
-    const res = data as {sessionId: string, oppositeId: string};
+    const res = data as Session;
     sessionId.value = res.sessionId;
-    oppositeId.value = res.oppositeId;
 })
 
 const init = () => {
-    getUserInfoById(oppositeId.value)
-        .then((res) => {
-            opposite.value = res as User;
-        })
-    getSessionMessageList(sessionId.value)
-        .then((res) => {
-            messageList.value = res as Message[];
-        })
     user.value = getAuthInfo();
 }
 
 const send = () => {
     if(input.value == '') return;
-    sendChatMessage(
-        input.value,
-        sessionId.value,
-        oppositeId.value
-    ).then(() => {
-        input.value = '';
-        getSessionMessageList(sessionId.value)
-        .then((res) => {
-            messageList.value = res as Message[];
-        })
-    })
+    // sendChatMessage(
+    //     input.value,
+    //     sessionId.value,
+    // ).then(() => {
+    //     input.value = '';
+    // })
 }
 </script>
 
@@ -56,8 +39,8 @@ const send = () => {
         <view class="list">
             <up-list height="100%">
                 <view class="item" v-for="item in messageList">
-                    <view class="left" v-if="item.sender == oppositeId">
-                        <up-avatar class="avatar" :src="opposite.avatar"></up-avatar>
+                    <view class="left" v-if="item.sender == '123'">
+                        <up-avatar class="avatar" :src="123"></up-avatar>
                         <view class="left-right">
                             <view class="time">
                                 <!-- <up-text :size="10" :text="item.sendTime"></up-text> -->
@@ -74,7 +57,7 @@ const send = () => {
                         <view class="right-left">
                             <view class="time">
                                 <!-- <up-text :size="10" align="right" :text="item.sendTime"></up-text> -->
-								                <uni-dateformat :date="item.sendTime" style="font-size: 10px;margin-left: auto;"></uni-dateformat>
+                                <uni-dateformat :date="item.sendTime" style="font-size: 10px;margin-left: auto;"></uni-dateformat>
                             </view>
                             <view class="text">
                                 <view class="back">

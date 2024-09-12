@@ -1,5 +1,5 @@
 import request from "@/utils/request"
-import type { Message } from "./types"
+import type { Message, Session } from "./types"
 
 
 export const inquiry = (message : Message) => {
@@ -42,13 +42,12 @@ export const sendChatMessage = (content: string, sessionId: string, oppositeId: 
     })
 }
 
-export const createSession = (userId: string, oppositeId: string) => {
+export const createSession = (session: Session) => {
     return request({
         url: '/chat/session/create',
         method: 'POST',
         data: {
-            userId: userId,
-            oppositeId: oppositeId,
+            userList: session.userList
         }
     })
 }

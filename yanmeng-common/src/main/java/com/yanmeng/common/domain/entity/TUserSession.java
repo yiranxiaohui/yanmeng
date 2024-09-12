@@ -1,8 +1,10 @@
 package com.yanmeng.common.domain.entity;
 
 import com.mybatisflex.annotation.Id;
+import com.mybatisflex.annotation.KeyType;
 import com.mybatisflex.annotation.Table;
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 
 import lombok.AllArgsConstructor;
@@ -14,7 +16,7 @@ import lombok.NoArgsConstructor;
  * 聊天会话表 实体类。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-09-11
  */
 @Data
 @Builder
@@ -28,8 +30,13 @@ public class TUserSession implements Serializable {
     /**
      * ID
      */
-    @Id
+    @Id(keyType = KeyType.Auto)
     private Long id;
+
+    /**
+     * 会话ID
+     */
+    private Long sessionId;
 
     /**
      * 用户ID
@@ -37,8 +44,8 @@ public class TUserSession implements Serializable {
     private Long userId;
 
     /**
-     * 会话ID
+     * 创建时间
      */
-    private Long sessionId;
+    private LocalDateTime createTime;
 
 }

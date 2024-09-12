@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 用户观看记录表 服务层实现。
  *
  * @author admin
- * @since 2024-08-22
+ * @since 2024-09-11
  */
 @Service
 public class UserViewingHistoryBaseServiceImpl extends ServiceImpl<UserViewingHistoryBaseMapper, TUserViewingHistory> implements UserViewingHistoryBaseService {

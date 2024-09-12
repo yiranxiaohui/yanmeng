@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserSession;
  * 聊天会话表 映射层。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-09-11
  */
 public interface UserSessionBaseMapper extends BaseMapper<TUserSession> {
 

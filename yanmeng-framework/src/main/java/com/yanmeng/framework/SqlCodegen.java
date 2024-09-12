@@ -12,7 +12,7 @@ import com.zaxxer.hikari.HikariDataSource;
 public class SqlCodegen {
     public static void main(String[] args) {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:mysql://120.25.125.227:16306/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
+        dataSource.setJdbcUrl("jdbc:mysql://192.168.1.177:3306/yanmeng?useUnicode=true&useSSL=false&characterEncoding=utf8&serverTimezone=Asia/Shanghai");
         dataSource.setUsername("yanmeng");
         dataSource.setPassword("yanmeng");
 
@@ -27,7 +27,6 @@ public class SqlCodegen {
     }
 
     public static GlobalConfig createGlobalConfigUseStyle() {
-//        String sourceDir = System.getProperty("user.dir") + "/yanmeng-common";
         String sourceDir = System.getProperty("user.dir") + "/yanmeng-common";
         //创建配置内容
         GlobalConfig globalConfig = new GlobalConfig();

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 聊天会话表 服务层实现。
  *
  * @author admin
- * @since 2024-07-31
+ * @since 2024-09-11
  */
 @Service
 public class UserSessionBaseServiceImpl extends ServiceImpl<UserSessionBaseMapper, TUserSession> implements UserSessionBaseService {

@@ -57,7 +57,7 @@ public enum Status {
     USERFOLLOWESUCCESS(6011, "关注成功！"),
     USERFOLLOWERROR(6010, "您已经关注该用户，不能再次关注！"),
     USERFOLLOWEMYRROR(6011, "您不能关注自己！"),
-    CREATESESSIONERROR(6030, "创建失败，您已有会话！"),
+    CREATESESSIONERROR(6030, "创建会话失败！"),
     GETERROR(550, "获取失败！"),
     UNAUTHORIZED(551, "未授权！"),
     COURSENOTFOUND(7010, "课程为空");

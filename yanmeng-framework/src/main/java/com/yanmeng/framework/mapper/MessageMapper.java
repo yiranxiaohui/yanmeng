@@ -1,7 +1,7 @@
 package com.yanmeng.framework.mapper;
 
-import com.yanmeng.common.domain.dto.UserDTO;
-import com.yanmeng.common.domain.entity.TUser;
+import com.yanmeng.common.domain.dto.SessionMessageDTO;
+import com.yanmeng.common.domain.entity.TMessage;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
@@ -10,6 +10,6 @@ public interface MessageMapper {
 
     MessageMapper INSTANCE = Mappers.getMapper(MessageMapper.class);
 
-    UserDTO toUserDTO(TUser tUser);
+    SessionMessageDTO toSessionMessageDTO(TMessage tMessage);
 
 }

@@ -51,7 +51,6 @@ const init = () => {
                         </view>
                         <view class="right">
                             <up-text v-if="item.latestMessage != null" :text="''+item.latestMessage.sendTime"></up-text>
-							<!-- <uni-dateformat :date="item.latestMessage.sendTime==null"></uni-dateformat> -->
                         </view>
                     </view>
                     <up-line></up-line>

@@ -4,6 +4,7 @@ import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.dto.MessageDTO;
 import com.yanmeng.common.domain.entity.TSessionMessage;
 import com.yanmeng.framework.service.MessageService;
+import com.yanmeng.framework.mqtt.MQTT;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -21,9 +22,7 @@ public class MessageController {
     public Result<String> sendMessage(@RequestBody MessageDTO message) {
         if(message.getContent().isEmpty()) return Result.fail("发送失败！");
         messageService.sendMessage(message);
-//        ChatMessageSocket.sendMessage(""+message.getOppositeId(), message.getContent());
-//            MQTT.client.publish("/"+message.getOppositeId()+"/chat/message", new MqttMessage(message.getContent().getBytes()));
-        log.info("发送成功！");
+        MQTT.sendMessageToUser(message);
         return Result.ok("发送成功！");
     }
 

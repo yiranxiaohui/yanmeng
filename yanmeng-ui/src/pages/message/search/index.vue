@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { AuthInfo } from '@/api/auth/types';
 import { createSession } from '@/api/chat';
+import { Session } from '@/api/chat/types';
 import { followUser, searchUser } from '@/api/user';
 import type { User } from '@/api/user/types';
-import { getAuthInfo } from '@/store/user ';
+import { getAuthInfo, getUserId } from '@/store/user ';
 import { ref } from 'vue';
 
 const keyword = ref('')
@@ -21,12 +22,12 @@ const follow = (userId : String) => {
 }
 
 const toChat = (id : string) => {
-    const user = getAuthInfo() as AuthInfo;
-    createSession(user.userId, id)
+    const userId = getUserId() as string;
+    createSession({userList: [userId, id]} as Session)
         .then((res) => {
-            const sessionId = res;
+            const sessionId = (res as Session).sessionId;
             uni.navigateTo({
-                url: '/pages/message/chat/index?sessionId='+sessionId+'&oppositeId='+id
+                url: '/pages/message/chat/index?sessionId='+sessionId
             })
         }).catch((err) => {
             console.log(err);

@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TMessage;
  * 消息表 服务层。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-09-11
  */
 public interface MessageBaseService extends IService<TMessage> {
 

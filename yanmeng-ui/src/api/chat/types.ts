@@ -8,12 +8,11 @@ export type Chat = {
 export type Message = {
     sessionId: string,
     content: string,
-    sender: string,
-    sendTime: String,
+    sender: User,
+    sendTime: string,
 }
 
 export type Session = {
     sessionId: string,
-    opposite: User
-    latestMessage: Message
+    userList: string[]
 }

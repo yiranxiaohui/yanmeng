@@ -6,7 +6,8 @@ import com.yanmeng.framework.domain.dto.UserSessionDTO;
 import java.util.List;
 
 public interface ChatSessionService {
-    List<SessionDTO> getSessionList();
 
-    Long chatSession(UserSessionDTO tChatSession);
+    List<SessionDTO> getSessionListByUserId();
+
+    Long createSession(UserSessionDTO userSessionDTO);
 }

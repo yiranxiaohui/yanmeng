@@ -22,17 +22,13 @@ public class SessionController {
 
     @GetMapping("/list")
     public Result<List<SessionDTO>> getSessionList() {
-        List<SessionDTO> sessionList = chatSessionService.getSessionList();
+        List<SessionDTO> sessionList = chatSessionService.getSessionListByUserId();
         return Result.ok("获取成功！", sessionList);
     }
 
     @PostMapping("/create")
-    public Result<String> createSession(@RequestBody UserSessionDTO userSessionDTO) {
-        Long sessionId = chatSessionService.chatSession(userSessionDTO);
-        if (sessionId != null) {
-            return Result.ok("创建成功！", sessionId.toString());
-        }else {
-            return Result.fail(Status.CREATESESSIONERROR);
-        }
+    public Result<UserSessionDTO> createSession(@RequestBody UserSessionDTO userSessionDTO) {
+        Long sessionId = chatSessionService.createSession(userSessionDTO);
+        return Result.ok("创建成功！", UserSessionDTO.builder().sessionId(sessionId).build());
     }
 }

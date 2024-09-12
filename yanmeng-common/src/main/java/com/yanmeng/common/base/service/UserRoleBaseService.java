@@ -7,7 +7,7 @@ import com.yanmeng.common.domain.entity.TUserRole;
  * 用户角色表 服务层。
  *
  * @author admin
- * @since 2024-08-22
+ * @since 2024-09-11
  */
 public interface UserRoleBaseService extends IService<TUserRole> {
 

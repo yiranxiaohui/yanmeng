@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
  * 消息表 服务层实现。
  *
  * @author admin
- * @since 2024-07-29
+ * @since 2024-09-11
  */
 @Service
 public class MessageBaseServiceImpl extends ServiceImpl<MessageBaseMapper, TMessage> implements MessageBaseService {
