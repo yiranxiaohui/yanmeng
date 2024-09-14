@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { getSessionList } from '@/api/chat';
-import type { Session } from '@/api/chat/types';
+import type { Session, SessionList } from '@/api/chat/types';
 import { onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 
-const sessionList = ref([] as Session[]);
+const sessionList = ref([] as SessionList[]);
 
 const toSearch = () => {
     uni.navigateTo({
@@ -12,9 +12,9 @@ const toSearch = () => {
     })
 }
 
-const toChat = (sessionId: string, oppositeId: string) => {
+const toChat = (sessionId: string, userId: string) => {
     uni.navigateTo({
-        url: '/pages/message/chat/index?sessionId='+sessionId+'&oppositeId='+oppositeId
+        url: '/pages/message/chat/index?sessionId='+sessionId
     })
 }
 
@@ -25,7 +25,7 @@ onShow(() => {
 const init = () => {
     getSessionList()
         .then((res) => {
-            sessionList.value = res as Session[];
+            sessionList.value = res as SessionList[];
         })
 }
 
@@ -41,12 +41,12 @@ const init = () => {
         <view class="body">
             <up-list height="100%">
                 <view class="session" v-for="(item, index) in sessionList">
-                    <view class="item" @click="toChat(item.sessionId, item.opposite.id)">
+                    <view class="item" @click="toChat(item.sessionId, item.user.id)">
                         <view class="left">
-                            <up-avatar :src="item.opposite.avatar"></up-avatar>
+                            <up-avatar :src="item.user.avatar"></up-avatar>
                         </view>
                         <view class="center">
-                            <up-text :text="item.opposite.nickname" :bold="true"></up-text>
+                            <up-text :text="item.user.nickname" :bold="true"></up-text>
                             <up-text v-if="item.latestMessage != null" :text="item.latestMessage.content"></up-text>
                         </view>
                         <view class="right">

@@ -16,3 +16,14 @@ export type Session = {
     sessionId: string,
     userList: string[]
 }
+
+export type SessionList = {
+    sessionId: string,
+    user: User,
+    latestMessage: Message
+}
+
+// export type ChatView = {
+//     sessionId: string,
+    
+// }

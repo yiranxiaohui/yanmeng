@@ -55,10 +55,10 @@ public class MQTT {
         }
     }
 
-    public static void sendMessageToUser(MessageDTO messageDTO) {
+    public static void sendMessageToUser(MessageDTO messageDTO, Long userId) {
         String content = JSON.toJSONString(messageDTO);
         try {
-            client.publish("/"+messageDTO.getOppositeId()+"/chat/message", new MqttMessage(content.getBytes()));
+            client.publish("/"+userId+"/chat/message", new MqttMessage(content.getBytes()));
         } catch (MqttException e) {
             log.error("发送失败！");
         }

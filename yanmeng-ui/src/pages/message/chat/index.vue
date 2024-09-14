@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import type { AuthInfo } from '@/api/auth/types';
-import { sendChatMessage } from '@/api/chat';
-import type { Message, Session } from '@/api/chat/types';
-import type { User } from '@/api/user/types';
-import { getAuthInfo } from '@/store/user ';
+import type { Message } from '@/api/chat/types';
+import { getAuthInfo, getUserId } from '@/store/user ';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 const sessionId = ref('');
 const user = ref({} as AuthInfo)
+const userId = ref('')
 const messageList = ref([] as Message[])
 const input = ref('')
 onShow(() => {
@@ -15,8 +14,10 @@ onShow(() => {
 })
 
 onLoad((data) => {
-    const res = data as Session;
+    const res = data as {sessionId:string, userId:string};
     sessionId.value = res.sessionId;
+    
+    userId.value = getUserId() || '';
 })
 
 const init = () => {
@@ -39,7 +40,7 @@ const send = () => {
         <view class="list">
             <up-list height="100%">
                 <view class="item" v-for="item in messageList">
-                    <view class="left" v-if="item.sender == '123'">
+                    <view class="left" v-if="item.sender.id != userId">
                         <up-avatar class="avatar" :src="123"></up-avatar>
                         <view class="left-right">
                             <view class="time">

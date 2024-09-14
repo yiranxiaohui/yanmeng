@@ -22,7 +22,6 @@ public class MessageController {
     public Result<String> sendMessage(@RequestBody MessageDTO message) {
         if(message.getContent().isEmpty()) return Result.fail("发送失败！");
         messageService.sendMessage(message);
-        MQTT.sendMessageToUser(message);
         return Result.ok("发送成功！");
     }
 

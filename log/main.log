@@ -1,0 +1,588 @@
+2024-09-12T19:34:31.816+08:00  INFO 14996 --- [main] com.yanmeng.YanmengApplication           : Starting YanmengApplication using Java 17.0.2 with PID 14996 (D:\ProJects\Java\yanmeng\yanmeng-api\target\classes started by admin in D:\ProJects\Java\yanmeng)
+2024-09-12T19:34:31.818+08:00 DEBUG 14996 --- [main] com.yanmeng.YanmengApplication           : Running with Spring Boot v3.3.0, Spring v6.1.8
+2024-09-12T19:34:31.819+08:00  INFO 14996 --- [main] com.yanmeng.YanmengApplication           : The following 1 profile is active: "dev"
+2024-09-12T19:34:32.869+08:00  INFO 14996 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2024-09-12T19:34:32.872+08:00  INFO 14996 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2024-09-12T19:34:32.928+08:00  INFO 14996 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 0 Redis repository interfaces.
+2024-09-12T19:34:33.260+08:00  WARN 14996 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration' of type [com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [projectingArgumentResolverBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2024-09-12T19:34:33.640+08:00  INFO 14996 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 16888 (http)
+2024-09-12T19:34:33.656+08:00  INFO 14996 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-09-12T19:34:33.656+08:00  INFO 14996 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2024-09-12T19:34:33.727+08:00  INFO 14996 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2024-09-12T19:34:33.727+08:00  INFO 14996 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1854 ms
+2024-09-12T19:34:34.079+08:00 DEBUG 14996 --- [main] c.y.s.filter.JwtAuthenticationFilter     : Filter 'jwtAuthenticationFilter' configured for use
+2024-09-12T19:34:34.079+08:00 DEBUG 14996 --- [main] c.y.security.filter.PermissionFilter     : Filter 'permissionFilter' configured for use
+2024-09-12T19:34:34.633+08:00  INFO 14996 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2024-09-12T19:34:35.499+08:00  INFO 14996 --- [main] c.y.common.config.OssConfiguration       : 开始创建阿里云上传工具类对象: AliOssProperties(endpoint=oss-cn-shenzhen.aliyuncs.com, accessKeyId=LTAI5tAmfeAvEu6dJAEvKwH6, accessKeySecret=drdOFzEckbgDvT8MY3X0hsOuaMR15F, bucketName=yanmengoss)
+2024-09-12T19:34:36.135+08:00  INFO 14996 --- [main] com.yanmeng.framework.mqtt.MQTT          : MQTT服务连接成功！
+2024-09-12T19:34:36.626+08:00  INFO 14996 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@13087c75, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@da4c5cb, org.springframework.security.web.context.SecurityContextHolderFilter@41120e48, org.springframework.security.web.header.HeaderWriterFilter@1d5958d3, org.springframework.web.filter.CorsFilter@1fa24e7, org.springframework.security.web.authentication.logout.LogoutFilter@5a079446, com.yanmeng.security.filter.JwtAuthenticationFilter@131d977f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@ea40c9f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@61ec2cb5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5192b301, org.springframework.security.web.access.ExceptionTranslationFilter@519e67e, com.yanmeng.security.filter.PermissionFilter@616f81b5, org.springframework.security.web.access.intercept.AuthorizationFilter@5b78a946]
+2024-09-12T19:34:37.155+08:00  INFO 14996 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 16888 (http) with context path '/'
+2024-09-12T19:34:37.163+08:00  INFO 14996 --- [main] com.yanmeng.YanmengApplication           : Started YanmengApplication in 5.818 seconds (process running for 6.345)
+2024-09-12T19:34:44.015+08:00  INFO 14996 --- [http-nio-16888-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-09-12T19:34:44.015+08:00  INFO 14996 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-09-12T19:34:44.017+08:00  INFO 14996 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2024-09-12T19:34:44.215+08:00  INFO 14996 --- [http-nio-16888-exec-1] com.yanmeng.security.utils.JwtUtils      : 刷新token
+2024-09-12T19:34:44.430+08:00  INFO 14996 --- [http-nio-16888-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-09-12T19:34:45.001+08:00  INFO 14996 --- [http-nio-16888-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5a30888c
+2024-09-12T19:34:45.003+08:00  INFO 14996 --- [http-nio-16888-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-09-12T19:34:45.067+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.m.S.insert                       : ==>  Preparing: INSERT INTO `t_session_message`(`session_id`, `message_id`, `send_time`) VALUES (?, ?, ?)
+2024-09-12T19:34:45.085+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.m.S.insert                       : ==> Parameters: 7239935666585337856(Long), 7239959615549472768(Long), 2024-09-12T19:34:44.292434600(LocalDateTime)
+2024-09-12T19:34:45.197+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.m.S.insert                       : <==    Updates: 1
+2024-09-12T19:34:45.215+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.mapper.MessageBaseMapper.insert  : ==>  Preparing: INSERT INTO `t_message`(`id`, `sender`, `content`, `send_time`, `is_del`) VALUES (?, ?, ?, ?, ?)
+2024-09-12T19:34:45.215+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.mapper.MessageBaseMapper.insert  : ==> Parameters: 7239959615549472768(Long), 52933536012963840(Long), 你好啊！(String), 2024-09-12T19:34:45.214869700(LocalDateTime), false(Boolean)
+2024-09-12T19:34:45.324+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.mapper.MessageBaseMapper.insert  : <==    Updates: 1
+2024-09-12T19:34:45.336+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id = ? AND user_id NOT IN (?) LIMIT 1
+2024-09-12T19:34:45.337+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 7239935666585337856(Long), 52933536012963840(Long)
+2024-09-12T19:34:45.414+08:00 DEBUG 14996 --- [http-nio-16888-exec-1] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T19:34:45.456+08:00  INFO 14996 --- [MQTT Call: Server_7239959579407155200] com.yanmeng.framework.mqtt.Callback      : org.eclipse.paho.client.mqttv3.MqttDeliveryToken@6d20cc71
+2024-09-12T20:58:13.007+08:00  INFO 14996 --- [http-nio-16888-exec-4] com.yanmeng.security.utils.JwtUtils      : 刷新token
+2024-09-12T20:58:13.007+08:00  INFO 14996 --- [http-nio-16888-exec-7] com.yanmeng.security.utils.JwtUtils      : 刷新token
+2024-09-12T20:58:13.024+08:00  WARN 14996 --- [http-nio-16888-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@2057ae8b (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.025+08:00  WARN 14996 --- [http-nio-16888-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@c1338d4 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.026+08:00  WARN 14996 --- [http-nio-16888-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6eb1bbee (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.026+08:00  WARN 14996 --- [http-nio-16888-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@6b5f0e5e (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.028+08:00  WARN 14996 --- [http-nio-16888-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@67abfc63 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.028+08:00  WARN 14996 --- [http-nio-16888-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@7661d648 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.028+08:00  WARN 14996 --- [http-nio-16888-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@aab9df0 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.028+08:00  WARN 14996 --- [http-nio-16888-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@1856b1bf (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.029+08:00  WARN 14996 --- [http-nio-16888-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@69500e96 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.029+08:00  WARN 14996 --- [http-nio-16888-exec-7] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@d96fff9 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2024-09-12T20:58:13.370+08:00 DEBUG 14996 --- [http-nio-16888-exec-4] c.y.c.b.m.A.selectListByQuery            : ==>  Preparing: SELECT `id`, `version`, `content`, `upload_time` FROM `t_app_version` ORDER BY upload_time DESC LIMIT 1
+2024-09-12T20:58:13.370+08:00 DEBUG 14996 --- [http-nio-16888-exec-4] c.y.c.b.m.A.selectListByQuery            : ==> Parameters: 
+2024-09-12T20:58:13.437+08:00 DEBUG 14996 --- [http-nio-16888-exec-4] c.y.c.b.m.A.selectListByQuery            : <==      Total: 1
+2024-09-12T20:58:13.438+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `user_id`, `course`, `video`, `time` FROM `t_user_viewing_history` WHERE user_id = ?
+2024-09-12T20:58:13.438+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 53429635672838144(Long)
+2024-09-12T20:58:13.439+08:00  INFO 14996 --- [http-nio-16888-exec-4] c.y.f.service.impl.VersionServiceImpl    : 是否是最新版：true
+2024-09-12T20:58:13.493+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.U.selectListByQuery            : <==      Total: 0
+2024-09-12T20:58:13.494+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.C.selectListByQuery            : ==>  Preparing: SELECT `id`, `name`, `cover`, `description`, `create_time`, `update_time` FROM `t_course`
+2024-09-12T20:58:13.494+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.C.selectListByQuery            : ==> Parameters: 
+2024-09-12T20:58:13.566+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.C.selectListByQuery            : <==      Total: 8
+2024-09-12T20:58:13.567+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.C.selectListByIds              : ==>  Preparing: SELECT `id`, `name`, `cover`, `description`, `create_time`, `update_time` FROM `t_course` WHERE `id` = ? OR `id` = ?
+2024-09-12T20:58:13.568+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.C.selectListByIds              : ==> Parameters: 1(Long), 4(Long)
+2024-09-12T20:58:13.627+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.C.selectListByIds              : <==      Total: 2
+2024-09-12T20:58:19.628+08:00  INFO 14996 --- [http-nio-16888-exec-9] com.yanmeng.security.utils.JwtUtils      : 刷新token
+2024-09-12T20:58:19.686+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T20:58:19.686+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 53429635672838144(Long), 53429635672838144(Long)
+2024-09-12T20:58:19.746+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : <==      Total: 0
+2024-09-12T20:58:52.528+08:00  INFO 14996 --- [http-nio-16888-exec-2] com.yanmeng.security.utils.JwtUtils      : 刷新token
+2024-09-12T20:58:52.588+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T20:58:52.588+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 53429635672838144(Long)
+2024-09-12T20:58:52.643+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T20:58:52.643+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `user_id`, `school_id` FROM `t_user_school` WHERE user_id = ? LIMIT 1
+2024-09-12T20:58:52.644+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 53429635672838144(Long)
+2024-09-12T20:58:52.699+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T20:58:52.699+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectOneById                : ==>  Preparing: SELECT * FROM `t_school` WHERE `id` = ?
+2024-09-12T20:58:52.700+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectOneById                : ==> Parameters: 7185551461521031168(Long)
+2024-09-12T20:58:52.763+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectOneById                : <==      Total: 0
+2024-09-12T20:58:55.352+08:00  INFO 14996 --- [http-nio-16888-exec-3] com.yanmeng.security.utils.JwtUtils      : 刷新token
+2024-09-12T20:59:04.294+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `username`, `password`, `salt`, `nickname`, `sex`, `avatar`, `phone`, `email`, `status`, `del_flag`, `last_login_ip`, `last_login_time`, `create_time`, `create_by`, `remark` FROM `t_user` WHERE username = ? LIMIT 1
+2024-09-12T20:59:04.294+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: yiranxiaohui(String)
+2024-09-12T20:59:04.357+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T20:59:04.358+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `user_id`, `perm_id` FROM `t_user_perm` WHERE user_id = ?
+2024-09-12T20:59:04.359+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long)
+2024-09-12T20:59:04.413+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : <==      Total: 0
+2024-09-12T20:59:04.414+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `user_id`, `role_id` FROM `t_user_role` WHERE user_id = ?
+2024-09-12T20:59:04.415+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long)
+2024-09-12T20:59:04.474+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T20:59:04.475+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.R.selectListByIds              : ==>  Preparing: SELECT `id`, `name`, `code`, `status`, `del_flag`, `create_time`, `create_by`, `remark` FROM `t_role` WHERE `id` = ?
+2024-09-12T20:59:04.476+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.R.selectListByIds              : ==> Parameters: 2(Long)
+2024-09-12T20:59:04.538+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.R.selectListByIds              : <==      Total: 1
+2024-09-12T20:59:04.540+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.R.selectListByQuery            : ==>  Preparing: SELECT `id`, `role_id`, `perm_id` FROM `t_role_perm` WHERE role_id = ?
+2024-09-12T20:59:04.540+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.R.selectListByQuery            : ==> Parameters: 2(Long)
+2024-09-12T20:59:04.605+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.R.selectListByQuery            : <==      Total: 54
+2024-09-12T20:59:04.607+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.P.selectListByIds              : ==>  Preparing: SELECT `perm_id`, `perm_name`, `path`, `level`, `status`, `del_flag`, `create_time`, `create_by`, `remark` FROM `t_perm` WHERE `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ? OR `perm_id` = ?
+2024-09-12T20:59:04.608+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.P.selectListByIds              : ==> Parameters: 4(Integer), 5(Integer), 6(Integer), 7(Integer), 8(Integer), 9(Integer), 10(Integer), 11(Integer), 12(Integer), 1(Integer), 14(Integer), 15(Integer), 18(Integer), 23(Integer), 24(Integer), 25(Integer), 26(Integer), 27(Integer), 28(Integer), 29(Integer), 30(Integer), 31(Integer), 32(Integer), 33(Integer), 34(Integer), 35(Integer), 36(Integer), 37(Integer), 38(Integer), 39(Integer), 41(Integer), 42(Integer), 45(Integer), 46(Integer), 48(Integer), 49(Integer), 50(Integer), 51(Integer), 52(Integer), 53(Integer), 54(Integer), 55(Integer), 56(Integer), 57(Integer), 58(Integer), 59(Integer), 60(Integer), 62(Integer), 63(Integer), 67(Integer), 76(Integer), 77(Integer), 78(Integer), 79(Integer)
+2024-09-12T20:59:04.671+08:00 DEBUG 14996 --- [http-nio-16888-exec-5] c.y.c.b.m.P.selectListByIds              : <==      Total: 54
+2024-09-12T20:59:04.842+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T20:59:04.843+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 52933536012963840(Long)
+2024-09-12T20:59:04.901+08:00 DEBUG 14996 --- [http-nio-16888-exec-7] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T20:59:04.938+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `user_id`, `course`, `video`, `time` FROM `t_user_viewing_history` WHERE user_id = ?
+2024-09-12T20:59:04.938+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long)
+2024-09-12T20:59:04.995+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : <==      Total: 0
+2024-09-12T20:59:04.997+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.C.selectListByQuery            : ==>  Preparing: SELECT `id`, `name`, `cover`, `description`, `create_time`, `update_time` FROM `t_course`
+2024-09-12T20:59:04.997+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.C.selectListByQuery            : ==> Parameters: 
+2024-09-12T20:59:05.008+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.A.selectListByQuery            : ==>  Preparing: SELECT `id`, `version`, `content`, `upload_time` FROM `t_app_version` ORDER BY upload_time DESC LIMIT 1
+2024-09-12T20:59:05.008+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.A.selectListByQuery            : ==> Parameters: 
+2024-09-12T20:59:05.056+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.C.selectListByQuery            : <==      Total: 8
+2024-09-12T20:59:05.056+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.C.selectListByIds              : ==>  Preparing: SELECT `id`, `name`, `cover`, `description`, `create_time`, `update_time` FROM `t_course` WHERE `id` = ? OR `id` = ?
+2024-09-12T20:59:05.057+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.C.selectListByIds              : ==> Parameters: 1(Long), 6(Long)
+2024-09-12T20:59:05.074+08:00 DEBUG 14996 --- [http-nio-16888-exec-2] c.y.c.b.m.A.selectListByQuery            : <==      Total: 1
+2024-09-12T20:59:05.074+08:00  INFO 14996 --- [http-nio-16888-exec-2] c.y.f.service.impl.VersionServiceImpl    : 是否是最新版：true
+2024-09-12T20:59:05.114+08:00 DEBUG 14996 --- [http-nio-16888-exec-9] c.y.c.b.m.C.selectListByIds              : <==      Total: 2
+2024-09-12T20:59:06.599+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T20:59:06.600+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T20:59:06.659+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T20:59:06.660+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T20:59:06.661+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T20:59:06.716+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T20:59:06.722+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.S.selectObjectListByQuery      : ==>  Preparing: SELECT * FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T20:59:06.722+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.S.selectObjectListByQuery      : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T20:59:06.777+08:00 DEBUG 14996 --- [http-nio-16888-exec-3] c.y.c.b.m.S.selectObjectListByQuery      : <==      Total: 1
+2024-09-12T20:59:06.781+08:00 ERROR 14996 --- [http-nio-16888-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.IllegalArgumentException: Can not convert "7239573903662645249" to type"com.yanmeng.common.domain.entity.TSessionMessage".] with root cause
+
+java.lang.IllegalArgumentException: Can not convert "7239573903662645249" to type"com.yanmeng.common.domain.entity.TSessionMessage".
+	at com.mybatisflex.core.util.ConvertUtil.convert(ConvertUtil.java:113) ~[mybatis-flex-core-1.9.3.jar:na]
+	at com.mybatisflex.core.util.ConvertUtil.convert(ConvertUtil.java:34) ~[mybatis-flex-core-1.9.3.jar:na]
+	at com.mybatisflex.core.BaseMapper.selectObjectListByQueryAs(BaseMapper.java:862) ~[mybatis-flex-core-1.9.3.jar:na]
+	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732) ~[na:na]
+	at com.mybatisflex.core.mybatis.binding.MybatisMapperProxy$DefaultMethodInvoker.invoke(MybatisMapperProxy.java:159) ~[mybatis-flex-core-1.9.3.jar:na]
+	at com.mybatisflex.core.mybatis.binding.FlexMapperProxy.invoke(FlexMapperProxy.java:85) ~[mybatis-flex-core-1.9.3.jar:na]
+	at jdk.proxy2/jdk.proxy2.$Proxy119.selectObjectListByQueryAs(Unknown Source) ~[na:na]
+	at com.mybatisflex.core.BaseMapper.selectObjectByQueryAs(BaseMapper.java:833) ~[mybatis-flex-core-1.9.3.jar:na]
+	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:732) ~[na:na]
+	at com.mybatisflex.core.mybatis.binding.MybatisMapperProxy$DefaultMethodInvoker.invoke(MybatisMapperProxy.java:159) ~[mybatis-flex-core-1.9.3.jar:na]
+	at com.mybatisflex.core.mybatis.binding.FlexMapperProxy.invoke(FlexMapperProxy.java:85) ~[mybatis-flex-core-1.9.3.jar:na]
+	at jdk.proxy2/jdk.proxy2.$Proxy119.selectObjectByQueryAs(Unknown Source) ~[na:na]
+	at com.mybatisflex.core.service.IService.getObjAs(IService.java:421) ~[mybatis-flex-core-1.9.3.jar:na]
+	at com.yanmeng.framework.service.impl.ChatSessionServiceImpl.lambda$getSessionListByUserId$0(ChatSessionServiceImpl.java:52) ~[classes/:na]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511) ~[na:na]
+	at com.yanmeng.framework.service.impl.ChatSessionServiceImpl.getSessionListByUserId(ChatSessionServiceImpl.java:49) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:354) ~[spring-aop-6.1.8.jar:6.1.8]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:716) ~[spring-aop-6.1.8.jar:6.1.8]
+	at com.yanmeng.framework.service.impl.ChatSessionServiceImpl$$SpringCGLIB$$0.getSessionListByUserId(<generated>) ~[classes/:na]
+	at com.yanmeng.controller.chat.SessionController.getSessionList(SessionController.java:25) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.24.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.24.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at com.yanmeng.security.filter.PermissionFilter.doFilterInternal(PermissionFilter.java:33) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at com.yanmeng.security.filter.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:61) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at java.base/java.lang.Thread.run(Thread.java:833) ~[na:na]
+
+2024-09-12T21:00:40.006+08:00  INFO 14996 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-09-12T21:00:40.010+08:00  INFO 14996 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2024-09-12T21:00:43.396+08:00  INFO 13892 --- [main] com.yanmeng.YanmengApplication           : Starting YanmengApplication using Java 17.0.2 with PID 13892 (D:\ProJects\Java\yanmeng\yanmeng-api\target\classes started by admin in D:\ProJects\Java\yanmeng)
+2024-09-12T21:00:43.398+08:00 DEBUG 13892 --- [main] com.yanmeng.YanmengApplication           : Running with Spring Boot v3.3.0, Spring v6.1.8
+2024-09-12T21:00:43.400+08:00  INFO 13892 --- [main] com.yanmeng.YanmengApplication           : The following 1 profile is active: "dev"
+2024-09-12T21:00:44.526+08:00  INFO 13892 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2024-09-12T21:00:44.528+08:00  INFO 13892 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2024-09-12T21:00:44.586+08:00  INFO 13892 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 44 ms. Found 0 Redis repository interfaces.
+2024-09-12T21:00:44.938+08:00  WARN 13892 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration' of type [com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [projectingArgumentResolverBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2024-09-12T21:00:45.376+08:00  INFO 13892 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 16888 (http)
+2024-09-12T21:00:45.388+08:00  INFO 13892 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-09-12T21:00:45.388+08:00  INFO 13892 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2024-09-12T21:00:45.463+08:00  INFO 13892 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2024-09-12T21:00:45.464+08:00  INFO 13892 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2015 ms
+2024-09-12T21:00:45.861+08:00 DEBUG 13892 --- [main] c.y.s.filter.JwtAuthenticationFilter     : Filter 'jwtAuthenticationFilter' configured for use
+2024-09-12T21:00:45.861+08:00 DEBUG 13892 --- [main] c.y.security.filter.PermissionFilter     : Filter 'permissionFilter' configured for use
+2024-09-12T21:00:46.476+08:00  INFO 13892 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2024-09-12T21:00:47.409+08:00  INFO 13892 --- [main] c.y.common.config.OssConfiguration       : 开始创建阿里云上传工具类对象: AliOssProperties(endpoint=oss-cn-shenzhen.aliyuncs.com, accessKeyId=LTAI5tAmfeAvEu6dJAEvKwH6, accessKeySecret=drdOFzEckbgDvT8MY3X0hsOuaMR15F, bucketName=yanmengoss)
+2024-09-12T21:00:48.061+08:00  INFO 13892 --- [main] com.yanmeng.framework.mqtt.MQTT          : MQTT服务连接成功！
+2024-09-12T21:00:48.557+08:00  INFO 13892 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2bf45b7c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2559f65c, org.springframework.security.web.context.SecurityContextHolderFilter@514b247b, org.springframework.security.web.header.HeaderWriterFilter@68dbe225, org.springframework.web.filter.CorsFilter@490704a5, org.springframework.security.web.authentication.logout.LogoutFilter@7097ead6, com.yanmeng.security.filter.JwtAuthenticationFilter@340fc1aa, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5440a3a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4d745ac6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4d682397, org.springframework.security.web.access.ExceptionTranslationFilter@527d1fe1, com.yanmeng.security.filter.PermissionFilter@34a33343, org.springframework.security.web.access.intercept.AuthorizationFilter@47393345]
+2024-09-12T21:00:49.122+08:00  INFO 13892 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 16888 (http) with context path '/'
+2024-09-12T21:00:49.130+08:00  INFO 13892 --- [main] com.yanmeng.YanmengApplication           : Started YanmengApplication in 6.212 seconds (process running for 7.447)
+2024-09-12T21:00:53.187+08:00  INFO 13892 --- [http-nio-16888-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-09-12T21:00:53.188+08:00  INFO 13892 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-09-12T21:00:53.190+08:00  INFO 13892 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2024-09-12T21:00:53.624+08:00  INFO 13892 --- [http-nio-16888-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-09-12T21:00:54.209+08:00  INFO 13892 --- [http-nio-16888-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@bc0f253
+2024-09-12T21:00:54.210+08:00  INFO 13892 --- [http-nio-16888-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-09-12T21:00:54.217+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:00:54.239+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:00:54.315+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:01:08.195+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:01:08.197+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:01:08.257+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:01:57.846+08:00  WARN 13892 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m3s533ms905µs700ns).
+2024-09-12T21:01:57.913+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectObjectListByQuery      : ==>  Preparing: SELECT * FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:01:57.915+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectObjectListByQuery      : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:01:57.954+08:00  INFO 13892 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-09-12T21:01:57.976+08:00 DEBUG 13892 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectObjectListByQuery      : <==      Total: 1
+2024-09-12T21:01:58.016+08:00  INFO 13892 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2024-09-12T21:01:58.032+08:00  WARN 13892 --- [http-nio-16888-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.context.request.async.AsyncRequestNotUsableException: ServletOutputStream failed to flush: java.nio.channels.ClosedChannelException]
+2024-09-12T21:02:04.026+08:00  INFO 28788 --- [main] com.yanmeng.YanmengApplication           : Starting YanmengApplication using Java 17.0.2 with PID 28788 (D:\ProJects\Java\yanmeng\yanmeng-api\target\classes started by admin in D:\ProJects\Java\yanmeng)
+2024-09-12T21:02:04.028+08:00 DEBUG 28788 --- [main] com.yanmeng.YanmengApplication           : Running with Spring Boot v3.3.0, Spring v6.1.8
+2024-09-12T21:02:04.029+08:00  INFO 28788 --- [main] com.yanmeng.YanmengApplication           : The following 1 profile is active: "dev"
+2024-09-12T21:02:05.101+08:00  INFO 28788 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2024-09-12T21:02:05.103+08:00  INFO 28788 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2024-09-12T21:02:05.161+08:00  INFO 28788 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 45 ms. Found 0 Redis repository interfaces.
+2024-09-12T21:02:05.525+08:00  WARN 28788 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration' of type [com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [projectingArgumentResolverBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2024-09-12T21:02:05.942+08:00  INFO 28788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 16888 (http)
+2024-09-12T21:02:05.954+08:00  INFO 28788 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-09-12T21:02:05.954+08:00  INFO 28788 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2024-09-12T21:02:06.027+08:00  INFO 28788 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2024-09-12T21:02:06.027+08:00  INFO 28788 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1946 ms
+2024-09-12T21:02:06.404+08:00 DEBUG 28788 --- [main] c.y.s.filter.JwtAuthenticationFilter     : Filter 'jwtAuthenticationFilter' configured for use
+2024-09-12T21:02:06.404+08:00 DEBUG 28788 --- [main] c.y.security.filter.PermissionFilter     : Filter 'permissionFilter' configured for use
+2024-09-12T21:02:06.984+08:00  INFO 28788 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2024-09-12T21:02:07.923+08:00  INFO 28788 --- [main] c.y.common.config.OssConfiguration       : 开始创建阿里云上传工具类对象: AliOssProperties(endpoint=oss-cn-shenzhen.aliyuncs.com, accessKeyId=LTAI5tAmfeAvEu6dJAEvKwH6, accessKeySecret=drdOFzEckbgDvT8MY3X0hsOuaMR15F, bucketName=yanmengoss)
+2024-09-12T21:02:08.577+08:00  INFO 28788 --- [main] com.yanmeng.framework.mqtt.MQTT          : MQTT服务连接成功！
+2024-09-12T21:02:09.093+08:00  INFO 28788 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@65880400, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@415419a4, org.springframework.security.web.context.SecurityContextHolderFilter@526f8cb0, org.springframework.security.web.header.HeaderWriterFilter@6b8f87dc, org.springframework.web.filter.CorsFilter@65b69ccb, org.springframework.security.web.authentication.logout.LogoutFilter@490704a5, com.yanmeng.security.filter.JwtAuthenticationFilter@2cc34cd5, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@530d40b4, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6b6e2c83, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4a9f0360, org.springframework.security.web.access.ExceptionTranslationFilter@6e54bef6, com.yanmeng.security.filter.PermissionFilter@684b26b7, org.springframework.security.web.access.intercept.AuthorizationFilter@3833897c]
+2024-09-12T21:02:09.663+08:00  INFO 28788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 16888 (http) with context path '/'
+2024-09-12T21:02:09.671+08:00  INFO 28788 --- [main] com.yanmeng.YanmengApplication           : Started YanmengApplication in 6.124 seconds (process running for 6.767)
+2024-09-12T21:02:12.778+08:00  INFO 28788 --- [http-nio-16888-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-09-12T21:02:12.778+08:00  INFO 28788 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-09-12T21:02:12.781+08:00  INFO 28788 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2024-09-12T21:02:13.149+08:00  INFO 28788 --- [http-nio-16888-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-09-12T21:02:13.694+08:00  INFO 28788 --- [http-nio-16888-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@53cd371a
+2024-09-12T21:02:13.696+08:00  INFO 28788 --- [http-nio-16888-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-09-12T21:02:13.703+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:02:13.726+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:02:13.802+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:02:13.806+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:02:13.807+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:02:13.877+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:02:13.881+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:02:13.882+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:02:13.935+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:02:13.936+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:02:13.936+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:02:13.989+08:00 DEBUG 28788 --- [http-nio-16888-exec-2] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:02:13.999+08:00 ERROR 28788 --- [http-nio-16888-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.time.format.DateTimeParseException: Text '09-12 19:34' could not be parsed at index 0] with root cause
+
+java.time.format.DateTimeParseException: Text '09-12 19:34' could not be parsed at index 0
+	at java.base/java.time.format.DateTimeFormatter.parseResolved0(DateTimeFormatter.java:2052) ~[na:na]
+	at java.base/java.time.format.DateTimeFormatter.parse(DateTimeFormatter.java:1954) ~[na:na]
+	at java.base/java.time.LocalDateTime.parse(LocalDateTime.java:494) ~[na:na]
+	at java.base/java.time.LocalDateTime.parse(LocalDateTime.java:479) ~[na:na]
+	at com.yanmeng.framework.service.impl.ChatSessionServiceImpl.lambda$getSessionListByUserId$0(ChatSessionServiceImpl.java:57) ~[classes/:na]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511) ~[na:na]
+	at com.yanmeng.framework.service.impl.ChatSessionServiceImpl.getSessionListByUserId(ChatSessionServiceImpl.java:49) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:354) ~[spring-aop-6.1.8.jar:6.1.8]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:716) ~[spring-aop-6.1.8.jar:6.1.8]
+	at com.yanmeng.framework.service.impl.ChatSessionServiceImpl$$SpringCGLIB$$0.getSessionListByUserId(<generated>) ~[classes/:na]
+	at com.yanmeng.controller.chat.SessionController.getSessionList(SessionController.java:25) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.24.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.24.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at com.yanmeng.security.filter.PermissionFilter.doFilterInternal(PermissionFilter.java:33) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at com.yanmeng.security.filter.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:61) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.0.jar:6.3.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.8.jar:6.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:389) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.24.jar:10.1.24]
+	at java.base/java.lang.Thread.run(Thread.java:833) ~[na:na]
+
+2024-09-12T21:04:40.504+08:00  INFO 28788 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-09-12T21:04:40.509+08:00  INFO 28788 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2024-09-12T21:04:46.383+08:00  INFO 22764 --- [main] com.yanmeng.YanmengApplication           : Starting YanmengApplication using Java 17.0.2 with PID 22764 (D:\ProJects\Java\yanmeng\yanmeng-api\target\classes started by admin in D:\ProJects\Java\yanmeng)
+2024-09-12T21:04:46.385+08:00 DEBUG 22764 --- [main] com.yanmeng.YanmengApplication           : Running with Spring Boot v3.3.0, Spring v6.1.8
+2024-09-12T21:04:46.386+08:00  INFO 22764 --- [main] com.yanmeng.YanmengApplication           : The following 1 profile is active: "dev"
+2024-09-12T21:04:47.532+08:00  INFO 22764 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2024-09-12T21:04:47.535+08:00  INFO 22764 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2024-09-12T21:04:47.599+08:00  INFO 22764 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 0 Redis repository interfaces.
+2024-09-12T21:04:47.971+08:00  WARN 22764 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration' of type [com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [projectingArgumentResolverBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2024-09-12T21:04:48.459+08:00  INFO 22764 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 16888 (http)
+2024-09-12T21:04:48.471+08:00  INFO 22764 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-09-12T21:04:48.471+08:00  INFO 22764 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2024-09-12T21:04:48.547+08:00  INFO 22764 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2024-09-12T21:04:48.548+08:00  INFO 22764 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2112 ms
+2024-09-12T21:04:48.941+08:00 DEBUG 22764 --- [main] c.y.s.filter.JwtAuthenticationFilter     : Filter 'jwtAuthenticationFilter' configured for use
+2024-09-12T21:04:48.941+08:00 DEBUG 22764 --- [main] c.y.security.filter.PermissionFilter     : Filter 'permissionFilter' configured for use
+2024-09-12T21:04:49.549+08:00  INFO 22764 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2024-09-12T21:04:50.506+08:00  INFO 22764 --- [main] c.y.common.config.OssConfiguration       : 开始创建阿里云上传工具类对象: AliOssProperties(endpoint=oss-cn-shenzhen.aliyuncs.com, accessKeyId=LTAI5tAmfeAvEu6dJAEvKwH6, accessKeySecret=drdOFzEckbgDvT8MY3X0hsOuaMR15F, bucketName=yanmengoss)
+2024-09-12T21:04:51.171+08:00  INFO 22764 --- [main] com.yanmeng.framework.mqtt.MQTT          : MQTT服务连接成功！
+2024-09-12T21:04:51.688+08:00  INFO 22764 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7d2a4598, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@65880400, org.springframework.security.web.context.SecurityContextHolderFilter@4faaff61, org.springframework.security.web.header.HeaderWriterFilter@7dcc0296, org.springframework.web.filter.CorsFilter@415419a4, org.springframework.security.web.authentication.logout.LogoutFilter@2559f65c, com.yanmeng.security.filter.JwtAuthenticationFilter@32dbca45, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@45494046, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@11896af6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@65b69ccb, org.springframework.security.web.access.ExceptionTranslationFilter@4d745ac6, com.yanmeng.security.filter.PermissionFilter@2cc34cd5, org.springframework.security.web.access.intercept.AuthorizationFilter@7d5cbcc9]
+2024-09-12T21:04:52.273+08:00  INFO 22764 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 16888 (http) with context path '/'
+2024-09-12T21:04:52.281+08:00  INFO 22764 --- [main] com.yanmeng.YanmengApplication           : Started YanmengApplication in 6.383 seconds (process running for 7.024)
+2024-09-12T21:04:57.905+08:00  INFO 22764 --- [http-nio-16888-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-09-12T21:04:57.906+08:00  INFO 22764 --- [http-nio-16888-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-09-12T21:04:57.908+08:00  INFO 22764 --- [http-nio-16888-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2024-09-12T21:04:58.473+08:00  INFO 22764 --- [http-nio-16888-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-09-12T21:04:59.021+08:00  INFO 22764 --- [http-nio-16888-exec-3] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7c695824
+2024-09-12T21:04:59.023+08:00  INFO 22764 --- [http-nio-16888-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-09-12T21:04:59.030+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:04:59.055+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:04:59.141+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:04:59.147+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:04:59.147+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:04:59.200+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:04:59.204+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:04:59.205+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:04:59.259+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:04:59.261+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:04:59.262+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:04:59.312+08:00 DEBUG 22764 --- [http-nio-16888-exec-3] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:08:10.763+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:08:10.764+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:08:10.815+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:08:10.817+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:08:10.817+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:08:10.870+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:08:10.870+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:08:10.871+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:08:10.926+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:08:10.927+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:08:10.927+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:08:10.982+08:00 DEBUG 22764 --- [http-nio-16888-exec-4] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:08:19.751+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:08:19.751+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:08:19.801+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:08:19.802+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:08:19.802+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:08:19.852+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:08:19.853+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:08:19.853+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:08:19.923+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:08:19.923+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:08:19.924+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:08:19.971+08:00 DEBUG 22764 --- [http-nio-16888-exec-7] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:08:55.774+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:08:55.775+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:08:55.827+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:08:55.828+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:08:55.828+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:08:55.882+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:08:55.883+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:08:55.883+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:08:55.934+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:08:55.934+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:08:55.935+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:08:55.987+08:00 DEBUG 22764 --- [http-nio-16888-exec-9] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:09:14.829+08:00  INFO 22764 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-09-12T21:09:14.834+08:00  INFO 22764 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2024-09-12T21:09:49.698+08:00  INFO 22224 --- [main] com.yanmeng.YanmengApplication           : Starting YanmengApplication using Java 17.0.2 with PID 22224 (D:\ProJects\Java\yanmeng\yanmeng-api\target\classes started by admin in D:\ProJects\Java\yanmeng)
+2024-09-12T21:09:49.700+08:00 DEBUG 22224 --- [main] com.yanmeng.YanmengApplication           : Running with Spring Boot v3.3.0, Spring v6.1.8
+2024-09-12T21:09:49.701+08:00  INFO 22224 --- [main] com.yanmeng.YanmengApplication           : The following 1 profile is active: "dev"
+2024-09-12T21:09:50.704+08:00  INFO 22224 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2024-09-12T21:09:50.706+08:00  INFO 22224 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2024-09-12T21:09:50.755+08:00  INFO 22224 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 37 ms. Found 0 Redis repository interfaces.
+2024-09-12T21:09:51.088+08:00  WARN 22224 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration' of type [com.mybatisflex.spring.boot.FlexTransactionAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [projectingArgumentResolverBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2024-09-12T21:09:51.466+08:00  INFO 22224 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 16888 (http)
+2024-09-12T21:09:51.483+08:00  INFO 22224 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-09-12T21:09:51.484+08:00  INFO 22224 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2024-09-12T21:09:51.564+08:00  INFO 22224 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2024-09-12T21:09:51.564+08:00  INFO 22224 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1817 ms
+2024-09-12T21:09:51.912+08:00 DEBUG 22224 --- [main] c.y.s.filter.JwtAuthenticationFilter     : Filter 'jwtAuthenticationFilter' configured for use
+2024-09-12T21:09:51.913+08:00 DEBUG 22224 --- [main] c.y.security.filter.PermissionFilter     : Filter 'permissionFilter' configured for use
+2024-09-12T21:09:52.480+08:00  INFO 22224 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2024-09-12T21:09:53.340+08:00  INFO 22224 --- [main] c.y.common.config.OssConfiguration       : 开始创建阿里云上传工具类对象: AliOssProperties(endpoint=oss-cn-shenzhen.aliyuncs.com, accessKeyId=LTAI5tAmfeAvEu6dJAEvKwH6, accessKeySecret=drdOFzEckbgDvT8MY3X0hsOuaMR15F, bucketName=yanmengoss)
+2024-09-12T21:09:54.012+08:00  INFO 22224 --- [main] com.yanmeng.framework.mqtt.MQTT          : MQTT服务连接成功！
+2024-09-12T21:09:54.475+08:00  INFO 22224 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@37c762aa, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@4c438f66, org.springframework.security.web.context.SecurityContextHolderFilter@6a6e410c, org.springframework.security.web.header.HeaderWriterFilter@519e67e, org.springframework.web.filter.CorsFilter@13087c75, org.springframework.security.web.authentication.logout.LogoutFilter@3cd89c72, com.yanmeng.security.filter.JwtAuthenticationFilter@49cceb19, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@41120e48, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3eb641a8, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@da4c5cb, org.springframework.security.web.access.ExceptionTranslationFilter@42db3ff, com.yanmeng.security.filter.PermissionFilter@197d5a87, org.springframework.security.web.access.intercept.AuthorizationFilter@2b5a04b0]
+2024-09-12T21:09:54.995+08:00  INFO 22224 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 16888 (http) with context path '/'
+2024-09-12T21:09:55.002+08:00  INFO 22224 --- [main] com.yanmeng.YanmengApplication           : Started YanmengApplication in 5.726 seconds (process running for 6.229)
+2024-09-12T21:09:55.557+08:00  INFO 22224 --- [http-nio-16888-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-09-12T21:09:55.558+08:00  INFO 22224 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-09-12T21:09:55.559+08:00  INFO 22224 --- [http-nio-16888-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2024-09-12T21:09:55.895+08:00  INFO 22224 --- [http-nio-16888-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2024-09-12T21:09:56.439+08:00  INFO 22224 --- [http-nio-16888-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@363b45fb
+2024-09-12T21:09:56.440+08:00  INFO 22224 --- [http-nio-16888-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2024-09-12T21:09:56.447+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:09:56.468+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:09:56.547+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:09:56.552+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:09:56.552+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:09:56.619+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:09:56.624+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:09:56.625+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:09:56.679+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:09:56.682+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:09:56.682+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:09:56.733+08:00 DEBUG 22224 --- [http-nio-16888-exec-2] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:10:30.467+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.U.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `user_id`, `create_time` FROM `t_user_session` WHERE session_id IN (SELECT session_id FROM `t_user_session` WHERE user_id = ?) AND user_id NOT IN (?)
+2024-09-12T21:10:30.468+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.U.selectListByQuery            : ==> Parameters: 52933536012963840(Long), 52933536012963840(Long)
+2024-09-12T21:10:30.525+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.U.selectListByQuery            : <==      Total: 1
+2024-09-12T21:10:30.525+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.UserBaseMapper.selectOneById   : ==>  Preparing: SELECT * FROM `t_user` WHERE `id` = ?
+2024-09-12T21:10:30.526+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.UserBaseMapper.selectOneById   : ==> Parameters: 55946830428639232(Long)
+2024-09-12T21:10:30.592+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.UserBaseMapper.selectOneById   : <==      Total: 1
+2024-09-12T21:10:30.592+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.S.selectListByQuery            : ==>  Preparing: SELECT `id`, `session_id`, `message_id`, `send_time` FROM `t_session_message` WHERE session_id = ? ORDER BY send_time ASC LIMIT 1
+2024-09-12T21:10:30.593+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.S.selectListByQuery            : ==> Parameters: 7239935666585337856(Long)
+2024-09-12T21:10:30.650+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.S.selectListByQuery            : <==      Total: 1
+2024-09-12T21:10:30.651+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.M.selectOneById                : ==>  Preparing: SELECT * FROM `t_message` WHERE `id` = ?
+2024-09-12T21:10:30.651+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.M.selectOneById                : ==> Parameters: 7239959615549472768(Long)
+2024-09-12T21:10:30.708+08:00 DEBUG 22224 --- [http-nio-16888-exec-4] c.y.c.b.m.M.selectOneById                : <==      Total: 1
+2024-09-12T21:17:33.284+08:00  INFO 22224 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-09-12T21:17:33.289+08:00  INFO 22224 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

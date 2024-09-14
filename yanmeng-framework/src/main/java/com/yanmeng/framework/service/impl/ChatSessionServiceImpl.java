@@ -5,6 +5,7 @@ import com.mybatisflex.core.query.QueryWrapper;
 import com.yanmeng.common.base.service.*;
 import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.SessionDTO;
+import com.yanmeng.common.domain.dto.SessionMessageDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
@@ -49,14 +50,20 @@ public class ChatSessionServiceImpl implements ChatSessionService {
             userSessionList.forEach(i -> {
                 UserDTO userDTO = userService.getUserDTO(i.getUserId());
                 QueryWrapper queryWrapper = new QueryWrapper().eq("session_id", i.getSessionId()).orderBy("send_time", true).limit(1);
-                TSessionMessage tSessionMessage = sessionMessageBaseService.getObjAs(queryWrapper, TSessionMessage.class);
+                TSessionMessage tSessionMessage = sessionMessageBaseService.getOne(queryWrapper);
                 TMessage tMessage = null;
+                SessionDTO sessionDTO = null;
                 if (!ObjectUtils.isEmpty(tSessionMessage)){
                     tMessage = messageBaseService.getById(tSessionMessage.getMessageId());
                     String format = tMessage.getSendTime().format(DateTimeFormatter.ofPattern("MM-dd HH:mm"));
-                    tMessage.setSendTime(LocalDateTime.parse(format));
+                    sessionDTO = SessionDTO.builder().sessionId(
+                            i.getSessionId()).user(userDTO).latestMessage(
+                            SessionMessageDTO.builder()
+                                    .content(tMessage.getContent())
+                                    .sendTime(format)
+                                    .build()
+                    ).build();
                 }
-                SessionDTO sessionDTO = SessionDTO.builder().sessionId(i.getSessionId()).userDTO(userDTO).latestMessage(MessageMapper.INSTANCE.toSessionMessageDTO(tMessage)).build();
                 sessionDTOList.add(sessionDTO);
             });
             return sessionDTOList;

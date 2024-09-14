@@ -25,7 +25,4 @@ public class MessageDTO {
      * 消息内容
      */
     private String content;
-
-    @JsonSerialize(using = ToStringSerializer.class)
-    private Long oppositeId;
 }
