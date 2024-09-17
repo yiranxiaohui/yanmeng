@@ -30,14 +30,13 @@ export const getSessionMessageList = (sessionId: string) => {
     })
 }
 
-export const sendChatMessage = (content: string, sessionId: string, oppositeId: string) => {
+export const sendChatMessage = (content: string, sessionId: string) => {
     return request({
         url: '/chat/message/send',
         method: 'POST',
         data: {
             content: content,
             sessionId: sessionId,
-            oppositeId: oppositeId
         }
     })
 }

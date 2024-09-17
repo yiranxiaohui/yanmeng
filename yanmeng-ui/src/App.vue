@@ -9,7 +9,7 @@ onLaunch(() => {
 onShow(() => {
   console.log("App Show");
   const status = checkLoginStatus()
-  if(!status) {
+  if(status) {
     check_connect()
     init();
   }

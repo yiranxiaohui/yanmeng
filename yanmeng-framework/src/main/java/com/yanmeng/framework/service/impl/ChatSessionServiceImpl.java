@@ -7,6 +7,7 @@ import com.yanmeng.common.domain.Status;
 import com.yanmeng.common.domain.dto.SessionDTO;
 import com.yanmeng.common.domain.dto.SessionMessageDTO;
 import com.yanmeng.common.domain.dto.UserDTO;
+import com.yanmeng.common.domain.dto.UserVO;
 import com.yanmeng.common.domain.entity.*;
 import com.yanmeng.common.exception.GlobalException;
 import com.yanmeng.common.utils.SnowflakeUtils;
@@ -40,11 +41,7 @@ public class ChatSessionServiceImpl implements ChatSessionService {
 
     @Override
     public List<SessionDTO> getSessionListByUserId() {
-        Long userId = (Long) request.getAttribute("userId");
-        // 获取当前用户的所有会话列表
-        QueryWrapper query1 = new QueryWrapper().select("session_id").from("t_user_session").eq("user_id", userId);
-        QueryWrapper query2 = new QueryWrapper().in("session_id", query1).notIn("user_id", userId);
-        List<TUserSession> userSessionList = userSessionBaseService.list(query2);
+        List<TUserSession> userSessionList = getUserSessionList();
         if(!ObjectUtils.isEmpty(userSessionList)){
             List<SessionDTO> sessionDTOList = new ArrayList<>();
             userSessionList.forEach(i -> {
@@ -90,6 +87,20 @@ public class ChatSessionServiceImpl implements ChatSessionService {
         return finalSessionId;
     }
 
+    @Override
+    public List<UserVO> getUserListBySessionId(Long sessionId) {
+        return List.of();
+    }
+
+    @Override
+    public List<Long> getUserIdListBySessionId(Long sessionId) {
+        List<TUserSession> userSessionList = getUserSessionListBySessionId(sessionId);
+        if(!CollectionUtils.isEmpty(userSessionList)){
+            return userSessionList.stream().map(TUserSession::getUserId).toList();
+        }
+        return List.of();
+    }
+
     public Long isExistSession(List<Long> userList) {
         if (CollectionUtils.isEmpty(userList)) return null;
         if (userList.size() != 2) return null;
@@ -102,4 +113,35 @@ public class ChatSessionServiceImpl implements ChatSessionService {
         if(ObjectUtils.isEmpty(tUserSession)) return null;
         else return tUserSession.getSessionId();
     }
+
+    /**
+     * 获取该用户所有会话下，具有相同会话的所有用户
+     * @return 所有用户
+     */
+    public List<TUserSession> getUserSessionList() {
+        // 获取用户ID
+        Long userId = userService.getUserId();
+        // 子查询，获取该用户的所有会话
+        QueryWrapper query1 = new QueryWrapper().select("session_id").from("t_user_session").eq("user_id", userId);
+        // 获取所有会话的所有用户，不包括自己
+        QueryWrapper query2 = new QueryWrapper().in("session_id", query1).notIn("user_id", userId);
+        // 返回所有用户会话列表
+        return userSessionBaseService.list(query2);
+    }
+
+    /**
+     * 获取该会话下的其他用户列表
+     * @param sessionId 会话ID
+     * @return 其他用户列表
+     */
+    public List<TUserSession> getUserSessionListBySessionId(Long sessionId) {
+        // 获取用户ID
+        Long userId = userService.getUserId();
+        // 获取该会话下的其他用户，不包括自己
+        QueryWrapper queryWrapper = new QueryWrapper().eq("session_id", sessionId).notIn("user_id", userId);
+        // 返回其他用户列表
+        return userSessionBaseService.list(queryWrapper);
+    }
+
+
 }

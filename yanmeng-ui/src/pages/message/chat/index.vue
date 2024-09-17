@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import type { AuthInfo } from '@/api/auth/types';
+import { sendChatMessage } from '@/api/chat';
 import type { Message } from '@/api/chat/types';
+import { getMessageList } from '@/store/message';
+import type { MessageList } from '@/store/message';
 import { getAuthInfo, getUserId } from '@/store/user ';
 import { onLoad, onShow } from '@dcloudio/uni-app';
 import { ref } from 'vue';
 const sessionId = ref('');
 const user = ref({} as AuthInfo)
 const userId = ref('')
-const messageList = ref([] as Message[])
+const messageList = ref({} as MessageList)
 const input = ref('')
 onShow(() => {
     init();
@@ -16,22 +19,22 @@ onShow(() => {
 onLoad((data) => {
     const res = data as {sessionId:string, userId:string};
     sessionId.value = res.sessionId;
-    
     userId.value = getUserId() || '';
 })
 
 const init = () => {
     user.value = getAuthInfo();
+    messageList.value = getMessageList() as MessageList;
 }
 
 const send = () => {
     if(input.value == '') return;
-    // sendChatMessage(
-    //     input.value,
-    //     sessionId.value,
-    // ).then(() => {
-    //     input.value = '';
-    // })
+    sendChatMessage(
+        input.value,
+        sessionId.value,
+    ).then(() => {
+        input.value = '';
+    })
 }
 </script>
 
@@ -39,9 +42,9 @@ const send = () => {
     <view class="content">
         <view class="list">
             <up-list height="100%">
-                <view class="item" v-for="item in messageList">
+                <view class="item" v-for="item in messageList.message">
                     <view class="left" v-if="item.sender.id != userId">
-                        <up-avatar class="avatar" :src="123"></up-avatar>
+                        <up-avatar class="avatar" :src="item.sender.avatar"></up-avatar>
                         <view class="left-right">
                             <view class="time">
                                 <!-- <up-text :size="10" :text="item.sendTime"></up-text> -->

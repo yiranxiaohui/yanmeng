@@ -1,6 +1,7 @@
 import mqtt from "mqtt";
 import { getClient, setClient } from "./store";
 import { getAuthInfo, getUserId } from "@/store/user ";
+import { addMessage } from "@/store/message";
 
 const url = "ws://120.25.125.227:8083/mqtt"
 const options = {
@@ -19,6 +20,8 @@ export const init = () => {
 		const userId = getUserId() || 'emqx_test';
 		options.clientId = userId;
 		options.username = userId;
+		options.password = userId;
+		console.log(options);
 		const client = mqtt.connect(url, options);
 		client.on('connect', () => {
 			console.log('MQTT连接成功！');
@@ -36,8 +39,13 @@ export const init = () => {
 		})
 		
 		client.on('message', (topic, message) => {
-		  console.log('收到消息：', topic, message.toString())
+			console.log('收到消息：', topic, message.toString())
+			if (topic.endsWith("/chat/message")) {
+				const msg = JSON.parse(message.toString());
+				addMessage(msg);
+			}
 		})
+		client.subscribe("/55946830428639232/chat/message");
 		setClient(client);
 	}
 }

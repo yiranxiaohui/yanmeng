@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import { useAuthStore } from '@/store/auth';
 import { ref } from 'vue';
 
-const auth = ref({
+const data = ref({
     username: '',
     password: ''
 })
 
 const onSubmit = (values: { username: string, password: string}) => {
-    console.log(values);
-    console.log(auth.value);
+    const useStore = useAuthStore();
+    useStore.login(values.username, values.password);
 }
 
 </script>
@@ -24,14 +25,14 @@ const onSubmit = (values: { username: string, password: string}) => {
         <van-form style="width: 90%;" @submit="onSubmit">
             <van-cell-group inset>
                 <van-field
-                    v-model="auth.username"
+                    v-model="data.username"
                     name="username"
                     label="用户名"
                     placeholder="用户名"
                     :rules="[{ required: true, message: '请填写用户名' }]"
                 />
                 <van-field
-                    v-model="auth.password"
+                    v-model="data.password"
                     type="password"
                     name="password"
                     label="密码"

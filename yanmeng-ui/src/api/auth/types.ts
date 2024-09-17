@@ -25,6 +25,7 @@ export type Captcha = {
     captchaKey: string,
     captchaCode: string,
 }
+
 export type RegisterInfo = {
     nickname: string,
     // avatar: string,

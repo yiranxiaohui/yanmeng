@@ -55,4 +55,8 @@ public interface UserService {
     Status updateRole(Long userId, String role);
 
     UserDTO getUserDTOByUserId(Long userId);
+
+    UserVO getUserVO(Long userId);
+
+    Long getUserId();
 }

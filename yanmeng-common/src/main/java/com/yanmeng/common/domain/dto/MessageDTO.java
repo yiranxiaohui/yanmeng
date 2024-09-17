@@ -25,4 +25,14 @@ public class MessageDTO {
      * 消息内容
      */
     private String content;
+
+    /**
+     * 用户信息
+     */
+    private UserVO sender;
+
+    /**
+     * 发送时间
+     */
+    private String sendTime;
 }
