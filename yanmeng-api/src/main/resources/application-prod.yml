@@ -124,7 +124,10 @@ knife4j:
     enable: false # 是否开启基础认证
     username: test
     password: 12313
-
+emqx:
+  broker: ws://120.25.125.227:8083
+  username: Server
+  password: 123456
 logging:
   file:
     name: ./log/main.log
