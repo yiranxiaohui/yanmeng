@@ -36,8 +36,12 @@ const toExec = (i : Subject) => {
 </script>
 
 <template>
-    <view >
+    <view>
         <view class="content">
+						<view class="progress-container">
+								<span class="text">学习进度</span>
+								<up-line-progress :percentage="10" activeColor="#3894ff" class="progress-bar"></up-line-progress>
+						</view>
             <view class="item" v-for="(i, index) in dataList">
                 <view @click="i.isShow = !i.isShow" class="row">
                     <up-icon v-if="i.isShow" name="arrow-down"></up-icon>
@@ -56,6 +60,17 @@ const toExec = (i : Subject) => {
 #page {
     background-color: rgba(179, 221, 231, 0.479);
     height: 100%;
+}
+.progress-container {
+    display: flex;
+    align-items: center;
+}
+.text {
+		font-weight: bold;
+}
+.u-line-progress {
+    flex-grow: 1;
+    margin-left: 10px;
 }
 .content {
     display: flex;
