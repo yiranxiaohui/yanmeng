@@ -2,8 +2,8 @@
     "name" : "考研优帮",
     "appid" : "__UNI__C7780E7",
     "description" : "",
-    "versionName" : "1.2.6",
-    "versionCode" : 10206,
+    "versionName" : "1.2.7",
+    "versionCode" : 10207,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,
