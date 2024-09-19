@@ -55,7 +55,7 @@ public class MessageServiceImpl implements MessageService {
                 .build();
         messageBaseService.save(tMessage);
         List<Long> userIdList = chatSessionService.getUserIdListBySessionId(messageDTO.getSessionId());
-        messageDTO.setSender(userService.getUserVO(userId));
+        messageDTO.setSender(userService.getUserVOByUserId(userId));
         messageDTO.setSendTime(localDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
         for (Long id : userIdList) {
             new Thread(() -> MQTT.sendMessageToUser(messageDTO, id)).start();

@@ -56,7 +56,9 @@ public interface UserService {
 
     UserDTO getUserDTOByUserId(Long userId);
 
-    UserVO getUserVO(Long userId);
+    UserVO getUserVO();
+
+    UserVO getUserVOByUserId(Long userId);
 
     Long getUserId();
 }

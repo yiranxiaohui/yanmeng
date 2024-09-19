@@ -109,6 +109,7 @@ insert into t_perm values (null, 'upload/image', '/upload/image', 2, '0', '0', n
 insert into t_perm values (null, 'article', '/article', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, '**:chat:websocket', '/**/chat/websocket', 2, '0', '0', now(), 1001, '小辉创建的');
 insert into t_perm values (null, 'course:recommend', '/course/recommend', 2, '0', '0', now(), 1001, '小辉创建的');
+insert into t_perm values (null, 'user:**', '/user/**', 2, '0', '0', now(), 1001, '小辉创建的');
 
 drop table if exists t_role_perm;
 create table t_role_perm (
@@ -179,6 +180,7 @@ insert into t_role_perm values (null, 2, 59);
 insert into t_role_perm values (null, 2, 62);
 insert into t_role_perm values (null, 2, 63);
 insert into t_role_perm values (null, 2, 67);
+insert into t_role_perm values (null, 2, 80);
 
 drop table if exists t_user_perm;
 create table t_user_perm (

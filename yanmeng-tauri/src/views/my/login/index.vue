@@ -20,7 +20,7 @@ const onSubmit = (values: { username: string, password: string}) => {
             <VanImage src="/tauri.svg" width="100" height="100"></VanImage>
         </div>
         <div class="text">
-            <h2 >账号密码登录</h2>
+            <h3 >账号密码登录</h3>
         </div>
         <van-form style="width: 90%;" @submit="onSubmit">
             <van-cell-group inset>
@@ -46,6 +46,10 @@ const onSubmit = (values: { username: string, password: string}) => {
                 </van-button>
             </div>
         </van-form>
+        <div class="register">
+            <RouterLink to="/register">注册账号</RouterLink>
+            <!-- <p>注册账号</p> -->
+        </div>
     </div>
 </template>
 
@@ -59,10 +63,16 @@ const onSubmit = (values: { username: string, password: string}) => {
     .text {
         width: 90%;
         display: flex;
-        margin-left: 10%;
+        padding-left: 10%;
     }
     .image {
         padding: 10%;
+    }
+    .register {
+        width: 90%;
+        padding-right: 10%;
+        display: flex;
+        justify-content: right;
     }
 }
 </style>

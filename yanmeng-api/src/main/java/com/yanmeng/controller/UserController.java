@@ -32,6 +32,11 @@ public class UserController {
         return Result.ok(Status.USERINFOSEARCHSUCCESS.getMsg(), userInfo);
     }
 
+    @GetMapping("/vo")
+    public Result<UserVO> getUserVO() {
+        return Result.ok(Status.SUCCESS, userService.getUserVO());
+    }
+
     @GetMapping("/info/id")
     public Result<UserInfo> getUserInfoById(@RequestParam("userId") Long userId){
         UserInfo userInfo = userService.getUserInfo(userId);

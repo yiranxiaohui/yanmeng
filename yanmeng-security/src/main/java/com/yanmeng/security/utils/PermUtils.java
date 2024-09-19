@@ -17,7 +17,7 @@ public class PermUtils {
                 String[] perm = perms.split(":");
                 for (int p = 0; p < perm.length; p++) {
                     if (split.length <= p) break;
-                    if (split[p].equals(perm[p]) || split[p].equals("**")) status++;
+                    if (split[p].equals(perm[p]) || perm[p].equals("**")) status++;
                 }
                 if (status == perm.length) return true;
             }

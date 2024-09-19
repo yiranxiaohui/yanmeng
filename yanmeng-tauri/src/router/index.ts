@@ -4,15 +4,39 @@ import IndexView from "@/views/index.vue"
 const routes = [
     {
         path: '',
-        component: IndexView
+        component: IndexView,
+        redirect: "/home",
+        children: [
+            {
+                path: '/home',
+                component: () => import('@/views/home/index.vue'),
+            },
+            {
+                path: '/teacher',
+                component: () => import('@/views/teacher/index.vue'),
+            },
+            {
+                path: '/community',
+                component: () => import('@/views/community/index.vue'),
+            },
+            {
+                path: '/message',
+                component: () => import('@/views/message/index.vue'),
+            },
+            {
+                path: '/my',
+                component: () => import('@/views/my/index.vue'),
+            },
+        ]
     },
-    {
-        path: '/my',
-        component: () => import('@/views/my/index.vue'),
-    },
+    
     {
         path: '/login',
         component: () => import('@/views/my/login/index.vue')
+    },
+    {
+        path: '/register',
+        component: () => import('@/views/my/register/index.vue')
     }
 ]
 

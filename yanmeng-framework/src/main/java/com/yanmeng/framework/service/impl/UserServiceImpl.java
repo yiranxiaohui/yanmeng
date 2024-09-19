@@ -259,7 +259,14 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserVO getUserVO(Long userId) {
+    public UserVO getUserVO() {
+        Long userId = getUserId();
+        TUser tUser = userBaseService.getById(userId);
+        return UserMapper.INSTANCE.toUserVO(tUser);
+    }
+
+    @Override
+    public UserVO getUserVOByUserId(Long userId) {
         TUser tUser = userBaseService.getById(userId);
         return UserMapper.INSTANCE.toUserVO(tUser);
     }

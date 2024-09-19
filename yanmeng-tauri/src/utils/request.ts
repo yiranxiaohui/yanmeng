@@ -6,13 +6,14 @@ const instance = axios.create(getConfig())
 instance.interceptors.request.use(
     (request) => {
         const useStore = useAuthStore();
-        console.log(request.headers.Authorization);
-        console.log(useStore.getToken);
-        request.headers.setAuthorization(useStore.getToken);
+        if (request.url?.startsWith('/auth')){
+        }else {
+            request.headers.setAuthorization(useStore.getToken);
+        }
         return request; 
     },
     (error) => {
-
+        console.log(error);
     }
 )
 
@@ -25,6 +26,7 @@ instance.interceptors.response.use(
         return Promise.reject(new Error(msg || "Error"));
     },
     (error) => {
+        console.log(error);
         return Promise.reject(error);
     }
 )
@@ -32,7 +34,7 @@ instance.interceptors.response.use(
 function getConfig() {
     let config = {
         baseURL: import.meta.env.VITE_BASE_API,
-        timeout: 5000,
+        timeout: 35000,
         headers: {
             "Content-Type": "application/json;charset=utf-8",
             "Authorization": ""
