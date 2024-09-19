@@ -81,7 +81,7 @@ chatgpt:
   langchainMode: openai-api #通义千问: Qwen-1_8B-Chat-Int4(本地)
   knowledgeBaseName: UniversityData
 minio:
-  url: http://localhost:9000
+  url: http://120.25.125.227:18200
   accessKey: hWHLKsx7Rl7wTbPbTHWV
   secretKey: 0YZLtLANQLrCFpfaNp7Yv1n60gFMWqH4LbWfhN2c
   bucketName: yanmeng
