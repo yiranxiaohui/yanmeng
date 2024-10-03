@@ -100,7 +100,7 @@ public class ArticleServiceImpl implements ArticleService {
             WebClient webClient = WebClient.create();
             Result<ArrayList<Long>> result = new Result<>();
             Mono<ArticleListDTO> mono = webClient.get()
-                    .uri("http://120.25.125.227:16800/article/recommend?user_id=" + userId)
+                    .uri("http://localhost:16800/article/recommend?user_id=" + userId)
                     .retrieve()
                     .bodyToMono(ArticleListDTO.class);
             ArticleListDTO articleListDTO = mono.block();
