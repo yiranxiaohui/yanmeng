@@ -7,7 +7,7 @@ def connect_mysql():
         host="localhost",
         port="3306",
         user="root",
-        password="my20030428.",
+        password="yanmeng",
         database="yanmeng"
     )
     return conn
