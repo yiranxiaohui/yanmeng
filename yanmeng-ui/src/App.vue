@@ -10,7 +10,7 @@ onShow(() => {
   const status = checkLoginStatus()
   if(status) {
     // #ifdef H5
-    init();
+    // init();
     // #endif
   }
 });

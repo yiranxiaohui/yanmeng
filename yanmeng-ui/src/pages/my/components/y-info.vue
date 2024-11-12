@@ -49,7 +49,7 @@ onShow(() => {
 
 <style scoped lang="scss">
 .user-box {
-    background-image: url('http://120.25.125.227:19000/yanmeng/background/my.jpg');
+    background-image: url('http://web.yunnet.top:19000/yanmeng/background/my.jpg');
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover; /* 让背景图基于容器大小伸缩 */

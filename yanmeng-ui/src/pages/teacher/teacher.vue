@@ -18,10 +18,10 @@ const isSend = ref(false)
 onShow(() => {
     const authInfo = uni.getStorageSync('authInfo') as AuthInfo;
     avatar.value = authInfo.avatar;
-    data.value.push({
-        reply: '我是您的专属助教，请问您有什么需求吗',
-        quiz: '你会什么？'
-    });
+    // data.value.push({
+    //     reply: '我是您的专属助教，请问您有什么需求吗',
+    //     quiz: '你会什么？'
+    // });
     // markdownToHtml.value[data.value.length - 1] = marked(data.value[data.value.length - 1].reply).toString()
 })
 const scrollTo  = async (elementId : number) => {
@@ -94,7 +94,7 @@ const submit = () => {
                 </view>
                 <view class="row">
                     <u-avatar
-                        src="http://120.25.125.227:19000/yanmeng/avatar/teacher.png"
+                        src="http://web.yunnet.top:19000/yanmeng/avatar/teacher.png"
                         fontSize="22"
                     ></u-avatar>
                     <view class="view">
