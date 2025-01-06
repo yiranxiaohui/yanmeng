@@ -4,7 +4,6 @@ import com.yanmeng.common.domain.Result;
 import com.yanmeng.common.domain.dto.MessageDTO;
 import com.yanmeng.common.domain.entity.TSessionMessage;
 import com.yanmeng.framework.service.MessageService;
-import com.yanmeng.framework.mqtt.MQTT;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;

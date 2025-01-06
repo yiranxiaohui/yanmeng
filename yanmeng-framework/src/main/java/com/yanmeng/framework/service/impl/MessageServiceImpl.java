@@ -5,12 +5,9 @@ import com.yanmeng.common.base.service.MessageBaseService;
 import com.yanmeng.common.base.service.SessionMessageBaseService;
 import com.yanmeng.common.base.service.UserSessionBaseService;
 import com.yanmeng.common.domain.dto.MessageDTO;
-import com.yanmeng.common.domain.dto.UserVO;
 import com.yanmeng.common.domain.entity.TMessage;
 import com.yanmeng.common.domain.entity.TSessionMessage;
-import com.yanmeng.common.domain.entity.TUserSession;
 import com.yanmeng.common.utils.SnowflakeUtils;
-import com.yanmeng.framework.mqtt.MQTT;
 import com.yanmeng.framework.service.ChatSessionService;
 import com.yanmeng.framework.service.MessageService;
 import com.yanmeng.framework.service.UserService;
@@ -19,7 +16,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -57,9 +53,9 @@ public class MessageServiceImpl implements MessageService {
         List<Long> userIdList = chatSessionService.getUserIdListBySessionId(messageDTO.getSessionId());
         messageDTO.setSender(userService.getUserVOByUserId(userId));
         messageDTO.setSendTime(localDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
-        for (Long id : userIdList) {
-            new Thread(() -> MQTT.sendMessageToUser(messageDTO, id)).start();
-        }
+//        for (Long id : userIdList) {
+//            new Thread(() -> MQTT.sendMessageToUser(messageDTO, id)).start();
+//        }
     }
 
     @Override
